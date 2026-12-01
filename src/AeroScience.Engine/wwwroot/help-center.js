@@ -40,8 +40,8 @@ export function markdown(parent,source,guide){
   const p=node('p');inline(p,line);parent.append(p);list=null;
  }
 }
-let generation=0,controller;
-export function disposeHelpCenter(){generation++;controller?.abort();}
+let generation=0,controller,activeView;
+export function disposeHelpCenter(){generation++;controller?.abort();activeView=null;}
 const tasks=[
  [localizedCopy("ui.helpCenter.messageHowDoIJoinResearchAndSubmit"),'v0.8.0-research-collaboration.md','organization campaign assignment claim review original derived DEM DSM historical LiDAR datum source privacy sharing permission'],
  [localizedCopy("ui.helpCenter.messageHowDoIFindAndImportNASA"),'remote-sensing/hyperspectral.md','nasa aviris classic ng emit earthdata authorization hyperspectral header binary checksum official browser guided import'],
@@ -58,6 +58,9 @@ const tasks=[
  [localizedCopy("ui.helpCenter.messageHowDoICollectLogsOrGet"),'v0.4.2-pilot-guide.md','feedback troubleshooting Discord GitHub errors']
 ];
 export async function helpCenter(parent,api){
+ // Connection setup can finish after an authorized hash navigation. Re-entering
+ // the same bundled guide must retain the user's search, focus and pending read.
+ if(activeView?.parent===parent&&activeView.hash===location.hash&&parent.contains(activeView.search))return;
  disposeHelpCenter();const own=generation;controller=new AbortController();
  parent.replaceChildren(node('div'));parent.firstChild.className='page-heading';parent.firstChild.append(node('h1',localizedCopy("nav.help")));
  const quick=node('section');quick.className='help-quick-start';quick.append(node('h2',localizedCopy('help.quickStart.title')));
@@ -71,9 +74,10 @@ export async function helpCenter(parent,api){
  const guide=new URLSearchParams(location.hash.split('?')[1]||'').get('guide')||guides[0][0];
  if(!/^[a-zA-Z0-9_./-]+\.md$/.test(guide)||guide.split('/').includes('..'))throw Error(textForUI("ui.helpCenter.messageChooseABundledGuide"));
  const body=node('article');body.className='help-guide';parent.append(body);
+ activeView={parent,hash:location.hash,search};
  if(effectiveLocale()!=='en-US')body.before(node('p',localizedCopy('help.referenceEnglish')));
  body.lang='en-US';
- try{const response=await fetch('/help/'+guide,{signal:controller.signal});if(own!==generation)return;if(!response.ok)body.append(node('p',localizedCopy("ui.helpCenter.messageThisOfflineGuideIsUnavailableInThis")));else markdown(body,await response.text(),guide);}catch(error){if(error.name==='AbortError')return;body.append(node('p',localizedCopy("ui.helpCenter.messageTheCompanionCouldNotLoadThisGuide")));}
+ try{const response=await fetch('/help/'+guide,{signal:controller.signal});if(own!==generation)return;if(!response.ok){activeView=null;body.append(node('p',localizedCopy("ui.helpCenter.messageThisOfflineGuideIsUnavailableInThis")));}else markdown(body,await response.text(),guide);}catch(error){if(error.name==='AbortError')return;if(own===generation)activeView=null;body.append(node('p',localizedCopy("ui.helpCenter.messageTheCompanionCouldNotLoadThisGuide")));}
  if(own!==generation)return;
  const anchor=new URLSearchParams(location.hash.split('?')[1]||'').get('anchor');if(anchor)body.querySelector('#'+CSS.escape(anchor))?.scrollIntoView();
  const support=node('section');support.className='panel help-community';support.append(node('h2',localizedCopy("ui.helpCenter.messageContactCommunity")),node('p',localizedCopy("ui.app.messageNeedHelpWithAeroScienceJoinOurDiscord")));
