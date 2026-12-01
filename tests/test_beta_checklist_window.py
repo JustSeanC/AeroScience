@@ -11,7 +11,7 @@ FORM = ROOT / 'scripts/release/Open-080BetaAcceptance.ps1'
 PORTABLE = r'''
 $ErrorActionPreference='Stop'
 Add-Type -TypeDefinition @'
-namespace System.Windows.Forms {
+namespace AeroScience.ChecklistFixture {
     public static class MessageBox {
         public static string Answer = "No";
         public static int Calls;
@@ -25,6 +25,11 @@ $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile($env:BETA_CHECKLIST_SCRIPT,[ref]$tokens,[ref]$errors)
 if($errors){throw ($errors|Out-String)}
 $definitions=($ast.FindAll({param($n) $n -is [Management.Automation.Language.FunctionDefinitionAst]},$true)|ForEach-Object {$_.Extent.Text}) -join "`n"
+# On Windows, PowerShell resolves the real WinForms type ahead of a duplicate
+# namespace. Substitute only the dialog type in this portable fixture, leaving
+# the callback, pending editor, busy guard and decisions under test unchanged.
+if(-not $definitions.Contains('[Windows.Forms.MessageBox]')){throw 'Actual close confirmation type is missing.'}
+$definitions=$definitions.Replace('[Windows.Forms.MessageBox]','[AeroScience.ChecklistFixture.MessageBox]')
 $registration=$ast.Find({param($n) $n -is [Management.Automation.Language.InvokeMemberExpressionAst] -and $n.Member.Value -eq 'Add_FormClosing'},$true)
 if($null -eq $registration){throw 'The real close callback registration is missing.'}
 function New-ScopedFixture {
@@ -48,13 +53,13 @@ $event=[pscustomobject]@{Cancel=$false}
 switch($env:BETA_CLOSE_CASE){
     'clean' {$expectedCancel=$false;$expectedDialogs=0;$expectedEdits=1}
     'keep-notes' {$fixture.View.Grid.PendingEdit=$true;$expectedCancel=$true;$expectedDialogs=1;$expectedEdits=1}
-    'discard-notes' {$fixture.View.Grid.PendingEdit=$true;[Windows.Forms.MessageBox]::Answer='Yes';$expectedCancel=$false;$expectedDialogs=1;$expectedEdits=1}
+    'discard-notes' {$fixture.View.Grid.PendingEdit=$true;[AeroScience.ChecklistFixture.MessageBox]::Answer='Yes';$expectedCancel=$false;$expectedDialogs=1;$expectedEdits=1}
     'busy' {$fixture.View.Busy=$true;$fixture.View.Grid.PendingEdit=$true;$expectedCancel=$true;$expectedDialogs=0;$expectedEdits=0}
     default {throw 'Unknown regression case.'}
 }
 & $fixture.Handler $null $event
 if($event.Cancel -ne $expectedCancel){throw 'Close/save decision changed.'}
-if([Windows.Forms.MessageBox]::Calls -ne $expectedDialogs){throw 'Unsaved-change confirmation changed.'}
+if([AeroScience.ChecklistFixture.MessageBox]::Calls -ne $expectedDialogs){throw 'Unsaved-change confirmation changed.'}
 if($fixture.View.Grid.EndEditCalls -ne $expectedEdits){throw 'Pending editor/save operation handling changed.'}
 if($fixture.View.Initial.identity.notes -cne 'Earlier saved observation.'){throw 'Close changed the saved-state snapshot.'}
 Write-Output "Event scope and unsaved-note policy passed: $env:BETA_CLOSE_CASE. Synthetic fixture only."
