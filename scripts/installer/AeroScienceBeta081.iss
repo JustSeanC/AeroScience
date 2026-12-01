@@ -46,6 +46,9 @@ Name: desktopicon; Description: "Create a Beta 1 desktop shortcut"; GroupDescrip
 
 [Files]
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; Track this application-owned marker as an ordinary installed file. Normal
+; uninstall removes it without deleting any profile, research or unknown files.
+Source: "{#SourcePath}\BETA081-INSTALL.ini"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#VcRuntime}"; DestName: "VC_redist.x64.exe"; Flags: dontcopy
 
 [Icons]
@@ -55,10 +58,6 @@ Name: "{userprograms}\AeroScience 0.8.1 Beta 1\Tester guide"; Filename: "{app}\S
 
 [Registry]
 Root: HKCU; Subkey: "Software\AeroScience\Beta\v0.8.1"; ValueType: string; ValueName: "InstallDirectory"; ValueData: "{app}"; Flags: uninsdeletevalue
-
-[INI]
-Filename: "{app}\BETA081-INSTALL.ini"; Section: "AeroScienceBeta081"; Key: "Product"; String: "A081B101-37B0-4F61-9B2E-E89E876D516B"; Flags: uninsdeleteentry
-Filename: "{app}\BETA081-INSTALL.ini"; Section: "AeroScienceBeta081"; Key: "Version"; String: "0.8.1-beta.1"; Flags: uninsdeleteentry uninsdeletefileifempty
 
 [Run]
 Filename: "{app}\application\AeroScience.exe"; Description: "Launch AeroScience 0.8.1 Beta 1"; Flags: postinstall nowait skipifsilent unchecked

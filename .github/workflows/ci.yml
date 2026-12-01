@@ -280,6 +280,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - name: Compile Beta081 installer Pascal/recipe before long Windows regressions (structural fixtures only)
+        if: github.ref == 'refs/heads/develop/v0.8.1'
+        shell: pwsh
+        run: ./scripts/build/Test-081BetaInstallerSyntax.ps1
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
@@ -453,10 +457,6 @@ jobs:
               if (Test-Path -LiteralPath $file) { Copy-Item -LiteralPath $file -Destination $diagnostics }
             }
           }
-      - name: Compile Beta081 installer Pascal/recipe with structural fixtures only
-        if: github.ref == 'refs/heads/develop/v0.8.1'
-        shell: pwsh
-        run: ./scripts/build/Test-081BetaInstallerSyntax.ps1
       - name: Retain Beta081 structural evidence; no installer or simulator acceptance
         if: always() && github.ref == 'refs/heads/develop/v0.8.1'
         uses: actions/upload-artifact@v7

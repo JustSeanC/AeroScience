@@ -29,6 +29,7 @@ SETUP, RECEIPT, BUILD = 'AeroScience-Setup-v' + VERSION + '.exe', 'BETA081-PAYLO
 SCHEMA_PREFIX = 'aeroscience-beta081'
 BASELINE = 'ea15535c39af47f6456a10c39edd69ab99af8a9a'
 RECIPE = ROOT / 'scripts/installer/AeroScienceBeta081.iss'
+INSTALL_MARKER = ROOT / 'scripts/installer/BETA081-INSTALL.ini'
 DOCS = ROOT / 'docs/beta/v0.8.1-beta.1'
 GUIDES = ('START-HERE.html', 'INSTALL-NOTES.txt', 'KNOWN-ISSUES.md', 'TEST-CARDS.md', 'RELEASE-NOTES.md')
 REQUIRED = {
@@ -331,7 +332,8 @@ def record_installer(folder, source, compiler, vc, tools_report, ci):
         require(sha(folder / 'payload' / name) == sha(DOCS / name), 'Tester guide differs from this source.')
     value = {**identity(), 'schema': SCHEMA_PREFIX + '-installer-1', 'source_commit': source, 'installer_sha256': sha(setup),
              'payload_receipt_sha256': sha(folder / 'payload/application' / RECEIPT), 'files': inventory(folder / 'payload'),
-             'compiler': tools, 'recipe_sha256': sha(RECIPE), 'signing_policy': policy, 'setup_signature': tools['setup_signature'],
+             'compiler': tools, 'recipe_sha256': sha(RECIPE), 'ownership_marker_sha256': sha(INSTALL_MARKER),
+             'signing_policy': policy, 'setup_signature': tools['setup_signature'],
              'full_ci': proof, 'installed_acceptance': 'Not Tested', 'publication_approved': False}
     write(folder / BUILD, value)
     with (folder / (SETUP + '.sha256')).open('x', encoding='ascii', newline='\n') as output:
@@ -353,7 +355,8 @@ def verify_installer(folder, source):
             and tools.get('vc_signature') == 'Valid' and 'Microsoft Corporation' in tools.get('vc_publisher', '') and tools.get('vc_architecture') == 'x64', 'Installer/prerequisite signature policy changed.')
     require(value.get('installer_sha256') == sha(folder / SETUP) == tools.get('setup_sha256')
             and (folder / (SETUP + '.sha256')).read_text(encoding='ascii').strip() == sha(folder / SETUP) + '  ' + SETUP, 'Installer bytes/checksum differ.')
-    require(value.get('recipe_sha256') == sha(RECIPE) and value.get('files') == inventory(folder / 'payload')
+    require(value.get('recipe_sha256') == sha(RECIPE) and value.get('ownership_marker_sha256') == sha(INSTALL_MARKER)
+            and value.get('files') == inventory(folder / 'payload')
             and value.get('payload_receipt_sha256') == sha(folder / 'payload/application' / RECEIPT), 'Recipe/payload/receipt changed; use its exact source.')
     require(valid_ci(value.get('full_ci', {}), source), 'Exact-source Full CI proof is missing.')
     verify(folder / 'payload/application', source)
@@ -381,6 +384,7 @@ def verify_installed(folder, installed, source):
     from installer_release import pe
     pe(native.no_links(installed / 'unins000.exe'))
     value = verify_installer(folder, source)
+    require(sha(marker_path) == value.get('ownership_marker_sha256'), 'Installed ownership marker bytes differ from this installer receipt.')
     expected = {n.removeprefix('application/'): s for n, s in value['files'].items() if n.startswith('application/')}
     require(inventory(installed / 'application') == expected, 'Installed application bytes differ; do not inherit an earlier build pass.')
     for name in GUIDES:

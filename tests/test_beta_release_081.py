@@ -136,8 +136,12 @@ class Beta081PolicyTests(unittest.TestCase):
         self.assertNotIn('CA565DF9-FB90-4F3F-A013-351265D05DF0', recipe)
         for guard in ('SameBetaInstall', 'NoReparseAncestors', 'RegistryConflicts', 'unins000.exe',
                       'AeroScience-Beta-v0.8.0', 'Programs\\AeroScience-Beta-v0.8.0', 'AeroScience-Beta-v0.8.1',
-                      'AeroScience-Candidate-v0.8.1', 'Local\\AeroScience.Desktop', 'uninsdeletefileifempty'):
+                      'AeroScience-Candidate-v0.8.1', 'Local\\AeroScience.Desktop'):
             self.assertIn(guard, recipe)
+        self.assertIn('Source: "{#SourcePath}\\BETA081-INSTALL.ini"; DestDir: "{app}"; Flags: ignoreversion', recipe)
+        marker = beta.INSTALL_MARKER.read_text(encoding='utf-8-sig')
+        self.assertEqual('[AeroScienceBeta081]\nProduct=A081B101-37B0-4F61-9B2E-E89E876D516B\nVersion=0.8.1-beta.1\n', marker)
+        self.assertNotIn('[INI]', recipe)
         self.assertNotIn('[UninstallDelete]', recipe)
         self.assertNotIn('uninsdeletekey', recipe)
         self.assertIn('CloseApplications=no', recipe)
@@ -308,7 +312,7 @@ class Beta081InstalledBindingTests(unittest.TestCase):
         image[128:132] = b'PE\0\0'
         (self.installed / 'unins000.exe').write_bytes(image)
         (self.installed / 'application/fixture.txt').write_text('SYNTHETIC installed byte binding only')
-        (self.installed / 'BETA081-INSTALL.ini').write_text('[AeroScienceBeta081]\nProduct=A081B101-37B0-4F61-9B2E-E89E876D516B\nVersion=0.8.1-beta.1\n')
+        shutil.copyfile(beta.INSTALL_MARKER, self.installed / 'BETA081-INSTALL.ini')
         for name in beta.GUIDES:
             shutil.copyfile(beta.DOCS / name, self.installed / name)
         self.files = {'application/fixture.txt': beta.sha(self.installed / 'application/fixture.txt'),
@@ -318,7 +322,8 @@ class Beta081InstalledBindingTests(unittest.TestCase):
         self.addCleanup(mock.patch.stopall)
         mock.patch.dict(sys.modules, winreg=self.registry).start()
         mock.patch.object(beta, 'os', SimpleNamespace(name='nt', path=os.path)).start()
-        mock.patch.object(beta, 'verify_installer', return_value={'files': self.files}).start()
+        mock.patch.object(beta, 'verify_installer', return_value={'files': self.files,
+                          'ownership_marker_sha256': beta.sha(beta.INSTALL_MARKER)}).start()
         self.native = mock.patch.object(beta, 'native_integrity').start()
 
     def test_installed_binding_requires_registry_owned_marker_uninstaller_and_exact_bytes(self):
@@ -334,6 +339,13 @@ class Beta081InstalledBindingTests(unittest.TestCase):
         self.registry.QueryValueEx.return_value = (str(self.installed), 1)
         (self.installed / 'BETA081-INSTALL.ini').write_text('[AeroScienceBeta081]\nProduct=FOREIGN\nVersion=0.8.0-beta.1\n')
         with self.assertRaises(ValueError): beta.verify_installed(self.candidate, self.installed, SOURCE)
+        self.native.assert_not_called()
+
+    def test_matching_marker_fields_cannot_hide_altered_installed_ownership_bytes(self):
+        marker = self.installed / 'BETA081-INSTALL.ini'
+        marker.write_bytes(marker.read_bytes() + b'\n[Unexpected]\nChanged=true\n')
+        with self.assertRaisesRegex(ValueError, 'marker bytes differ'):
+            beta.verify_installed(self.candidate, self.installed, SOURCE)
         self.native.assert_not_called()
 
 if __name__ == '__main__': unittest.main()
