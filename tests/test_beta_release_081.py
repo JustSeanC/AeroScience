@@ -131,7 +131,7 @@ class Beta081PolicyTests(unittest.TestCase):
         self.assertFalse(value['publication_approved'])
 
     def test_installer_recipe_confines_reinstall_to_its_verified_own_identity_and_retains_data(self):
-        recipe = beta.RECIPE.read_text()
+        recipe = beta.RECIPE.read_text(encoding='utf-8-sig')
         self.assertIn('AppId={{A081B101-37B0-4F61-9B2E-E89E876D516B}', recipe)
         self.assertNotIn('CA565DF9-FB90-4F3F-A013-351265D05DF0', recipe)
         for guard in ('SameBetaInstall', 'NoReparseAncestors', 'RegistryConflicts', 'unins000.exe',
@@ -144,8 +144,8 @@ class Beta081PolicyTests(unittest.TestCase):
         self.assertIn('RestartApplications=no', recipe)
 
     def test_builder_requires_genuine_sdk_authorization_native_signatures_and_exact_ci_before_seal(self):
-        script = (ROOT / 'scripts/release/Build-081BetaCandidate.ps1').read_text()
-        publisher = (ROOT / 'scripts/build/Publish-081BetaCompanion.ps1').read_text()
+        script = (ROOT / 'scripts/release/Build-081BetaCandidate.ps1').read_text(encoding='utf-8-sig')
+        publisher = (ROOT / 'scripts/build/Publish-081BetaCompanion.ps1').read_text(encoding='utf-8-sig')
         for guard in ('RuntimeRedistributionConfirmed', 'Assert-SdkInputs', 'Verify-And-Seal-Beta-Payload',
                       'Get-AuthenticodeSignature', 'Get-InnoSetupCompilerVersion', 'Exact-Full-CI', '-AllowUnsignedBeta'):
             self.assertIn(guard, script + publisher)
@@ -183,13 +183,13 @@ class Beta081ToolbarTests(unittest.TestCase):
 
     def test_original_classic_script_compiles_to_es2017_and_has_only_exact_new_beta_authority(self):
         panel = self.stage / 'PackageSources/html_ui/InGamePanels' / beta.PANEL
-        script = (panel / 'AeroScience.js').read_text()
+        script = (panel / 'AeroScience.js').read_text(encoding='utf-8-sig')
         for text in ('AeroScience.Beta.0_8_1.Command.v1', 'AeroScience.Beta.0_8_1.Reply.v1', 'betaSource: "' + SOURCE + '"', 'betaVersion: "0.8.1-beta.1"'):
             self.assertIn(text, script)
         for old in ('validationSource:', 'validationInstance:', 'AeroScience.Beta.0_8_0.', 'AeroScience.Command.v1'):
             self.assertNotIn(old, script)
         self.assertEqual('ES2017', beta.read(self.stage / 'native-javascript.json')['target'])
-        self.assertIn('Version="0.8.1"', (self.stage / 'PackageDefinitions' / (beta.PACKAGE + '.xml')).read_text())
+        self.assertIn('Version="0.8.1"', (self.stage / 'PackageDefinitions' / (beta.PACKAGE + '.xml')).read_text(encoding='utf-8-sig'))
         self.assertFalse(list(self.stage.rglob('*.spb')))
         self.assertEqual('0.8.0-beta.1', beta.previous.VERSION)
 
@@ -221,13 +221,19 @@ class Beta081ToolbarTests(unittest.TestCase):
         (package / 'manifest.json').write_text(json.dumps(manifest))
         with self.assertRaises(ValueError): beta.community(package, SOURCE)
         def data(path):
-            text = path.read_text()
+            text = path.read_text(encoding='utf-8-sig')
             return json.JSONDecoder().raw_decode(text[text.index('=') + 1:].lstrip())[0]
-        projected = data(self.stage / 'PackageSources/html_ui/InGamePanels' / beta.PANEL / 'AeroScience.LocaleData.js')
-        full = data(ROOT / 'src/AeroScience.Engine/wwwroot/i18n/catalog.generated.js')
-        beta.locale_projection(projected, full)
-        projected['catalogs']['de-DE']['version'] = -1
-        with self.assertRaises(ValueError): beta.locale_projection(projected, full)
+        original_read = Path.read_text
+        def windows_default(path, encoding=None, errors=None):
+            return original_read(path, encoding=encoding or 'cp1252', errors=errors)
+        # Exercise the real accented catalogs with Windows' legacy default even
+        # on UTF-8 hosts. Explicit UTF-8 must preserve every version/hash check.
+        with mock.patch.object(Path, 'read_text', autospec=True, side_effect=windows_default):
+            projected = data(self.stage / 'PackageSources/html_ui/InGamePanels' / beta.PANEL / 'AeroScience.LocaleData.js')
+            full = data(ROOT / 'src/AeroScience.Engine/wwwroot/i18n/catalog.generated.js')
+            beta.locale_projection(projected, full)
+            projected['catalogs']['de-DE']['version'] = -1
+            with self.assertRaises(ValueError): beta.locale_projection(projected, full)
 
 
 class Beta081AcceptanceTests(unittest.TestCase):
