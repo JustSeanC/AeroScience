@@ -20,7 +20,7 @@ public static class EngineApplication
         // host without an override consumes the same durable profile preference.
         if(configuration["AeroScience:Telemetry"] is null)
         {
-            var preferences=new PreferenceStore(options.ConfigurationDirectory??options.DataDirectory);
+            var preferences=ApplicationProfile.Current.Preferences(options.ConfigurationDirectory??options.DataDirectory);
             if(File.Exists(preferences.SettingsPath))
             {
                 var simulator=preferences.Simulator();
@@ -59,8 +59,7 @@ public static class EngineApplication
         builder.Services.AddSingleton<AccessControl>();
         builder.Services.AddSingleton(sp => {
             var value = sp.GetRequiredService<EngineOptions>();
-            return new PreferenceStore(value.ConfigurationDirectory ?? value.DataDirectory,
-                ApplicationProfile.Current.Isolated ? ApplicationProfile.Current.ConfigurationDirectory : null,
+            return ApplicationProfile.Current.Preferences(value.ConfigurationDirectory ?? value.DataDirectory,
                 new(value.DataDirectory, value.ScienceLibraryDirectory ?? Path.Combine(value.DataDirectory,"ScienceLibrary"), EnableLan:value.EnableLan, LanAddress:value.LanAddress, SamplingIntervalMs:value.SamplingIntervalMs));
         });
         builder.Services.AddSingleton<IOrganizationCredentials,UnavailableOrganizationCredentials>();

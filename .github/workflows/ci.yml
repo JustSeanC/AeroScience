@@ -246,7 +246,7 @@ jobs:
           python3 scripts/build/smoke_aviation_recovery.py --host-dll artifacts/recovery-test-host/AeroScience.TestHost.dll
   compatibility081:
     needs: validation-scope
-    if: needs.validation-scope.outputs.tier == 'full' && github.ref == 'refs/heads/develop/v0.8.1'
+    if: needs.validation-scope.outputs.tier == 'full' && (github.ref == 'refs/heads/develop/v0.8.1' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -281,7 +281,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Compile Beta081 installer Pascal/recipe before long Windows regressions (structural fixtures only)
-        if: github.ref == 'refs/heads/develop/v0.8.1'
+        if: github.ref == 'refs/heads/develop/v0.8.1' || github.ref == 'refs/heads/main'
         shell: pwsh
         run: ./scripts/build/Test-081BetaInstallerSyntax.ps1
       - uses: actions/setup-dotnet@v6
@@ -352,7 +352,7 @@ jobs:
         run: |
           ./scripts/build/Publish-080BetaCompanion.ps1 -ExpectedSourceCommit $env:GITHUB_SHA -ArtifactsPath (Join-Path $PWD 'artifacts/beta080-structural/intermediate') -OutputDirectory (Join-Path $PWD 'artifacts/beta080-structural/app')
       - name: Publish and exercise isolated v0.8.1 candidate without native SimConnect
-        if: github.ref == 'refs/heads/develop/v0.8.1'
+        if: github.ref == 'refs/heads/develop/v0.8.1' || github.ref == 'refs/heads/main'
         shell: pwsh
         run: |
           $parent = Join-Path $env:USERPROFILE 'AeroScience-P05-Builds'
@@ -442,7 +442,7 @@ jobs:
         shell: pwsh
         run: ./scripts/build/Test-080BetaInstallerSyntax.ps1
       - name: Publish explicit Beta081 graph and verify actual isolated X-Plane startup (no SDK installer)
-        if: github.ref == 'refs/heads/develop/v0.8.1'
+        if: github.ref == 'refs/heads/develop/v0.8.1' || github.ref == 'refs/heads/main'
         shell: pwsh
         run: |
           $base = Join-Path $PWD 'artifacts/beta081-structural'
@@ -458,7 +458,7 @@ jobs:
             }
           }
       - name: Retain Beta081 structural evidence; no installer or simulator acceptance
-        if: always() && github.ref == 'refs/heads/develop/v0.8.1'
+        if: always() && (github.ref == 'refs/heads/develop/v0.8.1' || github.ref == 'refs/heads/main')
         uses: actions/upload-artifact@v7
         with:
           name: beta081-structural-evidence

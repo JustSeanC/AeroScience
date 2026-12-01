@@ -8,6 +8,8 @@ foreach($relative in @('scripts/release/Build-081BetaCandidate.ps1','scripts/bui
     [void][Management.Automation.Language.Parser]::ParseFile((Join-Path $repo $relative),[ref]$tokens,[ref]$errors)
     if($errors){throw "PowerShell syntax failed in $relative`: $($errors|Out-String)"}
 }
+python -m unittest discover -s "$repo/tests" -p test_beta_checklist_window.py -v
+if($LASTEXITCODE -ne 0){throw 'Checklist close/saved-note regression failed; no installer acceptance was granted.'}
 . "$PSScriptRoot/../release/InnoSetup.ps1"
 $compiler=Resolve-InnoSetupCompiler
 $version=Get-InnoSetupCompilerVersion -CompilerPath $compiler

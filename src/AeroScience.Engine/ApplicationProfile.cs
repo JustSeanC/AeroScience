@@ -54,10 +54,16 @@ public sealed record ApplicationProfile(bool Validation, string ValidationVersio
         EnableLan=preferences.EnableLan,LanAddress=preferences.LanAddress,SamplingIntervalMs=preferences.SamplingIntervalMs
         };
     }
-    public PreferenceStore Preferences()
+    public PreferenceStore Preferences(string? configurationDirectory = null, AppPreferences? defaults = null)
     {
-        if(Native080||Native081)ValidatePrivateMarker(ConfigurationDirectory);
-        return new(ConfigurationDirectory, Isolated ? ConfigurationDirectory : null);
+        var directory=configurationDirectory??ConfigurationDirectory;
+        if(Isolated && !Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory)).Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(ConfigurationDirectory)),StringComparison.OrdinalIgnoreCase))
+            throw new IOException($"{Name} must use its own settings folder: {ConfigurationDirectory}. Existing settings were not opened.");
+        if(Native080||Native081)ValidatePrivateMarker(directory);
+        // Tester-selected data may live on another local drive. Settings, source
+        // identity and ports remain isolated; private/legacy profiles keep confinement.
+        return new(directory, Isolated && !Beta081 ? ConfigurationDirectory : null, defaults,
+            excludedDirectories:Beta081?NativeValidationPaths.ProtectedStorageRoots(ConfigurationDirectory):null);
     }
     public void ValidatePrivateMarker(string directory)
     {
@@ -93,7 +99,7 @@ public sealed record ApplicationProfile(bool Validation, string ValidationVersio
         if (!Isolated) return;
         if (options.Port != Port || options.ConfigurationDirectory is null ||
             !Path.GetFullPath(options.ConfigurationDirectory).Equals(Path.GetFullPath(ConfigurationDirectory), StringComparison.OrdinalIgnoreCase))
-            throw new IOException($"Validation requires its isolated configuration root and port {Port}. Production was not opened.");
+            throw new IOException(Beta081?$"{Name} requires its own settings folder and port {Port}. Existing settings were not opened.":$"Validation requires its isolated configuration root and port {Port}. Production was not opened.");
         var preferences = Preferences();
         preferences.ValidateDirectory(options.DataDirectory);
         preferences.ValidateDirectory(options.ScienceLibraryDirectory ?? throw new IOException("Validation requires an explicit isolated science library."));

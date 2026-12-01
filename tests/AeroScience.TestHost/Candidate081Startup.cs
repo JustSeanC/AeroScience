@@ -24,6 +24,8 @@ internal static partial class Candidate081Probe
         new PreferenceStore(root,root).ValidateDirectory(root);
         Directory.CreateDirectory(root);
         var owner=Guid.NewGuid().ToString("N");
+        var customRoot=beta?Path.Combine(Path.GetTempPath(),"aeroscience-beta081-storage-"+owner):null;
+        if(customRoot is not null&&Directory.Exists(customRoot))throw new IOException("Preserve existing custom-storage fixture.");
         PreferenceStore.WriteAtomic(Path.Combine(root,beta?"p06a-probe-owner.json":"candidate-profile.json"),new{version=1,source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance,owner});
         using var stop=new CancellationTokenSource();var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var port=((IPEndPoint)listener.LocalEndpoint).Port;var requests=0;
         var server=Task.Run(async()=>{
@@ -31,11 +33,18 @@ internal static partial class Candidate081Probe
             catch(OperationCanceledException)when(stop.IsCancellationRequested){}
         });
         try{
-            var preferences=profile.Preferences();var initial=new StorageManager(preferences).Initialize();preferences.Save(initial with{Simulator=new(1,"xplane12",port)});
+            var preferences=profile.Preferences();
+            if(customRoot is not null)
+                new SetupCoordinator(preferences,new StorageManager(preferences),AppContext.BaseDirectory)
+                    .ConfigureStorage(Path.Combine(customRoot,"Missions"),Path.Combine(customRoot,"ScienceLibrary"),true);
+            var initial=new StorageManager(preferences).Initialize();preferences.Save(initial with{Simulator=new(1,"xplane12",port)});
             var settings=preferences.Load();var args=new[]{"--AeroScience:Telemetry=XPlane","--AeroScience:XPlanePort="+port,"--AeroScience:ConfigurationDirectory="+root,"--AeroScience:DataDirectory="+settings.MissionDirectory,"--AeroScience:ScienceLibraryDirectory="+settings.ScienceLibraryDirectory,"--AeroScience:Port="+profile.Port,"--AeroScience:RequireExistingDatabase=true"};
             await using var app=EngineApplication.Create(args);await app.StartAsync(stop.Token);
             try{
                 var providers=app.Services.GetServices<ITelemetryProvider>().ToArray();if(providers.Length!=1||providers[0] is not XPlaneTelemetryProvider)throw new IOException("Exactly the selected X-Plane provider must run.");
+                var enginePreferences=app.Services.GetRequiredService<PreferenceStore>();
+                enginePreferences.ValidateDirectory(settings.MissionDirectory);enginePreferences.ValidateDirectory(settings.ScienceLibraryDirectory);
+                if(enginePreferences.Load()!=settings)throw new IOException("Desktop setup and engine must use the same custom storage/preferences.");
                 var coordinator=app.Services.GetRequiredService<MissionCoordinator>();var deadline=DateTimeOffset.UtcNow.AddSeconds(10);
                 while(coordinator.Snapshot().Connection.Message!="ApiAccessDenied"&&DateTimeOffset.UtcNow<deadline)await Task.Delay(50);
                 var snapshot=coordinator.Snapshot();if(requests<1||snapshot.Connection.Message!="ApiAccessDenied"||snapshot.ActiveMission is not null||snapshot.Telemetry is not null)throw new IOException("API denial must remain honest, without recording or fallback.");
@@ -47,7 +56,7 @@ internal static partial class Candidate081Probe
             }finally{using var shutdown=new CancellationTokenSource(TimeSpan.FromSeconds(10));await app.StopAsync(shutdown.Token);}
             await File.WriteAllTextAsync(receipt,JsonSerializer.Serialize(new{profile=beta?"beta081":"candidate081",source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance,
                 engine_sha256=Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"AeroScience.Engine.dll")))),
-                simconnect_present=false,selected="xplane12",requests,api_denial="passed",offline_routes="passed",one_provider="passed",commbus_disabled="passed",clean_shutdown="passed",installed_acceptance="Not Tested"}));
+                simconnect_present=false,selected="xplane12",requests,api_denial="passed",offline_routes="passed",one_provider="passed",commbus_disabled="passed",clean_shutdown="passed",custom_storage=beta?"passed":"not-applicable",installed_acceptance="Not Tested"}));
         }finally{
             stop.Cancel();listener.Stop();await server.WaitAsync(TimeSpan.FromSeconds(5));Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
             if(beta)
@@ -56,6 +65,7 @@ internal static partial class Candidate081Probe
                 if(marker.RootElement.GetProperty("owner").GetString()!=owner)throw new IOException("Probe ownership changed; preserve the profile for review.");
             }
             Directory.Delete(root,true);
+            if(customRoot is not null&&Directory.Exists(customRoot))Directory.Delete(customRoot,true);
         }
     }
 

@@ -41,6 +41,8 @@ class Candidate081Tests(unittest.TestCase):
                 (repo/'one').write_text('dirty')
                 with self.assertRaises(ValueError):candidate.source_check(source,repo)
                 git('restore','one');git('switch','-c','main')
+                candidate.source_check(source,repo)
+                git('switch','-c','feature/unrelated')
                 with self.assertRaises(ValueError):candidate.source_check(source,repo)
                 git('switch','--detach',source);candidate.source_check(source,repo)
     def test_fresh_output_and_protected_overlap_checks_do_not_create_rejected_destinations(self):

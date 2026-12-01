@@ -84,7 +84,7 @@ public sealed class SettingsForm : BrandedForm
             destination = browse.SelectedPath;
         }
         var settings = app.Preferences.Load();
-        try { SetupCoordinator.ValidateDataLocation(destination, AppContext.BaseDirectory); }
+        try { app.Preferences.ValidateDirectory(destination); SetupCoordinator.ValidateDataLocation(destination, AppContext.BaseDirectory); }
         catch (Exception error) { app.ShowError(error); return; }
         if (kind == StorageKind.ScienceLibrary)
         {

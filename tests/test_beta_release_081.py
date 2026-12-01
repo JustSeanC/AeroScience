@@ -67,6 +67,8 @@ class Beta081PolicyTests(unittest.TestCase):
             with self.assertRaises(ValueError): beta.source_check(source, self.root)
             git('restore', 'source')
             git('switch', '-c', 'main')
+            beta.source_check(source, self.root)
+            git('switch', '-c', 'feature/unrelated')
             with self.assertRaises(ValueError): beta.source_check(source, self.root)
             git('switch', '--detach', source)
             beta.source_check(source, self.root)

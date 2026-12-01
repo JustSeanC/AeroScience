@@ -53,7 +53,7 @@ public sealed class MainForm : BrandedForm, IDesktopActions, IScientificFolderOp
 
     public MainForm(string configurationDirectory, bool showSetup = false)
     {
-        Preferences = new(configurationDirectory, ApplicationProfile.Current.Isolated ? ApplicationProfile.Current.ConfigurationDirectory : null); Storage = new(Preferences);
+        Preferences = ApplicationProfile.Current.Preferences(configurationDirectory); Storage = new(Preferences);
         ActiveSimulator = Preferences.Simulator();
         Preferences.ValidateDirectory(configurationDirectory);
         new MapSettings(configurationDirectory).InitializeDefaults(File.Exists(Preferences.SettingsPath) || File.Exists(Path.Combine(configurationDirectory, "missions.db")));

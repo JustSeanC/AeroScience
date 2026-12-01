@@ -63,6 +63,7 @@ public sealed class SetupWizardForm : BrandedForm
         try
         {
             var folder = database ? Path.GetDirectoryName(path)! : path;
+            app.Preferences.ValidateDirectory(folder);
             SetupCoordinator.ValidateDataLocation(folder, AppContext.BaseDirectory);
             var bytes = new LocalStorageCapacity().FreeBytes(folder);
             label.Text = WindowsPresentation.Text("windows.setupWizardForm.availableDriveSpaceGib", new Dictionary<string, object> { ["value1"] = WindowsPresentation.Format($"{bytes / 1073741824.0:0.00}"), ["value2"] = Convert.ToString(((bytes < StorageManager.LibraryLowSpaceWarningBytes ? WindowsPresentation.Text("windows.science.spaceLimited") : "")), System.Globalization.CultureInfo.InvariantCulture) ?? "" });
@@ -136,6 +137,7 @@ public sealed class SetupWizardForm : BrandedForm
                 for (var index = 0; index < folders.Length; index++)
                 {
                     var unchanged = settings.Initialized && SamePath(folders[index], index == 0 ? settings.MissionDirectory : settings.ScienceLibraryDirectory);
+                    app.Preferences.ValidateDirectory(folders[index]);
                     SetupCoordinator.ValidateDataLocation(folders[index], AppContext.BaseDirectory, requireAvailable: index == 0 || !unchanged);
                     if (!unchanged && new LocalStorageCapacity().FreeBytes(folders[index]) < StorageManager.MinimumFreeBytes) throw new IOException(WindowsPresentation.Text("windows.error.insufficientSpace"));
                 }

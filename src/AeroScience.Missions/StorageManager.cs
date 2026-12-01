@@ -26,8 +26,10 @@ public sealed class LocalStorageCapacity : IStorageCapacity
 }
 
 // Settings stay in a stable local folder independently of either movable store.
-public sealed partial class PreferenceStore(string configurationDirectory, string? confinementRoot = null, AppPreferences? defaults = null)
+public sealed partial class PreferenceStore(string configurationDirectory, string? confinementRoot = null, AppPreferences? defaults = null,
+    IEnumerable<string>? excludedDirectories = null)
 {
+    private readonly string[] excludedRoots = excludedDirectories?.Select(p => Path.TrimEndingDirectorySeparator(Path.GetFullPath(p))).ToArray() ?? [];
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, object> SettingsGates = new(StringComparer.OrdinalIgnoreCase);
     private object SettingsGate => SettingsGates.GetOrAdd(DirectoryPath, _ => new());
     public string DirectoryPath { get; } = Path.TrimEndingDirectorySeparator(Path.GetFullPath(configurationDirectory));
@@ -50,16 +52,27 @@ public sealed partial class PreferenceStore(string configurationDirectory, strin
     }
     public void ValidateDirectory(string directory)
     {
-        if (confinementRoot is null) return;
-        var root = Path.GetFullPath(confinementRoot).TrimEnd(Path.DirectorySeparatorChar);
+        if (confinementRoot is null && excludedDirectories is null) return;
         var selected = Path.GetFullPath(directory);
-        if (!Path.IsPathFullyQualified(directory) || !(selected.Equals(root, StringComparison.OrdinalIgnoreCase)
-            || selected.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)))
-            throw new IOException("Validation data must stay inside the isolated validation profile. Use a disposable archive copy; production data was not opened.");
+        if (confinementRoot is not null)
+        {
+            var root = Path.GetFullPath(confinementRoot).TrimEnd(Path.DirectorySeparatorChar);
+            if (!Path.IsPathFullyQualified(directory) || !(selected.Equals(root, StringComparison.OrdinalIgnoreCase)
+                || selected.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)))
+                throw new IOException("Validation data must stay inside the isolated validation profile. Use a disposable archive copy; production data was not opened.");
+        }
+        else if (!Path.IsPathFullyQualified(directory))
+            throw new IOException("Choose a full local folder path for mission data or the scientific Library.");
+        var normalized = Path.TrimEndingDirectorySeparator(selected);
+        foreach (var other in excludedRoots)
+            if (normalized.Equals(other, StringComparison.OrdinalIgnoreCase)
+                || normalized.StartsWith(other + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                || other.StartsWith(normalized + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                throw new IOException("Choose a separate data folder. This location overlaps another AeroScience profile or installation; existing research was not opened or moved.");
         // Resolve no links/junctions, including an ancestor of the profile itself.
         for (var current = new DirectoryInfo(selected); current is not null; current = current.Parent)
             if (current.Exists && (current.Attributes & FileAttributes.ReparsePoint) != 0)
-                throw new IOException("Validation storage cannot traverse a link or junction.");
+                throw new IOException(confinementRoot is not null ? "Validation storage cannot traverse a link or junction." : "Storage cannot traverse a link or junction.");
     }
     public void Save(AppPreferences settings)
     { lock (SettingsGate) { ValidateDirectory(DirectoryPath); ValidateDirectory(settings.MissionDirectory); ValidateDirectory(settings.ScienceLibraryDirectory); WriteAtomic(SettingsPath, settings); } }

@@ -10,7 +10,7 @@ Initialize-081NativeTools $repo
 Push-Location $repo
 try {
     python $policy source-check --source $ExpectedSourceCommit
-    if($LASTEXITCODE -ne 0){throw 'Exact clean develop/v0.8.1 or pinned detached source is required.'}
+    if($LASTEXITCODE -ne 0){throw 'Exact clean main, develop/v0.8.1 or pinned detached source is required.'}
     python $policy publication-paths --folder $OutputDirectory --intermediate $ArtifactsPath
     if($LASTEXITCODE -ne 0){throw 'Fresh opt-in beta081 publication paths were refused.'}
     $native=Join-Path $ArtifactsPath 'native-lidar'

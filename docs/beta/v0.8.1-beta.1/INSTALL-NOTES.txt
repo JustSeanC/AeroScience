@@ -10,7 +10,10 @@ No PowerShell, Git, Python, SDK, manual DLL copying or X-Plane plugin is needed 
 Windows 10 build 19045 or newer / Windows 11, x64, is required by this installer.
 
 Application default: %LOCALAPPDATA%\Programs\AeroScience-Beta-v0.8.1
-Settings/data/logs: %LOCALAPPDATA%\AeroScience-Beta-v0.8.1
+Settings/logs/default data: %LOCALAPPDATA%\AeroScience-Beta-v0.8.1
+Mission and scientific Library folders may be selected on another local drive.
+Use empty destinations in setup; explicit storage changes preserve original copies.
+Other AeroScience profiles and application folders cannot be reused as beta storage.
 Dashboard: http://127.0.0.1:5092
 MSFS toolbar: aeroscience-beta-v0-8-1-toolbar (install explicitly from this beta's Settings)
 

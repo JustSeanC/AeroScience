@@ -24,7 +24,7 @@ def source_check(source, repo=ROOT):
     existing.identities(source, '1'*32)
     def git(*args): return existing.command(['git','-C',repo,*args])
     require(git('rev-parse','HEAD') == source, 'Exact source SHA mismatch.')
-    require(git('branch','--show-current') in ('develop/v0.8.1',''), 'Use develop/v0.8.1 or an explicitly pinned detached source.')
+    require(git('branch','--show-current') in ('main','develop/v0.8.1',''), 'Use main, the retained v0.8.1 development history, or an explicitly pinned detached source.')
     require(not git('status','--porcelain','--untracked-files=all'), 'Preserve the dirty worktree; no candidate can be sealed.')
     require(git('rev-parse','--is-shallow-repository') == 'false', 'Full source history is required for P04 ancestry verification.')
     git('merge-base','--is-ancestor',BASELINE,source)

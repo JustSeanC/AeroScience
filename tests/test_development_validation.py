@@ -59,7 +59,7 @@ class DevelopmentValidationTests(unittest.TestCase):
             section=workflow.split('  '+job+':\n',1)[1].split('    steps:',1)[0]
             self.assertIn("    if: needs.validation-scope.outputs.tier == 'full'\n",section)
         compatibility=workflow.split('  compatibility081:\n',1)[1].split('    steps:',1)[0]
-        self.assertIn("if: needs.validation-scope.outputs.tier == 'full' && github.ref == 'refs/heads/develop/v0.8.1'",compatibility)
+        self.assertIn("if: needs.validation-scope.outputs.tier == 'full' && (github.ref == 'refs/heads/develop/v0.8.1' || github.ref == 'refs/heads/main')",compatibility)
         self.assertIn("  organization-deployment:", workflow)
         self.assertIn("verify_organization_container.py", workflow)
         self.assertEqual(2, workflow.count('./scripts/build/Publish-ValidationCompanion.ps1 -ArtifactsPath artifacts/validation-probe'))

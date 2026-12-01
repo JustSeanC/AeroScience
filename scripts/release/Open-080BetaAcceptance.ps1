@@ -112,11 +112,7 @@ function New-080ChecklistForm($State) {
         if($view.Grid.IsCurrentCellDirty){[void]$view.Grid.CommitEdit([Windows.Forms.DataGridViewDataErrorContexts]::Commit)}
     }.GetNewClosure())
     $close.Add_Click({$view.Form.Close()}.GetNewClosure())
-    $form.Add_FormClosing({param($sender,$event)
-        if($view.Busy){$event.Cancel=$true;return}
-        $request=Get-080ChecklistRequestForClose $view
-        if($request -and [Windows.Forms.MessageBox]::Show('You have unsaved notes. Close without saving them?','Unsaved notes','YesNo','Question') -ne 'Yes'){$event.Cancel=$true}
-    }.GetNewClosure())
+    $form.Add_FormClosing((New-080ChecklistCloseHandler $view))
     Set-080ChecklistRows $view $State
     return $view
 }
@@ -126,6 +122,17 @@ function Get-080ChecklistRequestForClose($View) {
     foreach($row in $View.Grid.Rows){$old=$View.Initial[[string]$row.Tag]
         if([string]$row.Cells[1].Value -cne [string]$old.outcome -or [string]$row.Cells[2].Value -cne [string]$old.notes){return $true}}
     return $false
+}
+
+function New-080ChecklistCloseHandler($View) {
+    # GetNewClosure creates a dynamic module. Capture the callable itself so
+    # events can run after the script-local helper's creator scope has exited.
+    $pendingChanges=${function:Get-080ChecklistRequestForClose}
+    return {param($sender,$event)
+        if($View.Busy){$event.Cancel=$true;return}
+        $request=& $pendingChanges $View
+        if($request -and [Windows.Forms.MessageBox]::Show('You have unsaved notes. Close without saving them?','Unsaved notes','YesNo','Question') -ne 'Yes'){$event.Cancel=$true}
+    }.GetNewClosure()
 }
 
 # Verification reads the original sealed build and its receipt. This helper and
