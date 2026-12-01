@@ -3,7 +3,8 @@
 param(
     [Parameter(Mandatory)][string]$CandidateFolder,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedSourceCommit,
-    [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ExpectedReceiptSha256
+    [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ExpectedReceiptSha256,
+    [ValidateSet('080','081')][string]$BetaVariant='080'
 )
 $ErrorActionPreference='Stop'
 if(-not $IsWindows){throw 'Open this basic Beta 1 checklist on the Windows candidate test PC.'}
@@ -15,7 +16,7 @@ $repo=(Resolve-Path "$PSScriptRoot/../..").Path
 function Invoke-080ChecklistData([string]$Action,[object]$Request=$null) {
     $start=[Diagnostics.ProcessStartInfo]::new()
     $start.FileName=(Get-Command python -ErrorAction Stop).Source
-    foreach($argument in @("$repo/scripts/release/beta_checklist_080.py",$Action,'--folder',$CandidateFolder,
+    foreach($argument in @("$repo/scripts/release/beta_checklist_$BetaVariant.py",$Action,'--folder',$CandidateFolder,
         '--source',$ExpectedSourceCommit,'--receipt-hash',$ExpectedReceiptSha256.ToLowerInvariant())){
         $start.ArgumentList.Add($argument)
     }
@@ -132,7 +133,8 @@ function Get-080ChecklistRequestForClose($View) {
 Write-Host 'Verifying exact Beta installer bytes and loading separate basic acceptance. Nothing is installed or launched.'
 $state=Invoke-080ChecklistData 'load'
 $view=New-080ChecklistForm $state
-$view.Form.Text='AeroScience v0.8.0 Beta 1 — Basic installer acceptance'
+$betaVersion=if($BetaVariant -eq '081'){'0.8.1'}else{'0.8.0'}
+$view.Form.Text="AeroScience v$betaVersion Beta 1 — Basic installer acceptance"
 $view.Form.AccessibleName='Exact Beta 1 installer acceptance'
 $intro=$view.Form.Controls[0].GetControlFromPosition(0,0)
 $intro.Text="Test this exact Beta 1 installer. Earlier private validation results are separate.`r`nOnly these basic checks are required before distribution; longer flights, large data, broad hardware and fluent language review are beta testing cards.`r`nInstaller SHA-256: $($state.installer_sha256)"

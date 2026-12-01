@@ -390,6 +390,7 @@ jobs:
             artifacts/native080-structural/app/LidarRuntime/build.json
             src/AeroScience.Missions/obj/native-lidar/**/build.json
             artifacts/candidate081-diagnostics/**
+            artifacts/beta081-structural/diagnostics/**
             artifacts/p05-windows-storage.json
           if-no-files-found: ignore
           retention-days: 7
@@ -436,6 +437,34 @@ jobs:
       - name: Compile Beta080 installer recipe with structural fixtures only
         shell: pwsh
         run: ./scripts/build/Test-080BetaInstallerSyntax.ps1
+      - name: Publish explicit Beta081 graph and verify actual isolated X-Plane startup (no SDK installer)
+        if: github.ref == 'refs/heads/develop/v0.8.1'
+        shell: pwsh
+        run: |
+          $base = Join-Path $PWD 'artifacts/beta081-structural'
+          $diagnostics = Join-Path $base 'diagnostics'
+          try {
+            ./scripts/build/Publish-081BetaCompanion.ps1 -ExpectedSourceCommit $env:GITHUB_SHA -ArtifactsPath (Join-Path $base 'intermediate') -OutputDirectory (Join-Path $base 'application') -AllowUnsignedBeta
+            if ($LASTEXITCODE -ne 0) { throw 'Beta081 graph/native/startup verification failed.' }
+          } finally {
+            [IO.Directory]::CreateDirectory($diagnostics) | Out-Null
+            foreach ($name in @('compiled-profile.json','startup-no-simconnect.json','lidar-check.json','native-dependencies.json','LidarRuntime/build.json')) {
+              $file = Join-Path $base ('application/' + $name)
+              if (Test-Path -LiteralPath $file) { Copy-Item -LiteralPath $file -Destination $diagnostics }
+            }
+          }
+      - name: Compile Beta081 installer Pascal/recipe with structural fixtures only
+        if: github.ref == 'refs/heads/develop/v0.8.1'
+        shell: pwsh
+        run: ./scripts/build/Test-081BetaInstallerSyntax.ps1
+      - name: Retain Beta081 structural evidence; no installer or simulator acceptance
+        if: always() && github.ref == 'refs/heads/develop/v0.8.1'
+        uses: actions/upload-artifact@v7
+        with:
+          name: beta081-structural-evidence
+          path: artifacts/beta081-structural/diagnostics/**
+          if-no-files-found: ignore
+          retention-days: 14
       # Public-repository CI validates builds without publishing alpha binaries.
       # Release publication is an explicit maintainer action, not a push side effect.
   organization-deployment:

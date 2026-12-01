@@ -14,14 +14,17 @@ internal static partial class Candidate081Probe
 {
     // Run only from a scratch harness overlaid with the actual published runtime.
     // Disposable profile and local denial server; no installed simulator is used.
-    internal static async Task Startup(string receipt)
+    internal static async Task Startup(string receipt,bool beta=false)
     {
         var profile=ApplicationProfile.Current;
-        if(!OperatingSystem.IsWindows()||!profile.Native081)throw new InvalidOperationException("Actual candidate Windows graph required.");
+        if(!OperatingSystem.IsWindows()||!(beta?profile.Beta081:profile.Native081))throw new InvalidOperationException("Actual matching v0.8.1 Windows graph required.");
         var root=profile.ConfigurationDirectory;
         if(Directory.Exists(root)||File.Exists(receipt))throw new IOException("Preserve existing candidate/probe output; choose a fresh compiled instance.");
         if(File.Exists(Path.Combine(AppContext.BaseDirectory,"SimConnect.dll")))throw new IOException("The SimConnect-free launch probe must not have a native SimConnect DLL.");
-        Directory.CreateDirectory(root);PreferenceStore.WriteAtomic(Path.Combine(root,"candidate-profile.json"),new{version=1,source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance});
+        new PreferenceStore(root,root).ValidateDirectory(root);
+        Directory.CreateDirectory(root);
+        var owner=Guid.NewGuid().ToString("N");
+        PreferenceStore.WriteAtomic(Path.Combine(root,beta?"p06a-probe-owner.json":"candidate-profile.json"),new{version=1,source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance,owner});
         using var stop=new CancellationTokenSource();var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var port=((IPEndPoint)listener.LocalEndpoint).Port;var requests=0;
         var server=Task.Run(async()=>{
             try{while(!stop.IsCancellationRequested){using var client=await listener.AcceptTcpClientAsync(stop.Token);await using var stream=client.GetStream();var buffer=new byte[4096];var count=await stream.ReadAsync(buffer,stop.Token);var request=Encoding.ASCII.GetString(buffer,0,count);if(!request.StartsWith("GET /api/capabilities ",StringComparison.Ordinal))throw new IOException("Unexpected simulator operation in fixture.");Interlocked.Increment(ref requests);await stream.WriteAsync(Encoding.ASCII.GetBytes("HTTP/1.1 403 Forbidden\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}"),stop.Token);}}
@@ -42,11 +45,28 @@ internal static partial class Candidate081Probe
                 foreach(var route in new[]{"/api/plans","/api/science/datasets","/api/science/sources","/api/settings/simulator"}){using var response=await http.GetAsync(route);if(!response.IsSuccessStatusCode)throw new IOException("Offline route failed: "+route);}
                 if(preferences.Simulator().Id!="xplane12"||app.Services.GetRequiredService<MissionStore>().List().Count!=0)throw new IOException("Startup changed source or created flight evidence.");
             }finally{using var shutdown=new CancellationTokenSource(TimeSpan.FromSeconds(10));await app.StopAsync(shutdown.Token);}
-            await File.WriteAllTextAsync(receipt,JsonSerializer.Serialize(new{profile="candidate081",source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance,
+            await File.WriteAllTextAsync(receipt,JsonSerializer.Serialize(new{profile=beta?"beta081":"candidate081",source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance,
                 engine_sha256=Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"AeroScience.Engine.dll")))),
                 simconnect_present=false,selected="xplane12",requests,api_denial="passed",offline_routes="passed",one_provider="passed",commbus_disabled="passed",clean_shutdown="passed",installed_acceptance="Not Tested"}));
         }finally{
-            stop.Cancel();listener.Stop();await server.WaitAsync(TimeSpan.FromSeconds(5));Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();Directory.Delete(root,true);
+            stop.Cancel();listener.Stop();await server.WaitAsync(TimeSpan.FromSeconds(5));Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            if(beta)
+            {
+                using var marker=JsonDocument.Parse(File.ReadAllText(Path.Combine(root,"p06a-probe-owner.json")));
+                if(marker.RootElement.GetProperty("owner").GetString()!=owner)throw new IOException("Probe ownership changed; preserve the profile for review.");
+            }
+            Directory.Delete(root,true);
         }
+    }
+
+    internal static void StartupBeta(string receipt)
+    {
+        using var exclusion=new Mutex(false,ApplicationProfile.DesktopMutex);
+        bool acquired;
+        try{acquired=exclusion.WaitOne(0);}catch(AbandonedMutexException){acquired=true;}
+        if(!acquired)throw new IOException("Close AeroScience yourself before the disposable startup probe. No application was stopped.");
+        // A Windows mutex is thread-affine. Hold and release it on this maintainer
+        // thread while the asynchronous fixture runs on its normal continuations.
+        try{Startup(receipt,true).GetAwaiter().GetResult();}finally{exclusion.ReleaseMutex();}
     }
 }

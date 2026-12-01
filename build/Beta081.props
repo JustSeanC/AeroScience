@@ -1,0 +1,16 @@
+<Project>
+  <!-- Opt-in tester graph. Default/private/accepted Beta080 recipes stay unchanged. -->
+  <PropertyGroup>
+    <Version>0.8.1-beta.1</Version>
+    <PackageVersion>0.7.0</PackageVersion>
+    <AssemblyVersion>0.8.1.0</AssemblyVersion>
+    <FileVersion>0.8.1.1</FileVersion>
+    <InformationalVersion>0.8.1-beta.1</InformationalVersion>
+    <ReleaseChannel>beta</ReleaseChannel>
+    <Product>AeroScience v0.8.1 Beta 1</Product>
+    <AssemblyTitle>AeroScience v0.8.1 Beta 1</AssemblyTitle>
+  </PropertyGroup>
+  <Target Name="ValidateBeta081Identity" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(AeroScienceValidation)' == 'true' Or '$(AeroScienceBeta080)' == 'true' Or '$(AeroScienceCandidate081)' == 'true'" Text="Beta081 cannot be combined with another application profile." />
+  </Target>
+</Project>

@@ -9,6 +9,8 @@ if(args is ["--organization-notification-fixture"]){await AeroScience.TestHost.O
 if(args is ["--terrain-elevation-probe",var terrainOriginal,var terrainOutput]){await AeroScience.TestHost.TerrainElevationProbe.Run(terrainOriginal,terrainOutput);return;}
 if(args is ["--retained-raster-probe",var rasterSource,var rasterOutput]){AeroScience.TestHost.RetainedRasterProbe.Run(rasterSource,rasterOutput);return;}
 if(args is ["--candidate-startup-081",var candidateStartupReceipt]){await Candidate081Probe.Startup(candidateStartupReceipt);return;}
+if(args is ["--beta081-startup",var beta081StartupReceipt]){Candidate081Probe.StartupBeta(beta081StartupReceipt);return;}
+if(args is ["--profile-probe-beta081",var beta081Assembly,var beta081Source]){Beta081Probe.Inspect(beta081Assembly,beta081Source);return;}
 if(args is ["--p05-persistence-fixture",var p05FixtureRoot]){Persistence081Probe.Create(p05FixtureRoot);return;}
 if(args is ["--p05-persistence-verify",var p05VerifyRoot]){Persistence081Probe.Verify(p05VerifyRoot);return;}
 if(args is ["--profile-probe-081",var candidateAssembly,var candidateSource,var candidateInstance]){Candidate081Probe.Inspect(candidateAssembly,candidateSource,candidateInstance);return;}

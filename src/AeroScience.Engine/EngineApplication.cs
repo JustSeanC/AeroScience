@@ -222,7 +222,7 @@ public static class EngineApplication
         app.MapGet("/api/toolbar/bridge",(ToolbarBridgeStatus status)=>status.Snapshot());
         app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = ApplicationUpdates.CurrentVersion }));
         app.MapGet("/api/build", () => new {
-            profile = ApplicationProfile.Current.Beta080 ? "beta080" : ApplicationProfile.Current.Validation ? "validation" : "production",
+            profile = ApplicationProfile.Current.Beta081 ? "beta081" : ApplicationProfile.Current.Beta080 ? "beta080" : ApplicationProfile.Current.Validation ? "validation" : "production",
             version = ApplicationUpdates.CurrentVersion,
             channel = ApplicationProfile.Current.Channel,
             name = ApplicationProfile.Current.Name,

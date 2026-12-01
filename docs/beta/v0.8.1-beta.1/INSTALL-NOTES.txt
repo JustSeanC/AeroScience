@@ -1,0 +1,33 @@
+AeroScience v0.8.1 Beta 1 — Windows x64 tester installation
+
+1. Use only the owner-approved AeroScience-Setup-v0.8.1-beta.1.exe download.
+2. Exit every AeroScience companion (including the tray), and close MSFS/package builder.
+3. Run Setup. It may request approval for the signed Microsoft Visual C++ prerequisite.
+4. Open the AeroScience 0.8.1 Beta 1 shortcut and follow normal setup.
+5. Select your simulator in Settings. Save, exit and reopen the companion to change it.
+
+No PowerShell, Git, Python, SDK, manual DLL copying or X-Plane plugin is needed by testers.
+Windows 10 build 19045 or newer / Windows 11, x64, is required by this installer.
+
+Application default: %LOCALAPPDATA%\Programs\AeroScience-Beta-v0.8.1
+Settings/data/logs: %LOCALAPPDATA%\AeroScience-Beta-v0.8.1
+Dashboard: http://127.0.0.1:5092
+MSFS toolbar: aeroscience-beta-v0-8-1-toolbar (install explicitly from this beta's Settings)
+
+MSFS and X-Plane share this beta's Library. Your v0.8.0 Beta 1 settings/research are not adopted.
+Only one AeroScience desktop companion can run at once. No automatic update changes channels.
+Repair/reinstall is allowed only in this beta's registered, marked installation folder.
+If that folder cannot be verified or has unexpected files, stop and ask the owner; do not
+delete research or remove unrelated apps to make Setup proceed.
+
+Uninstall removes the beta application, not its research. Its optional MSFS package is
+removed separately through beta Settings with MSFS closed. Older packages stay intact.
+To return to your accepted app, exit this beta and open the older shortcut explicitly.
+
+Real X-Plane acceptance is still underway. Live X-Plane organization monitoring is disabled.
+Start with short disposable tests and check disk use. Unsupported measurements remain unavailable.
+Read START-HERE.html, KNOWN-ISSUES.md and TEST-CARDS.md for the simple testing workflow.
+
+The owner must disclose any unsigned-beta build. Do not disable Windows security. Stop
+if the filename, version, expected checksum or publisher warning differs from the approved copy.
+Use Collect Feedback in the companion for a local, reviewed feedback ZIP. Nothing uploads automatically.

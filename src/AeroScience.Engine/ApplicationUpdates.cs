@@ -15,7 +15,7 @@ public static class ReleaseVersions
 }
 public sealed class ApplicationUpdates
 {
-    public static string CurrentVersion => ApplicationProfile.Current.Native081 ? "0.8.1-candidate" : ApplicationProfile.Current.Beta080 ? ApplicationProfile.BetaVersion : "0.7.0";
+    public static string CurrentVersion => ApplicationProfile.Current.Native081 ? "0.8.1-candidate" : ApplicationProfile.Current.TesterBeta ? ApplicationProfile.Current.TesterVersion : "0.7.0";
     private readonly ApplicationProfile profile;
     private readonly string currentVersion;
     private readonly string path;
@@ -25,13 +25,13 @@ public sealed class ApplicationUpdates
     private UpdateSnapshot state;
     public ApplicationUpdates(string directory, HttpClient? client = null, ApplicationProfile? profile = null)
     {
-        this.profile=profile??ApplicationProfile.Current;currentVersion=this.profile.Native081?"0.8.1-candidate":this.profile.Beta080?ApplicationProfile.BetaVersion:CurrentVersion;
+        this.profile=profile??ApplicationProfile.Current;currentVersion=this.profile.Native081?"0.8.1-candidate":this.profile.TesterBeta?this.profile.TesterVersion:CurrentVersion;
         path = Path.Combine(directory, "updates.json"); http = client ?? new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(8), MaxResponseContentBufferSize = 2097152 };
         state = new(currentVersion, this.profile.Beta080 ? new(false,true) : new());
         try { if (File.Exists(path)) state = (JsonSerializer.Deserialize<UpdateSnapshot>(File.ReadAllText(path)) ?? state) with { CurrentVersion = currentVersion }; }
         catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException) { state = state with { Message = "Update preferences unavailable; configure them in Settings. Offline work remains available.", Preferences = new(false) }; }
         if(state.Preferences is null)state=state with{Preferences=new(false),Available=null,Message="Update preferences are invalid; offline work remains available. Review Settings → Updates."};
-        if(this.profile.Native081)state=state with{Available=null,Preferences=new(false)};
+        if(this.profile.Native081||this.profile.Beta081)state=state with{Available=null,Preferences=new(false)};
         if (state.Available is { } cached && !ValidCachedRelease(cached)) state = state with { Available = null, LastCheckedUtc = null };
     }
     private bool ValidCachedRelease(AvailableRelease release)
@@ -48,11 +48,15 @@ public sealed class ApplicationUpdates
     private static bool BetaTag(string tag)=>Regex.IsMatch(tag,@"^v?0\.8\.0-beta\.[1-9][0-9]*$");
     private void Save() => PreferenceStore.WriteAtomic(path, state);
     public UpdateSnapshot Configure(UpdatePreferences preferences)
-    { lock (gate) { state = state with { Preferences = preferences, Available = null, LastCheckedUtc = null }; Save(); return state; } }
+    { lock (gate) { state = state with { Preferences = profile.Beta081 ? new(false) : preferences, Available = null, LastCheckedUtc = null }; Save(); return state; } }
     public UpdateSnapshot RemindLater()
     { lock (gate) { state = state with { RemindAfterUtc = DateTimeOffset.UtcNow.AddDays(1) }; Save(); return state; } }
     public async Task<UpdateSnapshot> Check(bool force = false, CancellationToken token = default)
     {
+        if(profile.Beta081)
+        {
+            lock(gate)return state=state with{Available=null,Preferences=new(false),Message="Controlled v0.8.1 tester beta. Install only the next owner-approved beta manually; automatic and unrelated-channel updates are disabled."};
+        }
         if (profile.Validation)
         {
             lock (gate) return state = state with { Available=null, Preferences=new(false), Message=profile.Native081?"Private v0.8.1 candidate. Rebuild from develop/v0.8.1; public installers do not update this profile.":"Private validation profile. Rebuild from develop/v0.7.0; public installers do not update this profile." };

@@ -9,7 +9,7 @@ import uuid
 import beta_release_080 as beta
 from checklist_080 import _save_lock
 
-def state(folder,source,receipt_hash):
+def state(folder,source,receipt_hash,beta=beta):
     receipt=beta.verify_installer(folder,source)
     beta.require(beta.sha(folder/beta.BUILD)==receipt_hash,'Installer receipt differs from the independently retained hash.')
     events=beta.native.no_links(folder/'Acceptance-Events');latest={}
@@ -18,7 +18,7 @@ def state(folder,source,receipt_hash):
         for p in paths:
             event=beta.read(beta.native.no_links(p))
             if (event.get('source_commit'),event.get('installer_sha256'),event.get('installer_receipt_sha256'))!=(source,receipt['installer_sha256'],receipt_hash):continue
-            beta.require(event.get('schema')=='aeroscience-beta080-observation-1' and event.get('test_id') in beta.REQUIRED,'Foreign/corrupt beta event.')
+            beta.require(event.get('schema')==getattr(beta,'SCHEMA_PREFIX','aeroscience-beta080')+'-observation-1' and event.get('test_id') in beta.REQUIRED,'Foreign/corrupt beta event.')
             beta.require(event.get('outcome') in ['Passed','Failed','Blocked','Not Tested']
                 and isinstance(event.get('notes'),str) and len(event['notes'])<=4000
                 and type(event.get('personally_observed')) is bool,'Malformed beta observation.')
@@ -33,17 +33,17 @@ def state(folder,source,receipt_hash):
             'personally_observed':latest[key]['event']['personally_observed'] if key in latest else False,
             'revision':latest[key]['revision'] if key in latest else None} for key,name in beta.REQUIRED.items()]}
 
-def acceptance(folder,source,receipt_hash):
-    view=state(folder,source,receipt_hash);value=beta.acceptance(source,view['installer_sha256'],receipt_hash)
+def acceptance(folder,source,receipt_hash,beta=beta):
+    view=state(folder,source,receipt_hash,beta=beta);value=beta.acceptance(source,view['installer_sha256'],receipt_hash)
     value['tests']={r['id']:{'name':beta.REQUIRED[r['id']],'outcome':r['outcome'],'notes':r['notes'],'personally_observed':r['personally_observed']} for r in view['rows']}
     return value
 
-def save(folder,source,receipt_hash,request):
+def save(folder,source,receipt_hash,request,beta=beta):
     beta.require(isinstance(request,dict) and set(request)=={'entries','observed'} and type(request['observed']) is bool
         and isinstance(request['entries'],list) and 1<=len(request['entries'])<=len(beta.REQUIRED),'Choose changed basic beta checks.')
     directory=beta.native.no_links(folder/'Acceptance-Events')
     with _save_lock(directory):
-        current=state(folder,source,receipt_hash);rows={r['id']:r for r in current['rows']};prepared=[];seen=set()
+        current=state(folder,source,receipt_hash,beta=beta);rows={r['id']:r for r in current['rows']};prepared=[];seen=set()
         for row in request['entries']:
             beta.require(isinstance(row,dict) and set(row)=={'id','outcome','notes','revision'},'Unexpected observation fields.')
             key=row['id'];beta.require(isinstance(key,str) and key in rows and key not in seen and row['outcome'] in ['Passed','Failed','Blocked','Not Tested'],'Unknown or duplicate required check. Deferred cards do not belong here.');seen.add(key)
@@ -58,28 +58,28 @@ def save(folder,source,receipt_hash,request):
                 beta.verify_installed(folder,Path(proof['installed_directory']),source)
             prepared.append(row)
         for row in prepared:
-            value={'schema':'aeroscience-beta080-observation-1','source_commit':source,'installer_sha256':current['installer_sha256'],
+            value={'schema':getattr(beta,'SCHEMA_PREFIX','aeroscience-beta080')+'-observation-1','source_commit':source,'installer_sha256':current['installer_sha256'],
                 'installer_receipt_sha256':receipt_hash,'test_id':row['id'],'outcome':row['outcome'],'notes':row['notes'],
                 'personally_observed':request['observed'],'observed_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'publication_approved':False}
             beta.write(directory/(dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex+'.json'),value)
-        return {'saved':len(prepared),'state':state(folder,source,receipt_hash)}
+        return {'saved':len(prepared),'state':state(folder,source,receipt_hash,beta=beta)}
 
-def installed(folder,source,receipt_hash,request):
-    state(folder,source,receipt_hash);path=beta.native.no_links(request['installed_directory']);receipt=beta.verify_installed(folder,path,source)
-    proof={'schema':'aeroscience-beta080-installed-1','source_commit':source,'installer_sha256':receipt['installer_sha256'],'installed_directory':str(path),'outcome':'Passed','checked_utc':beta.native.utc()}
+def installed(folder,source,receipt_hash,request,beta=beta):
+    state(folder,source,receipt_hash,beta=beta);path=beta.native.no_links(request['installed_directory']);receipt=beta.verify_installed(folder,path,source)
+    proof={'schema':getattr(beta,'SCHEMA_PREFIX','aeroscience-beta080')+'-installed-1','source_commit':source,'installer_sha256':receipt['installer_sha256'],'installed_directory':str(path),'outcome':'Passed','checked_utc':beta.native.utc()}
     directory=beta.native.no_links(folder/'Installed-Checks');directory.mkdir(exist_ok=True)
     beta.write(directory/(dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex+'.json'),proof)
     return {'message':'Installed application bytes and decoder verified. Actual Windows/MSFS observations still require your confirmation.'}
 
-def main():
+def main(policy=beta):
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('action',choices=['load','save','installed','export']);parser.add_argument('--folder',type=Path,required=True);parser.add_argument('--source',required=True);parser.add_argument('--receipt-hash',required=True);args=parser.parse_args()
     try:
-        if args.action=='load':result=state(args.folder,args.source,args.receipt_hash)
+        if args.action=='load':result=state(args.folder,args.source,args.receipt_hash,beta=policy)
         elif args.action=='export':
-            value=acceptance(args.folder,args.source,args.receipt_hash);path=args.folder/('OBSERVED-ACCEPTANCE-'+uuid.uuid4().hex+'.json');beta.write(path,value);result={'acceptance_path':str(path)}
+            value=acceptance(args.folder,args.source,args.receipt_hash,beta=policy);path=args.folder/('OBSERVED-ACCEPTANCE-'+uuid.uuid4().hex+'.json');policy.write(path,value);result={'acceptance_path':str(path)}
         else:
-            raw=sys.stdin.buffer.read(131073);beta.require(len(raw)<=131072,'Oversized request.');request=json.loads(raw.decode('utf-8'))
-            result=(save if args.action=='save' else installed)(args.folder,args.source,args.receipt_hash,request)
+            raw=sys.stdin.buffer.read(131073);policy.require(len(raw)<=131072,'Oversized request.');request=json.loads(raw.decode('utf-8'))
+            result=(save if args.action=='save' else installed)(args.folder,args.source,args.receipt_hash,request,beta=policy)
         print(json.dumps(result))
     except (ValueError,OSError,KeyError,TypeError) as e:parser.exit(1,'Beta acceptance refused: '+str(e)+'\n')
 

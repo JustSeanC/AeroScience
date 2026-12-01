@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroScience v0.8.1 Beta 1 — Start here</title>
+<style>
+:root{color-scheme:light dark;font:1.1rem/1.6 system-ui,sans-serif}body{max-width:48rem;margin:auto;padding:1.5rem}h1,h2{line-height:1.2}a{color:light-dark(#064d9b,#9dccff)}a:focus-visible{outline:3px solid;outline-offset:4px}.notice{border:2px solid;padding:1rem;border-radius:.4rem}li{margin:.65rem 0}code{overflow-wrap:anywhere}nav{display:flex;gap:1rem;flex-wrap:wrap}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<main>
+<h1>AeroScience v0.8.1 Beta 1</h1>
+<p>Windows x64 · Microsoft Flight Simulator 2024 and X-Plane 12 · controlled tester beta</p>
+<p class="notice"><strong>This is a testing build.</strong> Real X-Plane validation is still underway. Start with short, disposable flights. Keep your existing AeroScience installation and original research.</p>
+<nav aria-label="Tester documents"><a href="KNOWN-ISSUES.md">Known issues</a><a href="TEST-CARDS.md">Things to try</a><a href="RELEASE-NOTES.md">Release notes</a><a href="INSTALL-NOTES.txt">Install notes</a></nav>
+<h2>1. Install</h2>
+<ol>
+<li>Get <strong>AeroScience-Setup-v0.8.1-beta.1.exe</strong> from the owner-approved tester download. The release page must identify this version and its checksum.</li>
+<li>Exit any running AeroScience companion, including its tray icon. Close MSFS and its package builder before installation.</li>
+<li>Open the installer and follow its steps. Microsoft Visual C++ may ask for administrator approval. Do not disable Windows security to install a beta. If the owner disclosed an unsigned build, Windows may show a publisher warning; stop if the file or warning does not match the approved download.</li>
+<li>Open the <strong>AeroScience 0.8.1 Beta 1</strong> shortcut. Your older app is separate. The new beta begins with its own settings and empty research folders.</li>
+</ol>
+<p>You do not need PowerShell, Git, Python, an SDK, a plugin or developer tools to use this installer.</p>
+<h2>2. Choose your simulator</h2>
+<p>Open <strong>Settings → Simulator</strong>. Choose <strong>Microsoft Flight Simulator 2024</strong> or <strong>X-Plane 12</strong>, save, then exit and reopen this beta to apply the choice. It connects to one selected simulator. It will not switch to the other one automatically.</p>
+<ul>
+<li><strong>X-Plane:</strong> use X-Plane 12.1.1 or later and its built-in local web API. Start X-Plane. If access is denied, check X-Plane’s network security settings. The normal local API port is 8086; Advanced Settings is only needed if you changed it. No plugin or in-game AeroScience panel is required.</li>
+<li><strong>MSFS:</strong> use the existing setup flow. Install this beta’s matching toolbar through its Settings with MSFS closed, then open the <strong>v0.8.1 Beta 1</strong> panel in MSFS. Older AeroScience panels are separate and must not control this beta.</li>
+<li><strong>Neither simulator running:</strong> Planner, Library and archived Results remain available. A connection indicator is not proof that recording or science is running.</li>
+</ul>
+<h2>3. Try a short flight</h2>
+<p>Create a disposable mission. <strong>Start Recording</strong> and <strong>Start/Arm Science</strong> are separate actions. Check that pausing science leaves recording running. End the test and inspect Results: the actual simulator source, aircraft and evidence limitations should remain clear after restarting.</p>
+<p>Both simulators share one Library <em>inside this beta</em>. Use separate recordings when changing simulator. Your v0.8.0 Library is not automatically copied or migrated.</p>
+<h2>4. Know the limits</h2>
+<ul>
+<li>X-Plane organization live monitoring is disabled. Joining an organization never grants sharing or upload consent.</li>
+<li>Unsupported scientific channels stay unavailable. Some mappings and geometry still need real-simulator validation. Historical satellite, elevation and LiDAR sources are not measurements collected by the simulated aircraft.</li>
+<li>Source-qualified X-Plane evidence can use substantial storage. Begin with short tests and check storage use.</li>
+<li>Automatic updates are disabled for this controlled beta. Use only the next owner-approved tester installer.</li>
+</ul>
+<h2>5. Report a problem</h2>
+<p>Use <strong>Collect Feedback</strong> in the companion to open “Report a problem.” Describe what you expected, what happened and how to repeat it. Include the simulator/aircraft version and a reviewed screenshot if useful. Save the feedback ZIP, inspect it, then share it manually with the owner. Nothing is uploaded automatically. Do not send credentials or original research files unless separately agreed.</p>
+<h2>Return to your older installation</h2>
+<p>Exit this beta and explicitly open your older AeroScience shortcut. To remove the beta, choose <strong>AeroScience 0.8.1 Beta 1</strong> in Windows installed apps. Uninstalling removes the application, not research. An optional beta toolbar is removed separately through this beta’s Settings with MSFS closed. Do not remove older Community packages.</p>
+<p>Need the longer tests? See <a href="TEST-CARDS.md">test cards</a>. The owner’s short installation check comes before broad tester distribution; endurance and the full scientific matrix remain testing work.</p>
+</main></html>

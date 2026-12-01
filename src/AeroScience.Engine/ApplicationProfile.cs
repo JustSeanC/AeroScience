@@ -5,17 +5,22 @@ using AeroScience.Missions;
 namespace AeroScience.Engine;
 
 // Selected at compilation, never by editable preferences or a command-line switch.
-public sealed record ApplicationProfile(bool Validation, string ValidationVersion = "0.7.0", string? Instance = null, bool Beta080 = false, bool Candidate081 = false)
+public sealed record ApplicationProfile(bool Validation, string ValidationVersion = "0.7.0", string? Instance = null, bool Beta080 = false, bool Candidate081 = false, bool Beta081 = false)
 {
     public const string BetaVersion = "0.8.0-beta.1";
-    public bool Isolated => Validation || Beta080;
-    public string Channel => Beta080 ? "beta" : Validation ? "validation" : "prerelease";
+    public const string Beta081Version = "0.8.1-beta.1";
+    public bool TesterBeta => Beta080 || Beta081;
+    public string TesterVersion => Beta081 ? Beta081Version : BetaVersion;
+    public bool Isolated => Validation || TesterBeta;
+    public string Channel => TesterBeta ? "beta" : Validation ? "validation" : "prerelease";
     public static ApplicationProfile Current { get; } = FromAssembly(typeof(ApplicationProfile).Assembly);
     public static ApplicationProfile FromAssembly(Assembly assembly)
     {
         var metadata=assembly.GetCustomAttributes<AssemblyMetadataAttribute>().GroupBy(a=>a.Key).ToDictionary(g=>g.Key,g=>g.Last().Value);
+        if(metadata.GetValueOrDefault("AeroScienceProfile")=="beta081" && assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Count(a=>a.Key=="AeroScienceProfile")!=1)
+            throw new InvalidOperationException("Beta081 cannot adopt another compiled profile.");
         return new(metadata.GetValueOrDefault("AeroScienceProfile") is "validation" or "candidate081",
-            metadata.GetValueOrDefault("AeroScienceValidationVersion")??"0.7.0",metadata.GetValueOrDefault("AeroScienceValidationInstance"),metadata.GetValueOrDefault("AeroScienceProfile")=="beta080",metadata.GetValueOrDefault("AeroScienceProfile")=="candidate081");
+            metadata.GetValueOrDefault("AeroScienceValidationVersion")??"0.7.0",metadata.GetValueOrDefault("AeroScienceValidationInstance"),metadata.GetValueOrDefault("AeroScienceProfile")=="beta080",metadata.GetValueOrDefault("AeroScienceProfile")=="candidate081",metadata.GetValueOrDefault("AeroScienceProfile")=="beta081");
     }
     public bool Native081 => Candidate081 && Validation && !Beta080 && ValidationVersion=="0.8.1"
         ? true : Candidate081 ? throw new InvalidOperationException("Invalid compiled v0.8.1 candidate profile.") : false;
@@ -23,20 +28,20 @@ public sealed record ApplicationProfile(bool Validation, string ValidationVersio
     { "0.8.0" => true, "0.7.0" => false, _ => throw new InvalidOperationException("Unknown compiled validation profile.") });
     private string PrivateInstance => Guid.TryParseExact(Instance,"N",out var id)&&id!=Guid.Empty&&Instance==id.ToString("N")
         ? Instance : throw new InvalidOperationException(Native081?"The v0.8.1 candidate requires a compiled, nonempty attempt identity.":"The 0.8.0 private build requires a compiled, nonempty attempt identity.");
-    public string Name => Native081 ? "AeroScience 0.8.1 Candidate ["+PrivateInstance[..8]+"]" : Beta080 ? "AeroScience v0.8.0 Beta 1" : Native080 ? "AeroScience 0.8.0 Validation ["+PrivateInstance[..8]+"]" : Validation ? "AeroScience 0.7.0 Validation" : "AeroScience";
-    public string Folder => Native081 ? Path.Combine("AeroScience-Candidate-v0.8.1",PrivateInstance) : Beta080 ? "AeroScience-Beta-v0.8.0" : Native080 ? Path.Combine("AeroScience-Validation-v0.8.0",PrivateInstance) : Validation ? "AeroScience-Validation-v0.7.0" : "AeroScience";
+    public string Name => Beta081 ? "AeroScience v0.8.1 Beta 1" : Native081 ? "AeroScience 0.8.1 Candidate ["+PrivateInstance[..8]+"]" : Beta080 ? "AeroScience v0.8.0 Beta 1" : Native080 ? "AeroScience 0.8.0 Validation ["+PrivateInstance[..8]+"]" : Validation ? "AeroScience 0.7.0 Validation" : "AeroScience";
+    public string Folder => Beta081 ? "AeroScience-Beta-v0.8.1" : Native081 ? Path.Combine("AeroScience-Candidate-v0.8.1",PrivateInstance) : Beta080 ? "AeroScience-Beta-v0.8.0" : Native080 ? Path.Combine("AeroScience-Validation-v0.8.0",PrivateInstance) : Validation ? "AeroScience-Validation-v0.7.0" : "AeroScience";
     public string ConfigurationDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Folder);
-    public string RegistryKey => Native081 ? @"Software\AeroScience\Candidate\v0.8.1\"+PrivateInstance : Beta080 ? @"Software\AeroScience\Beta\v0.8.0" : Native080 ? @"Software\AeroScience\Validation\v0.8.0\"+PrivateInstance : Validation ? @"Software\AeroScience\Validation\v0.7.0" : @"Software\AeroScience";
-    public int Port => Native081 ? 5091 : Beta080 ? 5089 : Native080 ? 5088 : Validation ? 5086 : 5080;
+    public string RegistryKey => Beta081 ? @"Software\AeroScience\Beta\v0.8.1" : Native081 ? @"Software\AeroScience\Candidate\v0.8.1\"+PrivateInstance : Beta080 ? @"Software\AeroScience\Beta\v0.8.0" : Native080 ? @"Software\AeroScience\Validation\v0.8.0\"+PrivateInstance : Validation ? @"Software\AeroScience\Validation\v0.7.0" : @"Software\AeroScience";
+    public int Port => Beta081 ? 5092 : Native081 ? 5091 : Beta080 ? 5089 : Native080 ? 5088 : Validation ? 5086 : 5080;
     // Deliberately shared: preserve the older application's exclusion mechanism.
     public const string DesktopMutex = @"Local\AeroScience.Desktop";
-    public string ToolbarPackage => Native081 ? "aeroscience-candidate-v0-8-1-toolbar" : Beta080 ? "aeroscience-beta-v0-8-0-toolbar" : Native080 ? "aeroscience-validation-v0-8-0-toolbar" : Validation ? "aeroscience-validation-v0-7-0-toolbar" : "aeroscience-toolbar";
-    public string ToolbarTitle => Native081 ? "AeroScience 0.8.1 Candidate" : Beta080 ? "AeroScience v0.8.0 Beta 1" : Native080 ? "AeroScience 0.8.0 Validation" : Validation ? "AeroScience 0.7.0 Validation" : "AeroScience";
-    public string ToolbarFolder => Native081 ? "AeroScienceCandidateV081" : Beta080 ? "AeroScienceBetaV080" : Native080 ? "AeroScienceValidationV080" : Validation ? "AeroScienceValidationV070" : "AeroScience";
-    public string ToolbarRegistrationPath => Native081 ? "InGamePanels/aeroscience_candidate_v081_panel.spb" : Beta080 ? "InGamePanels/aeroscience_beta_v080_panel.spb" : Native080 ? "InGamePanels/aeroscience_validation_v080_panel.spb" : Validation ? "InGamePanels/aeroscience_validation_v070_panel.spb" : "InGamePanels/aeroscience_panel.spb";
-    public string CommandEvent => Native081 ? "AeroScience.Candidate.0_8_1.Command.v1" : Beta080 ? "AeroScience.Beta.0_8_0.Command.v1" : Native080 ? "AeroScience.Validation.0_8_0.Command.v1" : Validation ? "AeroScience.Validation.0_7_0.Command.v1" : "AeroScience.Command.v1";
-    public string ReplyEvent => Native081 ? "AeroScience.Candidate.0_8_1.Reply.v1" : Beta080 ? "AeroScience.Beta.0_8_0.Reply.v1" : Native080 ? "AeroScience.Validation.0_8_0.Reply.v1" : Validation ? "AeroScience.Validation.0_7_0.Reply.v1" : "AeroScience.Reply.v1";
-    public string SessionCookieName => Native081 ? "AeroScience.Candidate.0_8_1."+PrivateInstance+".Session" : Beta080 ? "AeroScience.Beta.0_8_0.Session" : Native080 ? "AeroScience.Validation.0_8_0."+PrivateInstance+".Session" : Validation ? "AeroScience.Validation.0_7_0.Session" : AccessControl.CookieName;
+    public string ToolbarPackage => Beta081 ? "aeroscience-beta-v0-8-1-toolbar" : Native081 ? "aeroscience-candidate-v0-8-1-toolbar" : Beta080 ? "aeroscience-beta-v0-8-0-toolbar" : Native080 ? "aeroscience-validation-v0-8-0-toolbar" : Validation ? "aeroscience-validation-v0-7-0-toolbar" : "aeroscience-toolbar";
+    public string ToolbarTitle => Beta081 ? Name : Native081 ? "AeroScience 0.8.1 Candidate" : Beta080 ? "AeroScience v0.8.0 Beta 1" : Native080 ? "AeroScience 0.8.0 Validation" : Validation ? "AeroScience 0.7.0 Validation" : "AeroScience";
+    public string ToolbarFolder => Beta081 ? "AeroScienceBetaV081" : Native081 ? "AeroScienceCandidateV081" : Beta080 ? "AeroScienceBetaV080" : Native080 ? "AeroScienceValidationV080" : Validation ? "AeroScienceValidationV070" : "AeroScience";
+    public string ToolbarRegistrationPath => Beta081 ? "InGamePanels/aeroscience_beta_v081_panel.spb" : Native081 ? "InGamePanels/aeroscience_candidate_v081_panel.spb" : Beta080 ? "InGamePanels/aeroscience_beta_v080_panel.spb" : Native080 ? "InGamePanels/aeroscience_validation_v080_panel.spb" : Validation ? "InGamePanels/aeroscience_validation_v070_panel.spb" : "InGamePanels/aeroscience_panel.spb";
+    public string CommandEvent => Beta081 ? "AeroScience.Beta.0_8_1.Command.v1" : Native081 ? "AeroScience.Candidate.0_8_1.Command.v1" : Beta080 ? "AeroScience.Beta.0_8_0.Command.v1" : Native080 ? "AeroScience.Validation.0_8_0.Command.v1" : Validation ? "AeroScience.Validation.0_7_0.Command.v1" : "AeroScience.Command.v1";
+    public string ReplyEvent => Beta081 ? "AeroScience.Beta.0_8_1.Reply.v1" : Native081 ? "AeroScience.Candidate.0_8_1.Reply.v1" : Beta080 ? "AeroScience.Beta.0_8_0.Reply.v1" : Native080 ? "AeroScience.Validation.0_8_0.Reply.v1" : Validation ? "AeroScience.Validation.0_7_0.Reply.v1" : "AeroScience.Reply.v1";
+    public string SessionCookieName => Beta081 ? "AeroScience.Beta.0_8_1.Session" : Native081 ? "AeroScience.Candidate.0_8_1."+PrivateInstance+".Session" : Beta080 ? "AeroScience.Beta.0_8_0.Session" : Native080 ? "AeroScience.Validation.0_8_0."+PrivateInstance+".Session" : Validation ? "AeroScience.Validation.0_7_0.Session" : AccessControl.CookieName;
     public EngineOptions EngineOptions(AppPreferences preferences)
     {
         var simulator = SimulatorPreferences.Effective(preferences.Simulator);
@@ -70,11 +75,11 @@ public sealed record ApplicationProfile(bool Validation, string ValidationVersio
     public static string SourceCommit => typeof(ApplicationProfile).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+').LastOrDefault() ?? "unknown";
     public string? AuthorizeToolbar(string command)
     {
-        if(Beta080)
+        if(TesterBeta)
         {
             using var data=JsonDocument.Parse(command);var body=data.RootElement;
             return body.TryGetProperty("betaSource",out var betaSource)&&betaSource.ValueKind==JsonValueKind.String&&betaSource.GetString()==SourceCommit
-                &&body.TryGetProperty("betaVersion",out var betaVersion)&&betaVersion.ValueKind==JsonValueKind.String&&betaVersion.GetString()==BetaVersion
+                &&body.TryGetProperty("betaVersion",out var betaVersion)&&betaVersion.ValueKind==JsonValueKind.String&&betaVersion.GetString()==TesterVersion
                 ? null : "Beta toolbar source mismatch. Close MSFS and install the matching Beta 1 toolbar from Settings.";
         }
         if(!Validation)return null;

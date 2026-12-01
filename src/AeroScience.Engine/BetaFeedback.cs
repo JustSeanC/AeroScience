@@ -11,8 +11,9 @@ public sealed record BetaFeedbackReport(string Area,string Expected,string Actua
 // logs, location history, environment dump, network request or scientific credit.
 public static class BetaFeedback
 {
-    public static void Write(Stream output,BetaFeedbackReport report,string? screenshot=null)
+    public static void Write(Stream output,BetaFeedbackReport report,string? screenshot=null,ApplicationProfile? profile=null)
     {
+        var version=(profile??ApplicationProfile.Current).TesterVersion;
         var fields=new[]{report.Area,report.Expected,report.Actual,report.Steps,report.Configuration};
         if(fields.Any(v=>v is null||v.Length>4000)||fields.All(string.IsNullOrWhiteSpace))throw new ArgumentException("Describe the issue using at most 4,000 characters per field.");
         if(fields.Any(v=>Regex.IsMatch(v,@"(?i)bearer\s+\S+|password\s*[:=]|access_token\s*[:=]")))throw new ArgumentException("Review the report and remove credentials before saving.");
@@ -25,10 +26,10 @@ public static class BetaFeedback
         }
         using var zip=new ZipArchive(output,ZipArchiveMode.Create,true);
         void Text(string name,string value){using var writer=new StreamWriter(zip.CreateEntry(name).Open(),new UTF8Encoding(false));writer.Write(value);}
-        Text("build.json",JsonSerializer.Serialize(new{version=ApplicationProfile.BetaVersion,channel="beta",source_commit=ApplicationProfile.SourceCommit,
+        Text("build.json",JsonSerializer.Serialize(new{version,channel="beta",source_commit=ApplicationProfile.SourceCommit,
             exported_utc=DateTimeOffset.UtcNow,os=RuntimeInformation.OSDescription,runtime=RuntimeInformation.FrameworkDescription,
             automatic_diagnostics=false,original_files_included=false,location_history_included=false,uploaded=false}));
-        Text("REPORT.txt",$"AeroScience v{ApplicationProfile.BetaVersion} — beta QA (no scientific/organization credit)\nArea/card: {report.Area}\nExpected:\n{report.Expected}\nObserved:\n{report.Actual}\nSteps:\n{report.Steps}\nOptional aircraft/MSFS/hardware configuration:\n{report.Configuration}\n\nReview every file before manually sharing. No report was uploaded.\nScreenshots may include personal information or embedded metadata.\n");
+        Text("REPORT.txt",$"AeroScience v{version} — beta QA (no scientific/organization credit)\nArea/card: {report.Area}\nExpected:\n{report.Expected}\nObserved:\n{report.Actual}\nSteps:\n{report.Steps}\nOptional aircraft/simulator/hardware configuration:\n{report.Configuration}\n\nReview every file before manually sharing. No report was uploaded.\nScreenshots may include personal information or embedded metadata.\n");
         if(picture is not null){using var image=zip.CreateEntry("reviewed-screenshot."+extension).Open();image.Write(picture);}
     }
 }
