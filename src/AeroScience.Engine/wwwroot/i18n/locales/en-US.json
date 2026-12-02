@@ -1,5 +1,5 @@
 {
-  "version": 29,
+  "version": 31,
   "locale": "en-US",
   "messages": {
     "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -7131,6 +7131,19 @@
     "simulator.nativeActivity": "{recording} · Science: {science}. Installed simulator acceptance is pending.",
     "simulator.aircraftType": "Reported aircraft type",
     "simulator.aircraftRegistration": "Reported aircraft registration",
-    "help.workflowGuide": "Pilot workflow & scientific sources"
+    "help.workflowGuide": "Pilot workflow & scientific sources",
+    "instrument.source.simulator": "Source: Simulator telemetry",
+    "instrument.source.terrain": "Source: DEM/DSM elevation models",
+    "instrument.source.thermal": "Source: Historical Landsat surface temperature",
+    "instrument.source.multispectral": "Source: Historical Sentinel-2 imagery",
+    "instrument.source.hyperspectral": "Source: Imported ENVI reflectance/radiance collections",
+    "instrument.purpose.temperature": "Investigate air temperature along your flight.",
+    "instrument.purpose.pressure": "Investigate atmospheric pressure as you climb or descend.",
+    "instrument.purpose.wind": "Investigate wind speed and direction along your flight.",
+    "instrument.purpose.density": "Investigate changes in atmospheric density.",
+    "instrument.purpose.terrain": "Investigate terrain and surface elevation along your survey.",
+    "instrument.purpose.thermal": "Investigate historical land surface temperatures.",
+    "instrument.purpose.multispectral": "Investigate surface reflectance and vegetation using multiple spectral bands.",
+    "instrument.purpose.hyperspectral": "Explore wavelength profiles from supported scientific source collections."
   }
 }

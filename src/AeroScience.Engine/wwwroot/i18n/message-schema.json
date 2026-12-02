@@ -81909,6 +81909,113 @@
       "critical": false,
       "surface": "help",
       "preservedTokens": []
+    },
+    "instrument.source.simulator": {
+      "context": "v0.8.2 concise workflow presentation: instrument.source.simulator. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.source.terrain": {
+      "context": "v0.8.2 concise workflow presentation: instrument.source.terrain. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": [
+        "DEM",
+        "DSM"
+      ]
+    },
+    "instrument.source.thermal": {
+      "context": "v0.8.2 concise workflow presentation: instrument.source.thermal. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.source.multispectral": {
+      "context": "v0.8.2 concise workflow presentation: instrument.source.multispectral. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.source.hyperspectral": {
+      "context": "v0.8.2 concise workflow presentation: instrument.source.hyperspectral. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.purpose.temperature": {
+      "context": "v0.8.2 concise workflow presentation: instrument.purpose.temperature. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.purpose.pressure": {
+      "context": "v0.8.2 concise workflow presentation: instrument.purpose.pressure. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.purpose.wind": {
+      "context": "v0.8.2 concise workflow presentation: instrument.purpose.wind. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.purpose.density": {
+      "context": "v0.8.2 concise workflow presentation: instrument.purpose.density. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.purpose.terrain": {
+      "context": "v0.8.2 concise workflow presentation: instrument.purpose.terrain. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.purpose.thermal": {
+      "context": "v0.8.2 concise workflow presentation: instrument.purpose.thermal. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.purpose.multispectral": {
+      "context": "v0.8.2 concise workflow presentation: instrument.purpose.multispectral. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
+    },
+    "instrument.purpose.hyperspectral": {
+      "context": "v0.8.2 concise workflow presentation: instrument.purpose.hyperspectral. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "instrument",
+      "preservedTokens": []
     }
   }
 }

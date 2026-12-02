@@ -1,8 +1,8 @@
 {
-  "version": 29,
+  "version": 31,
   "locale": "pt-BR",
   "review": "candidate",
-  "sourceHash": "a7fe9c1001e98554871f70c1f1daa21df488b24f00d2960ae99dc22b3f0d7bb8",
+  "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
   "sourceMessages": {
     "common.messageUnavailable": "0caeb99c17c0da77d2c721ec2573d7ca21468b2587b27605c3e0a483a3976b51",
     "common.loading": "9e84d6d7b9885c4f88789ccd515f1c5d752cf53f88866d80d2814fd63c9630ec",
@@ -7115,7 +7115,20 @@
     "simulator.nativeActivity": "538a76f73752a8bc18805b165265742abe105714251a24ae778257ffa8da5f9a",
     "simulator.aircraftType": "73fce9c50cf88844c97ba1dbe8a6c0eef0ffdd0f3cb78db387cc8b955ad8f65f",
     "simulator.aircraftRegistration": "278ec8bbb0ab76cf66c21d047516b7f1603710ef1444a6f6d21be7304988fe4f",
-    "help.workflowGuide": "90474f78317ca0c3aa5bd449e683355bd15d99068b9c94f08a13ac8de6862c7f"
+    "help.workflowGuide": "90474f78317ca0c3aa5bd449e683355bd15d99068b9c94f08a13ac8de6862c7f",
+    "instrument.source.simulator": "633e62c635a096083c1c42c087a0ec04614c97e5d0a12ff562c0aa1f33fb5425",
+    "instrument.source.terrain": "fb369da77c2dc8476da5b235486ab03aee3bd44e98cf9157df90ec5b4e9257d2",
+    "instrument.source.thermal": "ba28cbf362a9472d6f0dd20916dd31d0e0cf14674d1214880f9554675aa7671c",
+    "instrument.source.multispectral": "5da40e673cdd7d585e2728f40b4cacdd6868efef4f60c54d4e96abfbd0f18cc7",
+    "instrument.source.hyperspectral": "ba20f227a23139679adb8fab31188769695078e13444ad389eaabab9a710066d",
+    "instrument.purpose.temperature": "32b4c85ca96ca9ace059d6556166138ecb55633c4a64ebcbf1403362b760ee37",
+    "instrument.purpose.pressure": "bd6ea1e0a05fb05674232bb86d2345ca22b5ea45adedd98b08b6a841952dffb9",
+    "instrument.purpose.wind": "d3479199c45029404341d586912641d75d04809f858207858eb28275b0680ae0",
+    "instrument.purpose.density": "b4457b1aba7d643b9d51008b22d5f720f41ff9a22d0a0c8b1b7fdbb6d88ead06",
+    "instrument.purpose.terrain": "3301b5bc16dae24b5010eaa60d61682f9572312de8854ecbb5ba8ab3cfaf9eca",
+    "instrument.purpose.thermal": "a013a5ee01a4bc662663f2efb86049f5be618d093b54168bb908ca98b0048bec",
+    "instrument.purpose.multispectral": "02bde68d4f6a40842fd6f1d881f557b1ffc3a73900593f8972f4a1ffa4b1593f",
+    "instrument.purpose.hyperspectral": "07ec0c33cc7585664b04410d4b42b7eae0b3dd644e55df9e6388e97839c743a0"
   },
   "pendingEnglishFallbackKeys": [
     "contextHelp.coverage.body",
@@ -14438,6 +14451,19 @@
     "simulator.nativeActivity": "{recording} · Science: {science}. Installed simulator acceptance is pending.",
     "simulator.aircraftType": "Reported aircraft type",
     "simulator.aircraftRegistration": "Reported aircraft registration",
-    "help.workflowGuide": "Fluxo do piloto e fontes científicas"
+    "help.workflowGuide": "Fluxo do piloto e fontes científicas",
+    "instrument.source.simulator": "Fonte: telemetria do simulador",
+    "instrument.source.terrain": "Fonte: modelos de elevação DEM/DSM",
+    "instrument.source.thermal": "Fonte: temperatura histórica da superfície Landsat",
+    "instrument.source.multispectral": "Fonte: imagens históricas do Sentinel-2",
+    "instrument.source.hyperspectral": "Fonte: coleções ENVI importadas de reflectância/radiância",
+    "instrument.purpose.temperature": "Investigue a temperatura do ar ao longo do voo.",
+    "instrument.purpose.pressure": "Investigue a pressão atmosférica durante a subida ou descida.",
+    "instrument.purpose.wind": "Investigue a velocidade e a direção do vento ao longo do voo.",
+    "instrument.purpose.density": "Investigue mudanças na densidade atmosférica.",
+    "instrument.purpose.terrain": "Investigue a elevação do terreno e da superfície ao longo do levantamento.",
+    "instrument.purpose.thermal": "Investigue temperaturas históricas da superfície terrestre.",
+    "instrument.purpose.multispectral": "Investigue a reflectância da superfície e a vegetação usando várias bandas espectrais.",
+    "instrument.purpose.hyperspectral": "Explore perfis de comprimento de onda de coleções científicas compatíveis."
   }
 }

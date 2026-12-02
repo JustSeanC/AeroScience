@@ -2,7 +2,7 @@
 export const localeData = {
   "manifest": {
     "version": 1,
-    "catalogVersion": 29,
+    "catalogVersion": 31,
     "fallback": "en-US",
     "locales": [
       {
@@ -37,8 +37,8 @@ export const localeData = {
       }
     ],
     "qualityContract": 1,
-    "catalogIdentity": "a7fe9c1001e98554871f70c1f1daa21df488b24f00d2960ae99dc22b3f0d7bb8",
-    "bundleIdentity": "70d4db49920fda013824930ed0ed86e5fa30a6b3b9236d830b4df649bf0c7250"
+    "catalogIdentity": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
+    "bundleIdentity": "fbfe28f54df4726f3c9fc69f6cffb3cdc24696c08230f8d3e8c488032f7a61da"
   },
   "schema": {
     "version": 1,
@@ -25128,14 +25128,53 @@ export const localeData = {
       },
       "help.workflowGuide": {
         "parameters": []
+      },
+      "instrument.source.simulator": {
+        "parameters": []
+      },
+      "instrument.source.terrain": {
+        "parameters": []
+      },
+      "instrument.source.thermal": {
+        "parameters": []
+      },
+      "instrument.source.multispectral": {
+        "parameters": []
+      },
+      "instrument.source.hyperspectral": {
+        "parameters": []
+      },
+      "instrument.purpose.temperature": {
+        "parameters": []
+      },
+      "instrument.purpose.pressure": {
+        "parameters": []
+      },
+      "instrument.purpose.wind": {
+        "parameters": []
+      },
+      "instrument.purpose.density": {
+        "parameters": []
+      },
+      "instrument.purpose.terrain": {
+        "parameters": []
+      },
+      "instrument.purpose.thermal": {
+        "parameters": []
+      },
+      "instrument.purpose.multispectral": {
+        "parameters": []
+      },
+      "instrument.purpose.hyperspectral": {
+        "parameters": []
       }
     }
   },
   "catalogs": {
     "de-DE": {
-      "version": 29,
+      "version": 31,
       "locale": "de-DE",
-      "sourceHash": "a7fe9c1001e98554871f70c1f1daa21df488b24f00d2960ae99dc22b3f0d7bb8",
+      "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
       "pendingEnglishFallbackKeys": [
         "contextHelp.terrain.title",
         "flight.elapsed",
@@ -32605,11 +32644,24 @@ export const localeData = {
         "simulator.nativeActivity": "{recording} · Science: {science}. Installed simulator acceptance is pending.",
         "simulator.aircraftType": "Reported aircraft type",
         "simulator.aircraftRegistration": "Reported aircraft registration",
-        "help.workflowGuide": "Pilotenablauf und wissenschaftliche Quellen"
+        "help.workflowGuide": "Pilotenablauf und wissenschaftliche Quellen",
+        "instrument.source.simulator": "Quelle: Simulatortelemetrie",
+        "instrument.source.terrain": "Quelle: DEM/DSM-Höhenmodelle",
+        "instrument.source.thermal": "Quelle: historische Landsat-Oberflächentemperatur",
+        "instrument.source.multispectral": "Quelle: historische Sentinel-2-Bilddaten",
+        "instrument.source.hyperspectral": "Quelle: importierte ENVI-Reflexions-/Strahldichtesammlungen",
+        "instrument.purpose.temperature": "Untersuche die Lufttemperatur entlang deines Flugs.",
+        "instrument.purpose.pressure": "Untersuche den Luftdruck im Steig- oder Sinkflug.",
+        "instrument.purpose.wind": "Untersuche Windgeschwindigkeit und Windrichtung entlang deines Flugs.",
+        "instrument.purpose.density": "Untersuche Änderungen der Luftdichte.",
+        "instrument.purpose.terrain": "Untersuche Gelände- und Oberflächenhöhen entlang deiner Vermessung.",
+        "instrument.purpose.thermal": "Untersuche historische Landoberflächentemperaturen.",
+        "instrument.purpose.multispectral": "Untersuche Oberflächenreflexion und Vegetation mit mehreren Spektralbändern.",
+        "instrument.purpose.hyperspectral": "Untersuche Wellenlängenprofile unterstützter wissenschaftlicher Quellensammlungen."
       }
     },
     "en-US": {
-      "version": 29,
+      "version": 31,
       "locale": "en-US",
       "messages": {
         "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -39741,13 +39793,26 @@ export const localeData = {
         "simulator.nativeActivity": "{recording} · Science: {science}. Installed simulator acceptance is pending.",
         "simulator.aircraftType": "Reported aircraft type",
         "simulator.aircraftRegistration": "Reported aircraft registration",
-        "help.workflowGuide": "Pilot workflow & scientific sources"
+        "help.workflowGuide": "Pilot workflow & scientific sources",
+        "instrument.source.simulator": "Source: Simulator telemetry",
+        "instrument.source.terrain": "Source: DEM/DSM elevation models",
+        "instrument.source.thermal": "Source: Historical Landsat surface temperature",
+        "instrument.source.multispectral": "Source: Historical Sentinel-2 imagery",
+        "instrument.source.hyperspectral": "Source: Imported ENVI reflectance/radiance collections",
+        "instrument.purpose.temperature": "Investigate air temperature along your flight.",
+        "instrument.purpose.pressure": "Investigate atmospheric pressure as you climb or descend.",
+        "instrument.purpose.wind": "Investigate wind speed and direction along your flight.",
+        "instrument.purpose.density": "Investigate changes in atmospheric density.",
+        "instrument.purpose.terrain": "Investigate terrain and surface elevation along your survey.",
+        "instrument.purpose.thermal": "Investigate historical land surface temperatures.",
+        "instrument.purpose.multispectral": "Investigate surface reflectance and vegetation using multiple spectral bands.",
+        "instrument.purpose.hyperspectral": "Explore wavelength profiles from supported scientific source collections."
       }
     },
     "es-ES": {
-      "version": 29,
+      "version": 31,
       "locale": "es-ES",
-      "sourceHash": "a7fe9c1001e98554871f70c1f1daa21df488b24f00d2960ae99dc22b3f0d7bb8",
+      "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -47089,13 +47154,26 @@ export const localeData = {
         "simulator.nativeActivity": "{recording} · Science: {science}. Installed simulator acceptance is pending.",
         "simulator.aircraftType": "Reported aircraft type",
         "simulator.aircraftRegistration": "Reported aircraft registration",
-        "help.workflowGuide": "Flujo de trabajo y fuentes científicas"
+        "help.workflowGuide": "Flujo de trabajo y fuentes científicas",
+        "instrument.source.simulator": "Fuente: telemetría del simulador",
+        "instrument.source.terrain": "Fuente: modelos de elevación DEM/DSM",
+        "instrument.source.thermal": "Fuente: temperatura superficial histórica de Landsat",
+        "instrument.source.multispectral": "Fuente: imágenes históricas de Sentinel-2",
+        "instrument.source.hyperspectral": "Fuente: colecciones ENVI importadas de reflectancia/radiancia",
+        "instrument.purpose.temperature": "Investiga la temperatura del aire durante el vuelo.",
+        "instrument.purpose.pressure": "Investiga la presión atmosférica al ascender o descender.",
+        "instrument.purpose.wind": "Investiga la velocidad y dirección del viento durante el vuelo.",
+        "instrument.purpose.density": "Investiga los cambios de densidad atmosférica.",
+        "instrument.purpose.terrain": "Investiga la elevación del terreno y la superficie durante el estudio.",
+        "instrument.purpose.thermal": "Investiga temperaturas históricas de la superficie terrestre.",
+        "instrument.purpose.multispectral": "Investiga la reflectancia superficial y la vegetación con varias bandas espectrales.",
+        "instrument.purpose.hyperspectral": "Explora perfiles de longitudes de onda de colecciones científicas compatibles."
       }
     },
     "fr-FR": {
-      "version": 29,
+      "version": 31,
       "locale": "fr-FR",
-      "sourceHash": "a7fe9c1001e98554871f70c1f1daa21df488b24f00d2960ae99dc22b3f0d7bb8",
+      "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -54568,13 +54646,26 @@ export const localeData = {
         "simulator.nativeActivity": "{recording} · Science: {science}. Installed simulator acceptance is pending.",
         "simulator.aircraftType": "Reported aircraft type",
         "simulator.aircraftRegistration": "Reported aircraft registration",
-        "help.workflowGuide": "Parcours pilote et sources scientifiques"
+        "help.workflowGuide": "Parcours pilote et sources scientifiques",
+        "instrument.source.simulator": "Source : télémétrie du simulateur",
+        "instrument.source.terrain": "Source : modèles d’altitude DEM/DSM",
+        "instrument.source.thermal": "Source : température historique de surface Landsat",
+        "instrument.source.multispectral": "Source : imagerie historique Sentinel-2",
+        "instrument.source.hyperspectral": "Source : collections ENVI importées de réflectance/radiance",
+        "instrument.purpose.temperature": "Étudiez la température de l’air le long du vol.",
+        "instrument.purpose.pressure": "Étudiez la pression atmosphérique en montée ou en descente.",
+        "instrument.purpose.wind": "Étudiez la vitesse et la direction du vent le long du vol.",
+        "instrument.purpose.density": "Étudiez les variations de densité atmosphérique.",
+        "instrument.purpose.terrain": "Étudiez l’altitude du terrain et de la surface le long du relevé.",
+        "instrument.purpose.thermal": "Étudiez les températures historiques de surface terrestre.",
+        "instrument.purpose.multispectral": "Étudiez la réflectance de surface et la végétation avec plusieurs bandes spectrales.",
+        "instrument.purpose.hyperspectral": "Explorez les profils spectraux de collections scientifiques compatibles."
       }
     },
     "pt-BR": {
-      "version": 29,
+      "version": 31,
       "locale": "pt-BR",
-      "sourceHash": "a7fe9c1001e98554871f70c1f1daa21df488b24f00d2960ae99dc22b3f0d7bb8",
+      "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -61896,7 +61987,20 @@ export const localeData = {
         "simulator.nativeActivity": "{recording} · Science: {science}. Installed simulator acceptance is pending.",
         "simulator.aircraftType": "Reported aircraft type",
         "simulator.aircraftRegistration": "Reported aircraft registration",
-        "help.workflowGuide": "Fluxo do piloto e fontes científicas"
+        "help.workflowGuide": "Fluxo do piloto e fontes científicas",
+        "instrument.source.simulator": "Fonte: telemetria do simulador",
+        "instrument.source.terrain": "Fonte: modelos de elevação DEM/DSM",
+        "instrument.source.thermal": "Fonte: temperatura histórica da superfície Landsat",
+        "instrument.source.multispectral": "Fonte: imagens históricas do Sentinel-2",
+        "instrument.source.hyperspectral": "Fonte: coleções ENVI importadas de reflectância/radiância",
+        "instrument.purpose.temperature": "Investigue a temperatura do ar ao longo do voo.",
+        "instrument.purpose.pressure": "Investigue a pressão atmosférica durante a subida ou descida.",
+        "instrument.purpose.wind": "Investigue a velocidade e a direção do vento ao longo do voo.",
+        "instrument.purpose.density": "Investigue mudanças na densidade atmosférica.",
+        "instrument.purpose.terrain": "Investigue a elevação do terreno e da superfície ao longo do levantamento.",
+        "instrument.purpose.thermal": "Investigue temperaturas históricas da superfície terrestre.",
+        "instrument.purpose.multispectral": "Investigue a reflectância da superfície e a vegetação usando várias bandas espectrais.",
+        "instrument.purpose.hyperspectral": "Explore perfis de comprimento de onda de coleções científicas compatíveis."
       }
     }
   }

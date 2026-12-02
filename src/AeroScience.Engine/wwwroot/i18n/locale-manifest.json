@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalogVersion": 29,
+  "catalogVersion": 31,
   "fallback": "en-US",
   "locales": [
     {
@@ -35,6 +35,6 @@
     }
   ],
   "qualityContract": 1,
-  "catalogIdentity": "a7fe9c1001e98554871f70c1f1daa21df488b24f00d2960ae99dc22b3f0d7bb8",
-  "bundleIdentity": "70d4db49920fda013824930ed0ed86e5fa30a6b3b9236d830b4df649bf0c7250"
+  "catalogIdentity": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
+  "bundleIdentity": "fbfe28f54df4726f3c9fc69f6cffb3cdc24696c08230f8d3e8c488032f7a61da"
 }

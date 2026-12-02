@@ -1,5 +1,7 @@
 import {message as localizedCopy,setPresentationText} from './i18n.js';
 import {t as textForUI} from './i18n.js';
+import {instrumentPresentation} from './instrument-presentation.js';
+import {simulatorSourceLabel} from './simulator-origin.js';
 import {renderResearchContext} from './scientific-context.js';
 import {reviewCollectedScienceDeletion} from "./collected-science-deletion.js";
 import { newIdentity,informationDetails } from "./workstation-ui.js";
@@ -144,7 +146,8 @@ function configs(parent, selected = []) {
     interval.step = 1;
     interval.dataset.interval = d.id;
     const cadenceHelp=text("small",localizedCopy("ui.research.messageSavedScientificAcquisitionInterval160SecondsControls"));settings.append(cadenceHelp);
-    row.prepend(label);
+    const presentation=instrumentPresentation(d);
+    row.prepend(label,text("p",presentation.description),text("p",presentation.source,"instrument-source"));
     const config=selected.find(c=>c.instrumentId===d.id)??{instrumentId:d.id};
     row.readPayload=payloadSettings(settings,config,payloadCatalog,ctx.api);
     row.readCalibration=calibrationSettings(settings,config,calibrationCatalog,ctx.api);
@@ -426,29 +429,13 @@ function editPlan(plan) {
   const recommendations=text("div"),payloadActions=text("div",undefined,"action-row");recommended.append(recommendations,payloadActions);grid.after(recommended);
   let localSourceCandidates=null,priorTemplate=template.value,payloadTouched=!!plan;
   const externalKinds={"terrain-scanner":"terrain","thermal-imager":"thermal","multispectral-imager":"multispectral","hyperspectral-imager":"hyperspectral"};
-  const payloadPurpose={
-    "terrain-scanner":textForUI("ui.research.messageStudyTerrainElevationsAlongThePlannedSurvey"),
-    "multispectral-imager":textForUI("ui.research.messageStudySurfaceReflectanceAndVegetationPatterns"),
-    "thermal-imager":textForUI("ui.research.messageStudyHistoricalLandSurfaceTemperature"),
-    "hyperspectral-imager":textForUI("ui.research.messageExamineSpectraFromCompatibleOriginalENVIObservations"),
-    "ambient-temperature":textForUI("ui.research.messageRecordSimulatorReportedAmbientAirTemperature"),
-    "ambient-wind":textForUI("ui.research.messageRecordSimulatorReportedWindSpeedAndDirection"),
-    "ambient-pressure":textForUI("ui.research.messageRecordSimulatorReportedAmbientPressure"),
-    "ambient-density":textForUI("ui.research.messageRecordSimulatorReportedAmbientAirDensity")
-  };
-  const sourceRequirement={
-    "terrain-scanner":textForUI("ui.research.messageExternalDataSupported3DEPBareEarthDEMOr"),
-    "multispectral-imager":textForUI("ui.research.messageExternalDataCompatibleSentinel2Level2AObservations"),
-    "thermal-imager":textForUI("ui.research.messageExternalDataLandsatCollection2Level2Surface"),
-    "hyperspectral-imager":textForUI("ui.research.messageExternalDataCompatibleOriginalENVIReflectanceRadianceCollections")
-  };
   let recommendationTemplate=null,recommendationCards=[];
   function recommendationCard(c,role,parent){
-    const definition=definitions.find(d=>d.id===c.instrumentId),kind=externalKinds[c.instrumentId],row=text("article",undefined,"finding-card payload-recommendation");
+    const definition=definitions.find(d=>d.id===c.instrumentId),presentation=instrumentPresentation(definition),kind=externalKinds[c.instrumentId],row=text("article",undefined,"finding-card payload-recommendation");
     row.dataset.recommendation=role;row.dataset.instrumentId=c.instrumentId;
     const included=text("p",undefined,"payload-inclusion"),profile=text("p",undefined,"payload-reference"),details=text("details"),cadence=text("p"),sources=text("p"),limits=text("p"),calibration=text("p"),reference=text("p");
-    row.append(text("span",role==="primary"?localizedCopy("ui.research.messagePrimaryRecommendation"):localizedCopy("ui.research.messageOptionalAddition"),"payload-role"),text("h4",definition?.name||c.instrumentId),text("p",payloadPurpose[c.instrumentId]||definition?.description||localizedCopy("ui.research.messageReviewThisInstrumentSSupportedMeasurements")),included);
-    row.append(text("p",sourceRequirement[c.instrumentId]||localizedCopy("ui.research.messageSimulatorDerivedObservationsNoExternalSatelliteDataRequired"),"payload-source"));
+    row.append(text("span",role==="primary"?localizedCopy("ui.research.messagePrimaryRecommendation"):localizedCopy("ui.research.messageOptionalAddition"),"payload-role"),text("h4",definition?.name||c.instrumentId),text("p",presentation.description),included);
+    row.append(text("p",presentation.source,"payload-source"));
     if(kind)row.append(profile);
     details.append(text("summary",localizedCopy("ui.research.messageViewInstrumentDetails")),text("p",definition?.description||localizedCopy("ui.research.messageUnknownInstrumentReviewConfiguration")),cadence,calibration);
     if(kind){
@@ -890,7 +877,7 @@ async function instruments() {
     "p",
     state?.connection?.source === "simulated"
       ? localizedCopy("ui.research.messageSIMULATEDTESTFIXTURENoSimulatorConnection")
-      : localizedCopy("ui.research.messageSourceMSFS2024StandardSimConnectAtmosphere"),
+      : localizedCopy("simulator.sourceSummary",{name:simulatorSourceLabel(state?.activeMission?.simulatorOrigin||state?.connection?.origin,state?.connection?.source)}),
     "source-notice",
   );
   p.append(sourceLabel);

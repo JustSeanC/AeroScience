@@ -2,7 +2,7 @@
 .missions-steps ol { display:flex; flex-wrap:wrap; gap: .75rem 2rem; padding: .8rem 1.4rem; }
 .missions-steps [aria-current=step] { font-weight:700; color:var(--as-selected-text); }
 .missions-steps { background:var(--as-selected); border-radius:var(--radius); margin-block:var(--space-3); }
-.missions-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-4); margin-block:var(--space-4); }
+.missions-grid { display:grid; align-items:start; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-4); margin-block:var(--space-4); }
 .mission-experiment-card { display:flex; flex-direction:column; gap:.75rem; padding:var(--space-4); min-width:0; margin:0; overflow-wrap:anywhere; }
 .mission-experiment-card h3 { margin:0; font-size:1.3rem; }
 .mission-question { font-weight:600; }
