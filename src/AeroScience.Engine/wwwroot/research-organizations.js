@@ -8,11 +8,11 @@ import {organizationResearch} from './organization-research.js';
 import {submissionHistory} from './submission-builder.js';
 import {organizationSections,organizationRoute,organizationTaskNavigation} from './organization-guided-ui.js';
 import {t as textForUI,t} from './i18n.js';
-import {node,button,link,informationDetails} from './workstation-ui.js';
+import {node,button,link} from './workstation-ui.js';
 
 export function researchOrganizations(root,api,active){
  const params=new URLSearchParams(location.hash.split('?')[1]||''),guided=params.get('section')==='organizations'||location.hash.startsWith('#organizations'),view=organizationSections.includes(params.get('orgView'))?params.get('orgView'):'mine';
- const section=node('section',undefined,'panel research-panel');section.id='research-organizations';const hosting=node('a',localizedCopy("ui.researchOrganizations.messageCreateAnOrganizationServer"),'button');hosting.href='/organization-hosting.html';hosting.target='_blank';hosting.rel='noopener';section.append(node('h2',localizedCopy("nav.organizations")));informationDetails(section,localizedCopy("ui.researchOrganizations.messageOrganizationConnectionsHosting"),node('p',localizedCopy("ui.researchOrganizations.messageConnectOnlyToOrganizationsYouTrustJoining")),hosting);
+ const section=node('section',undefined,'panel research-panel');section.id='research-organizations';const hosting=node('a',localizedCopy("ui.researchOrganizations.messageCreateAnOrganizationServer"),'button');hosting.href='/organization-hosting.html';hosting.target='_blank';hosting.rel='noopener';section.append(node('h2',localizedCopy("nav.organizations")));section.append(hosting);
  section.append(node('p',localizedCopy('organizations.introduction'),'lead'),node('p',localizedCopy('organizations.journey')));contextualHelp(section,'assignments');const navigation=organizationTaskNavigation(section,view,params.get('orgConnection'));
  const content=node('div'),notice=node('p');notice.setAttribute('role','status');section.append(content,notice);root.append(section);
  const fail=e=>{if(active())setPresentationText(notice,e.message||localizedCopy("ui.researchOrganizations.messageUnableToConnectPersonalResearchIsUnchanged"));};

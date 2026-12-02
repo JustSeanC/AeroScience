@@ -55,3 +55,7 @@ Follow the [automatic remote-sensing quick start](docs/remote-sensing/quick-star
 For the new sensor planning, atmospheric missions, replay, coverage and geographic products, follow [the v0.4.2 pilot walkthrough](docs/v0.4.2-pilot-guide.md). NOAA point clouds and raw Hyperion products are not supported import workflows; see [source support](docs/v0.4.0-scientific-source-expansion.md).
 
 [Documentation index](docs/README.md) · [Developer verification](docs/verification.md). Version 0.5.0 is in development; no v0.5.0 installer or release is provided by this branch.
+
+## Development workflow guide
+
+The [pilot workflow and scientific-source guide](docs/v0.8.2-pilot-workflow.md) consolidates current research terminology, simulation limitations, offline storage and optional network/sharing behavior. First-time setup and action-specific permission, download, sharing, deletion and storage confirmations remain authoritative. This documentation update does not publish a new installer or change existing release instructions.

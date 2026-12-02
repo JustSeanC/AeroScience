@@ -18,7 +18,7 @@ export function scienceJourney(parent,api){
   const collectionControls=node('div');collectionControls.id='science-journey-controls';collectionControls.setAttribute('role','group');setPresentationText(collectionControls,localizedCopy("ui.scienceJourney.messageScienceCollectionActions"),"aria-label");
  for(const label of [textForUI("ui.personalResearchStart.messageChooseResearch"),textForUI("ui.scienceJourney.messagePrepareForFlight"),textForUI("flight.action.record"),textForUI("ui.scienceJourney.messageCollectScience"),textForUI("ui.missionOperations.messageReviewResults")])steps.append(node('li',label));
  recording.setAttribute('role','status');collection.setAttribute('role','status');count.dataset.retainedScience='';
- const explanation=informationDetails(root,localizedCopy("ui.scienceJourney.messageRecordingSourceCountDetails"),node('p',localizedCopy("ui.scienceJourney.messageFlightSamplesAreRecordedAircraftTelemetryOriginal")));
+ const explanation=informationDetails(root,localizedCopy("ui.scienceJourney.messageRecordingSourceCountDetails"));
  root.prepend(title,name,aircraft,source,steps,summary,connection,statuses,session,payload,count,next,collectionControls,actions,results);parent.prepend(root);
  link(actions,localizedCopy("ui.personalResearchStart.messageChooseResearch"),'#my-research');const instruments=link(actions,localizedCopy("ui.scienceJourney.messageReviewInstruments"),'#science');
   const show=button(actions,localizedCopy("ui.scienceJourney.messageScienceDetails"),()=>{const panel=document.getElementById('mission-intelligence');panel?.scrollIntoView({block:'center'});const details=panel?.querySelector('details');if(details){details.open=true;details.querySelector('summary')?.focus({preventScroll:true});}});

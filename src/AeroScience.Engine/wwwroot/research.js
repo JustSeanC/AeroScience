@@ -416,7 +416,6 @@ function editPlan(plan) {
     "textarea",
   );
   notes.maxLength = 4000;
-  informationDetails(form,localizedCopy("ui.research.messageScienceModesExplained"),text("p",localizedCopy("ui.research.messageRealisticModeSupportsDocumentedSensorGeometryCalibration")));
   const advanced=text("details");advanced.append(text("summary",localizedCopy("ui.research.messageAdvancedMissionDetailsExportSettings")));
   for(const field of [description,aircraft,departure,destination,flightRules,cruise,low,high,duration,notes])advanced.append(field.closest("label"));
   form.append(advanced);
@@ -797,7 +796,7 @@ function editPlan(plan) {
   });
   const advancedCoordinates=text("details");advancedCoordinates.append(text("summary",localizedCopy("ui.research.messageAdvancedEnterSurveyVerticesManually")),button("Manual survey coordinates",()=>areaEditor()));locationSection.append(advancedCoordinates);
   const scienceSection=text("section");scienceSection.append(text("h3",localizedCopy("ui.research.message4ScientificInstrumentsAndDataReadiness")),selectedPayload);informationDetails(scienceSection,localizedCopy("ui.research.messageChooseInstrumentsAcquisitionSettings"),configuration);scienceSection.append(presetSection);form.append(scienceSection);scientificReadiness(scienceSection,ctx.api).catch(()=>{});
-  const waitLabel=text('label',localizedCopy("ui.research.messageWaitForMeToStartScienceCollection")),waitForScience=document.createElement('input');waitForScience.type='checkbox';waitForScience.checked=plan?.startScienceArmed===true;waitLabel.prepend(waitForScience);scienceSection.append(waitLabel);informationDetails(scienceSection,localizedCopy("ui.research.messageRecordingAndScienceSessionBehavior"),text('p',localizedCopy("ui.research.messageWhenSelectedStartRecordingLeavesScienceArmed")));
+  const waitLabel=text('label',localizedCopy("ui.research.messageWaitForMeToStartScienceCollection")),waitForScience=document.createElement('input');waitForScience.type='checkbox';waitForScience.checked=plan?.startScienceArmed===true;waitLabel.prepend(waitForScience);scienceSection.append(waitLabel);
   const atmosphericSection=text('details');atmosphericSection.append(text('summary',localizedCopy("ui.research.messageAtmosphericResearchSettings")));
   const profileDirection=select(atmosphericSection,localizedCopy("ui.research.messageProfileDirection"),[['both',localizedCopy("ui.research.messageAscentAndDescent")],['ascent',localizedCopy("ui.research.messageAscent")],['descent',localizedCopy("ui.research.messageDescent")]],plan?.atmosphericSettings?.direction??'both');
   const profileInterval=input(atmosphericSection,localizedCopy("ui.research.messageAltitudeInterval"), (plan?.atmosphericSettings?.altitudeIntervalMetres??100)/.3048,'number');planningField(profileInterval,'altitude',(plan?.atmosphericSettings?.altitudeIntervalMetres??100)/.3048,localizedCopy("ui.research.messageAltitudeInterval"),'interval');
@@ -887,7 +886,6 @@ async function instruments() {
   await initializeUnits(ctx.api);
   const p = $("instrument-content");
   p.replaceChildren();
-  informationDetails(p,localizedCopy("ui.research.messageCollectionMethodsSourceTypes"),text('p',localizedCopy("ui.research.messageAtmosphericInstrumentsUseSimulatorReportedValuesAtThe")));
   const sourceLabel = text(
     "p",
     state?.connection?.source === "simulated"

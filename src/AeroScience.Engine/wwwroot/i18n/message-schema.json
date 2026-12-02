@@ -37559,9 +37559,7 @@
       "locations": [
         "src/AeroScience.Engine/wwwroot/science-workspace.js:46"
       ],
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "ui.scienceWorkspace.messageFindAMission": {
       "context": "Presentation in src/AeroScience.Engine/wwwroot/science-workspace.js:46. Whole display message; parameters retain original runtime values.",
@@ -81902,6 +81900,14 @@
       "maximumLength": 4096,
       "critical": true,
       "surface": "simulator",
+      "preservedTokens": []
+    },
+    "help.workflowGuide": {
+      "context": "v0.8.2 concise workflow presentation: help.workflowGuide. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "help",
       "preservedTokens": []
     }
   }

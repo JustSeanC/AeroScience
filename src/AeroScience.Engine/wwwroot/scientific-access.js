@@ -15,7 +15,7 @@ export async function scientificAccessSettings(parent, api) {
   const section = node("section"); section.className = "panel research-panel";
   section.append(node("h2", localizedCopy("ui.scientificAccess.messageAutomaticScientificDataAccess"))); parent.append(section);
   const { configuration, canConfigure } = await api("/api/science/access");
-  section.append(node("p", configuration.privacy));informationDetails(section,localizedCopy("ui.scientificAccess.messageScientificSourceTypes"),node("p",localizedCopy("ui.scientificAccess.messageHistoricalSatelliteAndElevationDataAreExternal")));
+  section.append(node("p", configuration.privacy));
   if (configuration.warning) section.append(node("p", configuration.warning));
   const form = node("form"); const p = configuration.preferences;let fields=form;
   function checkbox(label, checked) { const l = node("label"); const input = node("input"); input.type = "checkbox"; input.checked = checked; input.disabled = !canConfigure; l.append(input, presentationTextNode(" " + label)); fields.append(l, node("br")); return input; }
@@ -62,7 +62,7 @@ export async function scientificReadiness(parent, api, map = null) {
   const section=node("section");section.className="panel research-panel scientific-readiness";
   const heading=node("h3",localizedCopy("ui.scientificAccess.messageScientificDataPreparation")),status=node("p"),warning=node("p"),summaries=node("div"),help=node("a",localizedCopy("ui.scientificAccess.messageConfigureScientificDataAccess")),advanced=node("details");help.href="#settings/science?section=access";
   advanced.append(node("summary",localizedCopy("ui.scientificAccess.messageAdvancedIndividualRegionsDiagnostics")),button(localizedCopy("ui.scientificSources.messageViewDownloadActivity"),()=>openDownloadActivity(api)));
-  section.append(heading,status,summaries,warning,help,advanced);informationDetails(section,localizedCopy("ui.scientificAccess.messageSourceReadinessCollection"),node("p",localizedCopy("ui.scientificAccess.messageReadinessIsSeparateFromValidPixelSurveyCoverage")));parent.append(section);
+  section.append(heading,status,summaries,warning,help,advanced);parent.append(section);
   let timer;
   async function refresh(){if(!section.isConnected){clearTimeout(timer);return;}
     if(!document.hidden&&!section.closest("[hidden]")){try{

@@ -5,6 +5,7 @@ import {effectiveLocale} from './i18n.js';
 import {select,link,disclosure} from './workstation-ui.js';
 const node=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)setPresentationText(n,text);return n;};
 const guides=[['v0.4.2-pilot-guide.md',localizedCopy("ui.helpCenter.messageFirstMissionResults")],['v0.4.2-science-visualization.md',localizedCopy("ui.helpCenter.messageReadingScientificMaps")],['v0.4.1-pilot-guide.md',localizedCopy("ui.helpCenter.messageGettingStarted")],['mission-planner.md',localizedCopy("ui.helpCenter.messageMissionPlanning")],['remote-sensing/index.md',localizedCopy("ui.helpCenter.messageInstrumentsScientificData")],['v0.4.1-science-workspace.md',localizedCopy("html.index.textScienceResultsAnalysis")],['v0.4.1-scientific-comparison.md',localizedCopy("ui.helpCenter.messageComparisons")],['v0.4.1-scientific-downlink.md',localizedCopy("ui.helpCenter.messagePreparationDownlink")],['v0.4.1-windows-testing.md',localizedCopy("ui.helpCenter.messageTroubleshootingTesting")]];
+guides.push(['v0.8.2-pilot-workflow.md',localizedCopy('help.workflowGuide')]);
 guides.push(['scientific-library.md',localizedCopy("ui.helpCenter.messageBrowseDownloadScientificData")]);
 guides.push(['remote-sensing/hyperspectral.md',localizedCopy("ui.helpCenter.messageNASAHyperspectralAssistant")]);
 guides.push(['v0.6.0-aviation-reference.md',localizedCopy("ui.helpCenter.messageAviationMapsFAAReferences")]);

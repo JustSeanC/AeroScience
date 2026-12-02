@@ -1,6 +1,6 @@
 import {message as localizedCopy,setPresentationText} from './i18n.js';
 import {t as textForUI} from './i18n.js';
-import {node, dateTime,informationDetails,scientificNotice} from './workstation-ui.js';
+import {node, dateTime,scientificNotice} from './workstation-ui.js';
 
 const operatingLabels={get withinCheckedLimits(){return textForUI("ui.missionOperations.messageWithinCheckedLimits");},get caution(){return textForUI("ui.missionOperations.messageCaution");},get cannotAssess(){return textForUI("ui.missionOperations.messageCannotAssess");},get notCollecting(){return textForUI("ui.missionOperations.messageNotCollecting");},get disabled(){return textForUI("ui.research.messageDisabled");}};
 const dataLabels={get ready(){return textForUI("ui.missionOperations.messageReady");},get partiallyAvailable(){return textForUI("ui.missionOperations.messagePartiallyAvailable");},get unavailable(){return textForUI("localization.unavailableValue");},get pending(){return textForUI("evidence.pending");},get unknown(){return textForUI("localization.unknownValue");}};
@@ -13,7 +13,7 @@ export function renderSensorOperating(parent,overview,{compact=false,stale=null}
  if(!view){
   parent.classList.add('sensor-operating-panel');setPresentationText(parent,localizedCopy("ui.sensorOperatingStatus.messageSensorOperatingStatus"),"aria-label");
   const heading=node('h2',localizedCopy("ui.sensorOperatingStatus.messageSensorOperatingStatus")),notice=node('p'),cards=node('div',undefined,'sensor-operating-grid'),disabled=node('details'),disabledTitle=node('summary',localizedCopy("ui.sensorOperatingStatus.messageDisabledInstruments")),disabledCards=node('div',undefined,'sensor-operating-grid');
-  disabled.append(disabledTitle,disabledCards);parent.replaceChildren(heading,notice,cards,disabled);informationDetails(parent,localizedCopy("ui.sensorOperatingStatus.messageAboutOperatingAssessments"),node('p',localizedCopy("ui.sensorOperatingStatus.messageSupportedOperatingChecksAreSeparateFromScientific")));
+  disabled.append(disabledTitle,disabledCards);parent.replaceChildren(heading,notice,cards,disabled);
   view={notice,cards,disabled,disabledCards,disabledTitle,items:new Map(),timer:null};views.set(parent,view);
  }
  clearTimeout(view.timer);view.compact=compact;

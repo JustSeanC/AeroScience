@@ -1,6 +1,6 @@
 import {message as localizedCopy,setPresentationText} from './i18n.js';
 import {t as textForUI} from './i18n.js';
-import {node,disclosure,numeric,informationDetails} from './workstation-ui.js';
+import {node,disclosure,numeric} from './workstation-ui.js';
 
 // Presentation of existing typed evidence only. These helpers neither assess a card
 // nor infer metadata from filenames, import times, aircraft paths or provider names.
@@ -19,7 +19,7 @@ export function scientificCategory(provenance,source){
   pilotObservation:textForUI("ui.scientificContext.messageWrittenByAPilotDocumentationCompletenessDoes")
  }[provenance]||textForUI("ui.scientificContext.messageSupportedProvenanceIsUnavailableNoSimulatorHistorical")};
 }
-export function renderCategory(parent,provenance,source){const c=scientificCategory(provenance,source),box=node('div',undefined,'scientific-category');box.dataset.sourceCategory=c.label;box.append(node('strong',c.label));if(c.synthetic)box.append(node('span',localizedCopy("ui.scientificContext.messageSyntheticFixtureDemoEvidence")));informationDetails(box,localizedCopy("ui.scientificContext.messageAboutThisSourceCategory"),node('p',c.explanation));parent.append(box);return box;}
+export function renderCategory(parent,provenance,source){const c=scientificCategory(provenance,source),box=node('div',undefined,'scientific-category');box.dataset.sourceCategory=c.label;box.append(node('strong',c.label));if(c.synthetic)box.append(node('span',localizedCopy("ui.scientificContext.messageSyntheticFixtureDemoEvidence")));parent.append(box);return box;}
 
 // Definition preview only; no attempt, evidence assessment or new scientific claim.
 export function renderTemplateCriteria(parent,definition){

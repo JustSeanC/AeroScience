@@ -20,7 +20,7 @@ export function disposePersonalResearch() { epoch++; }
 export async function personalResearch(root, api) {
   const run = ++epoch;
   const active = () => run === epoch && !root.hidden;
-  root.replaceChildren(node('h1', localizedCopy("nav.myResearch")));informationDetails(root,localizedCopy("ui.personalResearch.messageAboutPersonalResearch"),node('p',localizedCopy("ui.personalResearch.messageYourExperimentsStayOnThisComputerNo")));
+  root.replaceChildren(node('h1', localizedCopy("nav.myResearch")));
   const status = node('p', localizedCopy("ui.personalResearch.messageLoadingPersonalTestCards")); status.setAttribute('role', 'status'); root.append(status);
   const collaboration=node('section');root.append(collaboration);researchOrganizations(collaboration,api,active);const params=new URLSearchParams(location.hash.split('?')[1]||'');if(params.get('section')!=='organizations')submissionHistory(collaboration,api,active);const submission=params.get('submissionDraft');if(submission&&!params.has('connectOrganization')){params.delete('submissionDraft');window.history.replaceState(null,'',location.pathname+location.search+'#my-research'+(params.size?'?'+params:''));queueMicrotask(()=>{if(active())openSubmissionBuilder(api,{draftId:submission});});}
   const action = (label, handler, style = 'secondary') => {
