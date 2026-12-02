@@ -1,0 +1,7 @@
+{
+  "stage": "before",
+  "theme": "dark",
+  "width": 390,
+  "route": "http://127.0.0.1:5080/#my-research",
+  "fixture": "Synthetic local browser controller; no installed simulator acceptance"
+}

@@ -1,4 +1,5 @@
 using System.Net.Http.Headers;
+using System.Reflection;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using AeroScience.Missions;
@@ -15,7 +16,9 @@ public static class ReleaseVersions
 }
 public sealed class ApplicationUpdates
 {
-    public static string CurrentVersion => ApplicationProfile.Current.Native081 ? "0.8.1-candidate" : ApplicationProfile.Current.TesterBeta ? ApplicationProfile.Current.TesterVersion : "0.7.0";
+    public static string CurrentVersion => ApplicationProfile.Current.Native081 ? "0.8.1-candidate" : ApplicationProfile.Current.TesterBeta ? ApplicationProfile.Current.TesterVersion : AssemblyVersion(typeof(ApplicationUpdates).Assembly);
+    internal static string AssemblyVersion(Assembly assembly) => assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
+        ?? assembly.GetName().Version?.ToString(3) ?? "unknown";
     private readonly ApplicationProfile profile;
     private readonly string currentVersion;
     private readonly string path;

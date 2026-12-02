@@ -35,6 +35,14 @@ class DevelopmentValidationTests(unittest.TestCase):
         self.assertEqual('full', ci.validation_tier('push', 'refs/heads/develop/v0.7.0', message='P01 [full-validation]'))
         self.assertEqual('full', ci.validation_tier('pull_request', 'refs/pull/23/merge', 'develop/v0.7.0', message='[full-validation]'))
 
+    def test_v082_uses_explicit_development_scope_and_requires_full_at_the_milestone(self):
+        branch='refs/heads/dev/0.8.2'
+        self.assertEqual('fast',ci.validation_tier('push',branch))
+        self.assertEqual('fast',ci.validation_tier('workflow_dispatch',branch,requested='fast'))
+        self.assertEqual('full',ci.validation_tier('push',branch,message='P07 [full-validation]'))
+        self.assertEqual('full',ci.validation_tier('workflow_dispatch',branch,requested='full'))
+        self.assertEqual('full',ci.validation_tier('push','refs/heads/main'))
+
     def test_evidence_changes_keep_migration_archive_and_contract_coverage(self):
         selected = ci.plan(['src/AeroScience.Missions/MissionEvidenceStore.cs'])
         for name in ('EvidenceContractsTests', 'MissionEvidenceStoreTests', 'AlphaDataTests', 'ResearchTests', 'ScientificWorkspaceTests'):

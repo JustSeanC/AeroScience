@@ -139,6 +139,7 @@ async function connect(code = null) {
   await connectSimulatorHost(api);
   api('/api/organizations').then(value=>organizationNavigation(value.connections)).catch(()=>organizationNavigation([]));
   const build=await api("/api/build");
+  setPresentationText($("runtime-version"),typeof build.version==='string'&&build.version.trim()?build.version:textForUI('localization.unknownValue'));
   if(build.profile==="validation"){
     dashboardTitle=build.name;
     setPresentationText(document,build.name,"title",true);
