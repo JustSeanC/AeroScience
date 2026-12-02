@@ -1,8 +1,8 @@
 {
-  "version": 37,
+  "version": 38,
   "locale": "fr-FR",
   "review": "candidate",
-  "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
+  "sourceHash": "7ef1702652da58c85826bad0d446e042b7217b8d13b45748196733decf63c202",
   "sourceMessages": {
     "common.messageUnavailable": "0caeb99c17c0da77d2c721ec2573d7ca21468b2587b27605c3e0a483a3976b51",
     "common.loading": "9e84d6d7b9885c4f88789ccd515f1c5d752cf53f88866d80d2814fd63c9630ec",
@@ -7143,7 +7143,11 @@
     "flight.next.armedManual": "5d4c7fc03ca79ccddb7128db0e61ae23eb0dd4a3b9a909bdec94c132897db7b5",
     "research.savedDefinitions": "34ad4ab4fbaeb34ef13afcbbf99ae4543b4ee3ca2f3a493d9a293fdae8152d0a",
     "research.definitionOption": "68ce8610afe2357142efbe3cf1ea46545a675aaf83555addc4017ed6af168ed2",
-    "research.manageDefinition": "381425ed72a301d090f7e35ce36267c564cbe9fc6111698655effeed9cddb042"
+    "research.manageDefinition": "381425ed72a301d090f7e35ce36267c564cbe9fc6111698655effeed9cddb042",
+    "flight.next.armedWaypoint": "689334787fa28848a281d414a92c1fedff4c6cbfae1ec6d949ff180b649ecfa4",
+    "flight.next.armedGate": "3c8b7f9c9128114223cb839842a2f662590f9729bedd39b1e5b5a0d0b33bbeb7",
+    "flight.next.armedAreaEntry": "5548e02ceb7cf48d27187052496dde7c60278e2a646e5046a098a6f935bd38a7",
+    "flight.next.armedAreaExit": "d340ce8ba5ab6630f9e1a491d5512f6d6a54b9ed7bd07bdc0fe7db645936249e"
   },
   "pendingEnglishFallbackKeys": [
     "contextHelp.coverage.body",
@@ -14642,6 +14646,10 @@
     "flight.next.armedManual": "Collecte scientifique armée. Utilisez Démarrer la collecte scientifique lorsque tout est prêt.",
     "research.savedDefinitions": "Définitions enregistrées sur cette page",
     "research.definitionOption": "{name} · révision {revision}",
-    "research.manageDefinition": "Gérer la définition sélectionnée"
+    "research.manageDefinition": "Gérer la définition sélectionnée",
+    "flight.next.armedWaypoint": "Collecte armée : en attente du passage d’un point de route. Vous pouvez la démarrer manuellement ci-dessous.",
+    "flight.next.armedGate": "Collecte armée : en attente du franchissement d’une porte directionnelle. Vous pouvez la démarrer manuellement ci-dessous.",
+    "flight.next.armedAreaEntry": "Collecte armée : en attente de l’entrée dans une zone d’étude. Vous pouvez la démarrer manuellement ci-dessous.",
+    "flight.next.armedAreaExit": "Collecte armée : en attente de la sortie d’une zone d’étude. Vous pouvez la démarrer manuellement ci-dessous."
   }
 }

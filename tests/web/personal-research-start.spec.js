@@ -21,6 +21,13 @@ test.beforeEach(async({request})=>{await pair(request);const current=await state
 test.afterEach(async({request})=>{const current=await state(request);if(current.activeMission)await post(request,`/api/missions/${current.activeMission.id}/end`);await post(request,'/api/mission-selection',{planId:null});});
 test.afterAll(async()=>{if(child?.exitCode===null){const exit=new Promise(r=>child.once('exit',r));child.kill('SIGKILL');await exit;}if(root)rmSync(root,{recursive:true,force:true});});
 const starter=page=>page.locator('#research-starters').getByRole('article',{name:'Flight-Regime Validation starter',exact:true});
+async function showStarterTools(page){
+ // A hidden previous My Research DOM can still be attached before hashchange.
+ // Wait for the new visible summary before opening the actual advanced tools.
+ const summary=page.locator('#personal-starters-panel > summary');await expect(summary).toBeVisible();
+ if(await summary.locator('..').getAttribute('open')===null)await summary.click();
+ await expect(starter(page)).toBeVisible();
+}
 
 test('Fly Now uses prepared defaults, normal readiness/start, independent attempts and recorded review',async({page,request})=>{
  await page.goto('/#my-research?section=starters');const choice=starter(page);await choice.getByText('Requirements & instruments',{exact:true}).click();await expect(choice).toContainText('120 ± 5 knots IAS');await expect(choice).toContainText('Uses original flight telemetry');
@@ -54,14 +61,14 @@ test('Customize edits an independent card inside the full planner and a failed s
  await form.getByRole('button',{name:'Save mission plan',exact:true}).click();await expect(page.locator('#notice')).toContainText('Synthetic one-time plan save failure');await expect(form.getByLabel('Plan name',{exact:true})).toHaveValue('My customized research');await expect(form.getByLabel('Experiment: Indicated airspeed target (knots)',{exact:true})).toHaveValue('140');
  await form.getByRole('button',{name:'Save mission plan',exact:true}).click();await expect(page.getByText('Mission plan saved · Ready to start mission',{exact:false})).toBeVisible();const saved=await(await request.get(`/api/plans/${planId}`)).json();expect(saved.researchCard.revision).toBe(2);expect(saved.instruments.some(i=>i.instrumentId==='ambient-temperature'&&i.enabled)).toBeTruthy();expect(saved.preflightNotes).toBe('Keep my planned science');
  const original=await(await request.get(`/api/research/cards/${before.researchCard.id}?revision=1`)).json();expect(original.flightRegime.airspeedKnots).toBe(120);expect((await(await request.get(`/api/research/cards/${before.researchCard.id}`)).json()).revision).toBe(2);expect((await state(request)).activeMission).toBeNull();
- await form.getByRole('link',{name:'Back to My Research',exact:true}).click();await revealControl(page.locator('#research-starters'));await expect(starter(page)).toBeVisible();
+ await form.getByRole('link',{name:'Back to My Research',exact:true}).click();await showStarterTools(page);await expect(starter(page)).toBeVisible();
 });
 
 test('prepared experiment targets remain accessible and return to My Research at narrow widths',async({page})=>{
  await page.setViewportSize({width:375,height:812});await page.goto('/#my-research?section=starters');await starter(page).getByRole('button',{name:'Customize',exact:true}).click();
  const targets=page.locator('#research-starter-targets');await expect(targets.getByLabel('Experiment: Indicated airspeed target (knots)',{exact:true})).toHaveValue('120');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();expect((await new AxeBuilder({page}).include('#research-starter-targets').analyze()).violations).toEqual([]);
- await page.getByRole('link',{name:'Back to My Research',exact:true}).click();await revealControl(page.locator('#research-starters'));await expect(starter(page)).toBeVisible();
+ await page.getByRole('link',{name:'Back to My Research',exact:true}).click();await showStarterTools(page);await expect(starter(page)).toBeVisible();
 });
 
 test('a lost preparation response, reload and repeated clicks reuse one card/plan without auto-starting',async({page,request})=>{
@@ -74,10 +81,10 @@ test('a lost preparation response, reload and repeated clicks reuse one card/pla
 });
 
 test('Customize preserves a declined mission draft and reopens the same prepared copy when retried',async({page,request})=>{
- await page.goto('/#planner');await page.getByLabel('Plan name',{exact:true}).fill('Do not discard my mission draft');await page.getByRole('link',{name:'My Research',exact:true}).first().click();await revealControl(page.locator('#research-starters'));
+ await page.goto('/#planner');await page.getByLabel('Plan name',{exact:true}).fill('Do not discard my mission draft');await page.getByRole('link',{name:'My Research',exact:true}).first().click();await showStarterTools(page);
  const ids=[];page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname==='/api/research/starters/prepare')ids.push(r.postDataJSON().requestId);});
  page.once('dialog',d=>d.dismiss());await starter(page).getByRole('button',{name:'Customize',exact:true}).click();await expect(page).toHaveURL(/#planner$/);await expect(page.locator('#plan-form')).toBeVisible();await expect(page.getByLabel('Plan name',{exact:true})).toHaveValue('Do not discard my mission draft');
- await page.getByRole('link',{name:'My Research',exact:true}).first().click();await revealControl(page.locator('#research-starters'));page.once('dialog',d=>d.accept());await starter(page).getByRole('button',{name:'Customize',exact:true}).click();await expect(page.locator('#research-starter-targets')).toBeVisible();expect(ids).toHaveLength(2);expect(ids[0]).toBe(ids[1]);expect((await state(request)).activeMission).toBeNull();
+ await page.getByRole('link',{name:'My Research',exact:true}).first().click();await showStarterTools(page);page.once('dialog',d=>d.accept());await starter(page).getByRole('button',{name:'Customize',exact:true}).click();await expect(page.locator('#research-starter-targets')).toBeVisible();expect(ids).toHaveLength(2);expect(ids[0]).toBe(ids[1]);expect((await state(request)).activeMission).toBeNull();
 });
 
 test('disconnected pilots can prepare offline and get honest guidance without bypassing recording requirements',async({page,request})=>{

@@ -82105,6 +82105,38 @@
       "critical": false,
       "surface": "research",
       "preservedTokens": []
+    },
+    "flight.next.armedWaypoint": {
+      "context": "v0.8.2 concise workflow presentation: flight.next.armedWaypoint. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "flight",
+      "preservedTokens": []
+    },
+    "flight.next.armedGate": {
+      "context": "v0.8.2 concise workflow presentation: flight.next.armedGate. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "flight",
+      "preservedTokens": []
+    },
+    "flight.next.armedAreaEntry": {
+      "context": "v0.8.2 concise workflow presentation: flight.next.armedAreaEntry. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "flight",
+      "preservedTokens": []
+    },
+    "flight.next.armedAreaExit": {
+      "context": "v0.8.2 concise workflow presentation: flight.next.armedAreaExit. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "flight",
+      "preservedTokens": []
     }
   }
 }

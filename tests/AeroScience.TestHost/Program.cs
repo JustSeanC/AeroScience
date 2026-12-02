@@ -225,7 +225,15 @@ app.MapPost("/api/testing/sources/regions",async(ScienceStore science,string? ba
     for(var i=0;i<32;i++){var folder=Path.Combine(options.DataDirectory,"grouped-test-regions",Guid.NewGuid().ToString("N"));var manifest=RemoteFixtureFiles.Create(folder,RemoteKind.Terrain);var value=System.Text.Json.JsonSerializer.Deserialize<ScientificSourceManifest>(File.ReadAllText(manifest),WireJson.Options)!;PreferenceStore.WriteAtomic(manifest,value with{Notes="SYNTHETIC grouping fixture region "+i+" "+(batch is {Length:<=32}&&batch.All(char.IsAsciiLetterOrDigit)?batch:"")});await science.ImportSourceAsync(manifest);}
     return new{synthetic=true,imported=32};
 });
-app.MapPost("/api/testing/terrain-completion",(MissionStore missions,ScienceStore science)=>AeroScience.TestHost.TerrainCompletionFixture.Create(missions,science,options.DataDirectory));
+app.MapPost("/api/testing/terrain-completion",async(MissionStore missions,ScienceStore science,ILoggerFactory logs)=>{
+    try{return await AeroScience.TestHost.TerrainCompletionFixture.Create(missions,science,options.DataDirectory);}
+    catch(Microsoft.Data.Sqlite.SqliteException error){
+        // Test-only disposable fixture diagnostics. Preserve the failure; never retry
+        // a partially seeded mission or hide it from the evidence-byte assertion.
+        logs.CreateLogger("AeroScience.TestHost.TerrainCompletionFixture").LogError(error,"Synthetic terrain fixture setup failed: SQLite {Code}/{ExtendedCode}",error.SqliteErrorCode,error.SqliteExtendedErrorCode);
+        throw;
+    }
+});
 app.MapPost("/api/testing/lidar-workflow",(MissionStore missions,ScienceStore science)=>AeroScience.TestHost.LidarWorkflowFixture.Create(missions,science,options.DataDirectory));
 app.MapPost("/api/testing/lidar-import-selection",async(LidarImportSession session)=>{var path=AeroScience.Tests.LidarFixture.Write(Path.Combine(options.DataDirectory,"synthetic-lidar-local-picker"));await session.Select(path);return session.Snapshot();});
 app.Run();

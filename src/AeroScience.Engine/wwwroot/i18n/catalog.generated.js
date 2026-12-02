@@ -2,7 +2,7 @@
 export const localeData = {
   "manifest": {
     "version": 1,
-    "catalogVersion": 37,
+    "catalogVersion": 38,
     "fallback": "en-US",
     "locales": [
       {
@@ -37,8 +37,8 @@ export const localeData = {
       }
     ],
     "qualityContract": 1,
-    "catalogIdentity": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
-    "bundleIdentity": "bbb244e4a536f2095fa61b9edf815027a358eef5b2c910740e1b499a383d5ed4"
+    "catalogIdentity": "7ef1702652da58c85826bad0d446e042b7217b8d13b45748196733decf63c202",
+    "bundleIdentity": "fc87da316c17c04104611ae5dc3f44e33e13fcf1668fec476b53ebe8ea39c557"
   },
   "schema": {
     "version": 1,
@@ -25215,14 +25215,26 @@ export const localeData = {
       },
       "research.manageDefinition": {
         "parameters": []
+      },
+      "flight.next.armedWaypoint": {
+        "parameters": []
+      },
+      "flight.next.armedGate": {
+        "parameters": []
+      },
+      "flight.next.armedAreaEntry": {
+        "parameters": []
+      },
+      "flight.next.armedAreaExit": {
+        "parameters": []
       }
     }
   },
   "catalogs": {
     "de-DE": {
-      "version": 37,
+      "version": 38,
       "locale": "de-DE",
-      "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
+      "sourceHash": "7ef1702652da58c85826bad0d446e042b7217b8d13b45748196733decf63c202",
       "pendingEnglishFallbackKeys": [
         "contextHelp.terrain.title",
         "flight.elapsed",
@@ -32717,11 +32729,15 @@ export const localeData = {
         "flight.next.armedManual": "Wissenschaftliche Erfassung in Bereitschaft. Nutze Wissenschaftliche Erfassung starten, sobald alles bereit ist.",
         "research.savedDefinitions": "Gespeicherte Definitionen auf dieser Seite",
         "research.definitionOption": "{name} · Revision {revision}",
-        "research.manageDefinition": "Gewählte Definition verwalten"
+        "research.manageDefinition": "Gewählte Definition verwalten",
+        "flight.next.armedWaypoint": "Wissenschaftliche Erfassung bereit – wartet auf das Überqueren eines Wegpunkts. Du kannst sie unten manuell starten.",
+        "flight.next.armedGate": "Wissenschaftliche Erfassung bereit – wartet auf das Durchfliegen eines Richtungstors. Du kannst sie unten manuell starten.",
+        "flight.next.armedAreaEntry": "Wissenschaftliche Erfassung bereit – wartet auf den Eintritt in ein Untersuchungsgebiet. Du kannst sie unten manuell starten.",
+        "flight.next.armedAreaExit": "Wissenschaftliche Erfassung bereit – wartet auf das Verlassen eines Untersuchungsgebiets. Du kannst sie unten manuell starten."
       }
     },
     "en-US": {
-      "version": 37,
+      "version": 38,
       "locale": "en-US",
       "messages": {
         "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -39881,13 +39897,17 @@ export const localeData = {
         "flight.next.armedManual": "Science armed. Use Start Science Collection when ready.",
         "research.savedDefinitions": "Saved definitions on this page",
         "research.definitionOption": "{name} · revision {revision}",
-        "research.manageDefinition": "Manage selected definition"
+        "research.manageDefinition": "Manage selected definition",
+        "flight.next.armedWaypoint": "Science armed — waiting for a waypoint crossing. You can start manually below.",
+        "flight.next.armedGate": "Science armed — waiting for a directional gate crossing. You can start manually below.",
+        "flight.next.armedAreaEntry": "Science armed — waiting for entry into a survey region. You can start manually below.",
+        "flight.next.armedAreaExit": "Science armed — waiting for exit from a survey region. You can start manually below."
       }
     },
     "es-ES": {
-      "version": 37,
+      "version": 38,
       "locale": "es-ES",
-      "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
+      "sourceHash": "7ef1702652da58c85826bad0d446e042b7217b8d13b45748196733decf63c202",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -47257,13 +47277,17 @@ export const localeData = {
         "flight.next.armedManual": "Recopilación científica armada. Usa Iniciar recopilación científica cuando esté lista.",
         "research.savedDefinitions": "Definiciones guardadas en esta página",
         "research.definitionOption": "{name} · revisión {revision}",
-        "research.manageDefinition": "Gestionar la definición seleccionada"
+        "research.manageDefinition": "Gestionar la definición seleccionada",
+        "flight.next.armedWaypoint": "Recopilación armada: a la espera de cruzar un punto de ruta. Puedes iniciarla manualmente abajo.",
+        "flight.next.armedGate": "Recopilación armada: a la espera de cruzar una puerta direccional. Puedes iniciarla manualmente abajo.",
+        "flight.next.armedAreaEntry": "Recopilación armada: a la espera de entrar en una zona de estudio. Puedes iniciarla manualmente abajo.",
+        "flight.next.armedAreaExit": "Recopilación armada: a la espera de salir de una zona de estudio. Puedes iniciarla manualmente abajo."
       }
     },
     "fr-FR": {
-      "version": 37,
+      "version": 38,
       "locale": "fr-FR",
-      "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
+      "sourceHash": "7ef1702652da58c85826bad0d446e042b7217b8d13b45748196733decf63c202",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -54761,13 +54785,17 @@ export const localeData = {
         "flight.next.armedManual": "Collecte scientifique armée. Utilisez Démarrer la collecte scientifique lorsque tout est prêt.",
         "research.savedDefinitions": "Définitions enregistrées sur cette page",
         "research.definitionOption": "{name} · révision {revision}",
-        "research.manageDefinition": "Gérer la définition sélectionnée"
+        "research.manageDefinition": "Gérer la définition sélectionnée",
+        "flight.next.armedWaypoint": "Collecte armée : en attente du passage d’un point de route. Vous pouvez la démarrer manuellement ci-dessous.",
+        "flight.next.armedGate": "Collecte armée : en attente du franchissement d’une porte directionnelle. Vous pouvez la démarrer manuellement ci-dessous.",
+        "flight.next.armedAreaEntry": "Collecte armée : en attente de l’entrée dans une zone d’étude. Vous pouvez la démarrer manuellement ci-dessous.",
+        "flight.next.armedAreaExit": "Collecte armée : en attente de la sortie d’une zone d’étude. Vous pouvez la démarrer manuellement ci-dessous."
       }
     },
     "pt-BR": {
-      "version": 37,
+      "version": 38,
       "locale": "pt-BR",
-      "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
+      "sourceHash": "7ef1702652da58c85826bad0d446e042b7217b8d13b45748196733decf63c202",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -62116,7 +62144,11 @@ export const localeData = {
         "flight.next.armedManual": "Coleta científica armada. Use Iniciar coleta científica quando estiver pronta.",
         "research.savedDefinitions": "Definições salvas nesta página",
         "research.definitionOption": "{name} · revisão {revision}",
-        "research.manageDefinition": "Gerenciar definição selecionada"
+        "research.manageDefinition": "Gerenciar definição selecionada",
+        "flight.next.armedWaypoint": "Coleta armada — aguardando a passagem por um ponto de rota. Você pode iniciá-la manualmente abaixo.",
+        "flight.next.armedGate": "Coleta armada — aguardando a passagem por um limite direcional. Você pode iniciá-la manualmente abaixo.",
+        "flight.next.armedAreaEntry": "Coleta armada — aguardando a entrada em uma área de levantamento. Você pode iniciá-la manualmente abaixo.",
+        "flight.next.armedAreaExit": "Coleta armada — aguardando a saída de uma área de levantamento. Você pode iniciá-la manualmente abaixo."
       }
     }
   }

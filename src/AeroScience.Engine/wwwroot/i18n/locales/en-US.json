@@ -1,5 +1,5 @@
 {
-  "version": 37,
+  "version": 38,
   "locale": "en-US",
   "messages": {
     "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -7159,6 +7159,10 @@
     "flight.next.armedManual": "Science armed. Use Start Science Collection when ready.",
     "research.savedDefinitions": "Saved definitions on this page",
     "research.definitionOption": "{name} · revision {revision}",
-    "research.manageDefinition": "Manage selected definition"
+    "research.manageDefinition": "Manage selected definition",
+    "flight.next.armedWaypoint": "Science armed — waiting for a waypoint crossing. You can start manually below.",
+    "flight.next.armedGate": "Science armed — waiting for a directional gate crossing. You can start manually below.",
+    "flight.next.armedAreaEntry": "Science armed — waiting for entry into a survey region. You can start manually below.",
+    "flight.next.armedAreaExit": "Science armed — waiting for exit from a survey region. You can start manually below."
   }
 }

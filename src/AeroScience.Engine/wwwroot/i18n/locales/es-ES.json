@@ -1,8 +1,8 @@
 {
-  "version": 37,
+  "version": 38,
   "locale": "es-ES",
   "review": "candidate",
-  "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
+  "sourceHash": "7ef1702652da58c85826bad0d446e042b7217b8d13b45748196733decf63c202",
   "sourceMessages": {
     "common.messageUnavailable": "0caeb99c17c0da77d2c721ec2573d7ca21468b2587b27605c3e0a483a3976b51",
     "common.loading": "9e84d6d7b9885c4f88789ccd515f1c5d752cf53f88866d80d2814fd63c9630ec",
@@ -7143,7 +7143,11 @@
     "flight.next.armedManual": "5d4c7fc03ca79ccddb7128db0e61ae23eb0dd4a3b9a909bdec94c132897db7b5",
     "research.savedDefinitions": "34ad4ab4fbaeb34ef13afcbbf99ae4543b4ee3ca2f3a493d9a293fdae8152d0a",
     "research.definitionOption": "68ce8610afe2357142efbe3cf1ea46545a675aaf83555addc4017ed6af168ed2",
-    "research.manageDefinition": "381425ed72a301d090f7e35ce36267c564cbe9fc6111698655effeed9cddb042"
+    "research.manageDefinition": "381425ed72a301d090f7e35ce36267c564cbe9fc6111698655effeed9cddb042",
+    "flight.next.armedWaypoint": "689334787fa28848a281d414a92c1fedff4c6cbfae1ec6d949ff180b649ecfa4",
+    "flight.next.armedGate": "3c8b7f9c9128114223cb839842a2f662590f9729bedd39b1e5b5a0d0b33bbeb7",
+    "flight.next.armedAreaEntry": "5548e02ceb7cf48d27187052496dde7c60278e2a646e5046a098a6f935bd38a7",
+    "flight.next.armedAreaExit": "d340ce8ba5ab6630f9e1a491d5512f6d6a54b9ed7bd07bdc0fe7db645936249e"
   },
   "pendingEnglishFallbackKeys": [
     "contextHelp.coverage.body",
@@ -14514,6 +14518,10 @@
     "flight.next.armedManual": "Recopilación científica armada. Usa Iniciar recopilación científica cuando esté lista.",
     "research.savedDefinitions": "Definiciones guardadas en esta página",
     "research.definitionOption": "{name} · revisión {revision}",
-    "research.manageDefinition": "Gestionar la definición seleccionada"
+    "research.manageDefinition": "Gestionar la definición seleccionada",
+    "flight.next.armedWaypoint": "Recopilación armada: a la espera de cruzar un punto de ruta. Puedes iniciarla manualmente abajo.",
+    "flight.next.armedGate": "Recopilación armada: a la espera de cruzar una puerta direccional. Puedes iniciarla manualmente abajo.",
+    "flight.next.armedAreaEntry": "Recopilación armada: a la espera de entrar en una zona de estudio. Puedes iniciarla manualmente abajo.",
+    "flight.next.armedAreaExit": "Recopilación armada: a la espera de salir de una zona de estudio. Puedes iniciarla manualmente abajo."
   }
 }

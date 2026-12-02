@@ -1,9 +1,9 @@
 {
   "version": 1,
   "baseline": "917a8545569b28444042e1296be0cc970389a566",
-  "catalogVersion": 37,
+  "catalogVersion": 38,
   "reviewBasis": "Engineering source inspection and explicit baseline treatments. Occurrences include containers, fallbacks and catalog consumers, not unique rendered panels. This is not a human translation review or installed acceptance.",
-  "sourceDigest": "9deb1d36be7299b21b48b8105307ded979663792137fd0d01966acf559d9a186",
+  "sourceDigest": "93f2867dda9bdf5561e367848e2aa96d35fbe19068a1cfb4710c83b22938d0da",
   "scannedFiles": 160,
   "informationalKeyCandidates": 217,
   "candidatesWithoutLiteralConsumer": [
@@ -5225,7 +5225,7 @@
     },
     {
       "file": "src/AeroScience.Engine/wwwroot/science-journey.js",
-      "line": 53,
+      "line": 55,
       "column": 57,
       "surface": "dashboard",
       "kind": "scientificNotice",
@@ -5238,7 +5238,7 @@
     },
     {
       "file": "src/AeroScience.Engine/wwwroot/science-journey.js",
-      "line": 54,
+      "line": 56,
       "column": 24,
       "surface": "dashboard",
       "kind": "scientificNotice",
@@ -5251,7 +5251,7 @@
     },
     {
       "file": "src/AeroScience.Engine/wwwroot/science-journey.js",
-      "line": 55,
+      "line": 57,
       "column": 48,
       "surface": "dashboard",
       "kind": "scientificNotice",
@@ -5264,7 +5264,7 @@
     },
     {
       "file": "src/AeroScience.Engine/wwwroot/science-journey.js",
-      "line": 56,
+      "line": 58,
       "column": 24,
       "surface": "dashboard",
       "kind": "scientificNotice",
@@ -5277,7 +5277,7 @@
     },
     {
       "file": "src/AeroScience.Engine/wwwroot/science-journey.js",
-      "line": 57,
+      "line": 59,
       "column": 40,
       "surface": "dashboard",
       "kind": "scientificNotice",
@@ -5290,7 +5290,7 @@
     },
     {
       "file": "src/AeroScience.Engine/wwwroot/science-journey.js",
-      "line": 58,
+      "line": 60,
       "column": 25,
       "surface": "dashboard",
       "kind": "scientificNotice",
@@ -5303,7 +5303,7 @@
     },
     {
       "file": "src/AeroScience.Engine/wwwroot/science-journey.js",
-      "line": 59,
+      "line": 61,
       "column": 7,
       "surface": "dashboard",
       "kind": "scientificNotice",
