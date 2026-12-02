@@ -82064,6 +82064,30 @@
       "critical": false,
       "surface": "research",
       "preservedTokens": []
+    },
+    "organizations.hosting": {
+      "context": "v0.8.2 concise workflow presentation: organizations.hosting. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "organizations",
+      "preservedTokens": []
+    },
+    "organizations.savedWork": {
+      "context": "v0.8.2 concise workflow presentation: organizations.savedWork. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "organizations",
+      "preservedTokens": []
+    },
+    "organizations.refresh": {
+      "context": "v0.8.2 concise workflow presentation: organizations.refresh. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "organizations",
+      "preservedTokens": []
     }
   }
 }

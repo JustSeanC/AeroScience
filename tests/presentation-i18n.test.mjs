@@ -115,7 +115,7 @@ test('canonical and historical redirects retain parameters and never turn archiv
   }
   assert.equal(resolveRoute(resolveRoute('#results/evidence').redirect).page,'history');
   assert.equal(resolveRoute('#home').known,true);assert.equal(resolveRoute('').page,'home');assert.equal(resolveRoute('#organizations').known,true);
-  const org=resolveRoute(resolveRoute('#organizations?permission=shareLiveFlight&future=x').redirect);assert.equal(org.page,'my-research');assert.equal(org.query.get('section'),'organizations');assert.equal(org.query.get('permission'),'shareLiveFlight');assert.equal(org.query.get('future'),'x');
+  const org=resolveRoute('#organizations?permission=shareLiveFlight&future=x');assert.equal(org.page,'organizations');assert.equal(org.redirect,null);assert.equal(org.query.get('permission'),'shareLiveFlight');assert.equal(org.query.get('future'),'x');
 });
 test('presentation state keeps recording independent, fails closed when stale/unbound and never mutates authority',()=>{
   const now=Date.parse('2026-11-10T12:00:00Z');

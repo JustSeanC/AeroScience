@@ -1,10 +1,10 @@
 // Navigation is presentation only. All aliases mount the original controllers.
 export const viewPages = Object.freeze(['home', 'missions-explorer', 'mission-preparation', 'control', 'operations', 'planner', 'history', 'instruments',
-  'settings', 'science-workspace', 'library', 'help', 'downloads', 'my-research', 'library-storage']);
+  'settings', 'science-workspace', 'library', 'help', 'downloads', 'my-research', 'library-storage', 'organizations']);
 
 export const workspaceDefinitions = Object.freeze([
   {id:'missions-workspace', titleKey:'nav.missions', pages:['my-research','planner','missions-explorer','mission-preparation'], mountBefore:'planner', key:'missions',
-    links:[['missions.explore','#missions'],['nav.myResearch','#my-research'],['nav.planner','#missions/plans'],['nav.organizations','#organizations']]},
+    links:[['missions.explore','#missions'],['nav.myResearch','#my-research'],['nav.planner','#missions/plans']]},
   {id:'flight-workspace', titleKey:'nav.flightOperations', pages:['control','operations','instruments'], key:'operations',
     links:[['nav.currentFlight','#operations'],['nav.instrumentSetup','#science'],['nav.flightDetails','#control'],['nav.planner','#planner']]},
   {id:'results-workspace', titleKey:'nav.results', pages:['history','science-workspace'], key:'results',
@@ -37,7 +37,7 @@ export function resolveRoute(hash = '') {
   // has its own complete Explorer. Navigation never authorizes a command.
   if(path==='missions'&&['card','flight','submissionDraft','connectOrganization','permission','researchPlan','section'].some(key=>query.has(key)))redirect=withSearch('my-research',search);
   if(path==='missions/templates'){query.set('section','templates');redirect=withSearch('my-research',query.toString());}
-  if(path==='organizations'){query.set('section','organizations');redirect=withSearch('my-research',query.toString());}
+  if(['missions','my-research'].includes(path)&&(query.get('section')==='organizations'||['connectOrganization','submissionDraft','orgView','orgConnection'].some(key=>query.has(key))))redirect=withSearch('organizations',search);
   if (path === 'workspace/timeline' || path === 'results/evidence') {
     // Retain every parameter, including the original multi-ID request. The existing
     // timeline displays one exact flight; no multi-flight evidence join is invented.

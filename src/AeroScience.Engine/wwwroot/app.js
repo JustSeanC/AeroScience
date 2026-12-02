@@ -14,6 +14,7 @@ import {missionSelection} from './mission-selection.js';
 import {taskWorkspaces} from './task-workspaces.js';
 import {scienceJourney} from './science-journey.js';
 import {startMissionWithReadiness} from './mission-start-advisory.js';
+import {organizationsWorkspace} from './organizations-workspace.js';
 import {personalResearch,disposePersonalResearch} from './personal-research.js';
 import {scientificLibrary,disposeScientificLibrary} from './scientific-library.js';
 import {downloadWorkspace,disposeDownloadWorkspace} from './download-workspace.js';
@@ -78,10 +79,10 @@ let csrf = "",
   historyRequest = 0;
 let authorized = false,
   streamAlive = false;
-let homeView=null;
+let homeView=null,organizationsView=null;
 let explorerView=null,preparationView=null;
 function selectNavigation(route){
-  const organization=route.page==='my-research'&&route.query.get('section')==='organizations'&&!$('organizations-navigation').hidden;
+  const organization=route.page==='organizations'&&!$('organizations-navigation').hidden;
   for(const link of document.querySelectorAll('.nav-link')){
     const selected=link.hash==='#organizations' ? organization : !organization&&resolveRoute(link.hash).workspaceKey===workspaces.key(route.page);
     link.classList.toggle('selected',selected);
@@ -137,7 +138,7 @@ async function connect(code = null) {
   authorized = true;
   await connectPresentationHost(api);
   await connectSimulatorHost(api);
-  api('/api/organizations').then(value=>organizationNavigation(value.connections)).catch(()=>organizationNavigation([]));
+  organizationNavigation([]);
   const build=await api("/api/build");
   setPresentationText($("runtime-version"),typeof build.version==='string'&&build.version.trim()?build.version:textForUI('localization.unknownValue'));
   if(build.profile==="validation"){
@@ -393,6 +394,7 @@ async function navigate() {
   if(route.redirect){location.replace(route.redirect);return;}
   const page=route.page;
   homeView?.dispose();homeView=null;
+  if(page!=='organizations'||organizationsView?.hash!==location.hash){organizationsView?.dispose();organizationsView=null;}
   explorerView?.dispose();explorerView=null;preparationView?.dispose();preparationView=null;
   if(page!=="science-workspace")disposeScienceWorkspace();
   if(page!=="downloads")disposeDownloadWorkspace();
@@ -411,12 +413,13 @@ async function navigate() {
     history: localizedCopy("ui.app.messageRESULTSHISTORY"),
     instruments: localizedCopy("ui.app.messageFLIGHTOPERATIONS"),
     planner: localizedCopy("ui.app.messageFLIGHTPLANNER"),
-    "my-research": localizedCopy("ui.app.messageMYRESEARCH"),
+    "my-research": localizedCopy("ui.app.messageMYRESEARCH"),organizations:localizedCopy("nav.organizations"),
     settings: localizedCopy("ui.app.messageSETTINGS"),
     "science-workspace": localizedCopy("ui.app.messageRESULTSHISTORY"),library:localizedCopy("ui.app.messageSCIENTIFICLIBRARY"),help:localizedCopy("ui.app.messageHELPSUPPORT"),downloads:localizedCopy("ui.app.messageSCIENTIFICLIBRARY"),"library-storage":localizedCopy("ui.app.messageSCIENTIFICLIBRARY"),
   }[page]);
-  setPresentationText(document,`${dashboardTitle} · ${workspace?.querySelector('h1')?.textContent||({home:textForUI("nav.home"),planner:textForUI("nav.planner"),'my-research':textForUI("nav.myResearch"),settings:textForUI("nav.settings"),help:'Help & Support'}[page])||page}`,"title",true);
+  setPresentationText(document,`${dashboardTitle} · ${workspace?.querySelector('h1')?.textContent||({home:textForUI("nav.home"),planner:textForUI("nav.planner"),'my-research':textForUI("nav.myResearch"),organizations:textForUI('nav.organizations'),settings:textForUI("nav.settings"),help:'Help & Support'}[page])||page}`,"title",true);
   if (!authorized) return;
+  if(page==='organizations'&&!organizationsView)organizationsView=organizationsWorkspace($('organizations'),api);
   if(page==='home')homeView=homeDashboard($('home'),api,{snapshot:()=>current,draft:plannerDraft});
   if(page==='missions-explorer')explorerView=missionsExplorer($('missions-explorer'),api,{draft:plannerDraft});
   if(page==='mission-preparation')preparationView=missionPreparation($('mission-preparation'),api,{snapshot:()=>current,draft:plannerDraft,
@@ -440,7 +443,7 @@ async function navigate() {
   if (page === "planner" || page === "instruments") await loadResearch(page);
   if(ownNavigation===navigationEpoch){
     localizeTree(workspace||$(page));
-    const organization=page==='my-research'&&route.query.get('section')==='organizations' ? $('research-organizations') : null;
+    const organization=page==='organizations' ? $('organizations') : null;
     if(organization){organization.scrollIntoView();workstationShell.afterNavigation(organization);}
     else {
       const section=page==='my-research'?({saved:'personal-saved-heading',templates:'my-templates',authoring:'personal-authoring',results:'personal-saved-results',starters:'personal-starters-panel'}[route.query.get('section')]):null;

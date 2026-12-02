@@ -7,7 +7,7 @@ export const organizationSections=Object.freeze(['mine','available','assignments
 export function organizationRoute(view='mine',connection=null,hash=location.hash){
  const query=new URLSearchParams(hash.split('?')[1]||'');query.set('section','organizations');query.set('orgView',organizationSections.includes(view)?view:'mine');
  if(connection)query.set('orgConnection',connection);else query.delete('orgConnection');
- return '#my-research?'+query;
+ return '#organizations?'+query;
 }
 export function organizationTaskNavigation(parent,view,connection){
  const nav=node('nav',undefined,'workspace-tabs organization-task-navigation');setPresentationText(nav,localizedCopy('organizations.navigation'),"aria-label");

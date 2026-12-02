@@ -1,8 +1,8 @@
 {
-  "version": 32,
+  "version": 34,
   "locale": "fr-FR",
   "review": "candidate",
-  "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
+  "sourceHash": "6cc9db914332f56c034a6bbd7a3e7f83b4350d2a35fb2b65141c5cdd5456af27",
   "sourceMessages": {
     "common.messageUnavailable": "0caeb99c17c0da77d2c721ec2573d7ca21468b2587b27605c3e0a483a3976b51",
     "common.loading": "9e84d6d7b9885c4f88789ccd515f1c5d752cf53f88866d80d2814fd63c9630ec",
@@ -7134,7 +7134,10 @@
     "research.authoring": "c0735d7cd3446388e2bf43588b7689400ddc07d6bb3537ed9de22368eb748d30",
     "research.savedResults": "3d4eb0cb99b9bf7caf54360cf5e86d0c5953ce0e62065bea2e88bb9d3f5e0ae7",
     "research.starterOptions": "6ad949567bf8209d6098a37816b63245d4e662f72f216650b8c45c2c6bd359d9",
-    "research.definitionTools": "8e71d3fd1fbac9a57afaad77bee34a6cc6c81533d1253ac1ebcb9bc586448b1e"
+    "research.definitionTools": "8e71d3fd1fbac9a57afaad77bee34a6cc6c81533d1253ac1ebcb9bc586448b1e",
+    "organizations.hosting": "3ce1db62c1a87ad1d9c4130c99be11b5669ca99a46f00fa1729fc10fdf9f014d",
+    "organizations.savedWork": "8c58191c8b6eb08578415e57e4f61cfaf3bdb9774b1d9ba7e63cd5e0238b9732",
+    "organizations.refresh": "6e4e863bef3fffc8de9b7f6d563797fb0c48612389729339c42abf014693edbc"
   },
   "pendingEnglishFallbackKeys": [
     "contextHelp.coverage.body",
@@ -14627,6 +14630,9 @@
     "research.authoring": "Fiches d’essai personnalisées",
     "research.savedResults": "Évaluations enregistrées",
     "research.starterOptions": "Outils des études de départ",
-    "research.definitionTools": "Modifier et réutiliser la définition"
+    "research.definitionTools": "Modifier et réutiliser la définition",
+    "organizations.hosting": "Hébergement du serveur",
+    "organizations.savedWork": "Recherche d’organisation et travail enregistré",
+    "organizations.refresh": "Actualiser les organisations"
   }
 }

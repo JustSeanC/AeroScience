@@ -39,7 +39,7 @@ test('canonical Explore and Prepare coexist with every legacy query continuation
   assert.equal(resolveRoute('#missions').page,'missions-explorer');assert.equal(resolveRoute('#missions/prepare?researchPlan=exact&future=a%3Fb').page,'mission-preparation');
   for(const key of ['card','flight','submissionDraft','connectOrganization','permission','researchPlan','section']){
     const route=resolveRoute('#missions?'+key+'=exact&future=a%3Fb');assert.ok(route.redirect);
-    const legacy=resolveRoute(route.redirect);assert.equal(legacy.page,'my-research');assert.equal(legacy.query.get(key),'exact');assert.equal(legacy.query.get('future'),'a?b');
+    const legacy=resolveRoute(route.redirect);assert.equal(legacy.page,['connectOrganization','submissionDraft'].includes(key)?'organizations':'my-research');assert.equal(legacy.query.get(key),'exact');assert.equal(legacy.query.get('future'),'a?b');
   }
   assert.equal(resolveRoute('#missions/templates').page,'my-research');assert.equal(resolveRoute('#missions/plans').page,'planner');
 });
@@ -47,4 +47,12 @@ test('canonical Explore and Prepare coexist with every legacy query continuation
 test('template deep links target reusable definition tools and preserve exact caller parameters',()=>{
  const route=resolveRoute('#missions/templates?card=original&future=a%3Fb'),next=resolveRoute(route.redirect);
  assert.equal(next.page,'my-research');assert.equal(next.query.get('section'),'templates');assert.equal(next.query.get('card'),'original');assert.equal(next.query.get('future'),'a?b');
+});
+
+test('independent Organizations preserves legacy organization, authorization and submission continuation identities',()=>{
+ for(const hash of ['#my-research?section=organizations&orgConnection=original','#missions?connectOrganization=https%3A%2F%2Fresearch.example&permission=submitEvidence','#my-research?submissionDraft=exact-draft']){
+  const route=resolveRoute(hash+'&future=a%3Fb'),next=resolveRoute(route.redirect);assert.equal(next.page,'organizations');assert.equal(next.redirect,null);assert.equal(next.query.get('future'),'a?b');
+  for(const [key,value]of new URLSearchParams(hash.split('?')[1]))assert.equal(next.query.get(key),value);
+ }
+ assert.equal(resolveRoute('#organizations').workspaceKey,'organizations');assert.equal(resolveRoute('#my-research?card=original').workspaceKey,'missions');
 });

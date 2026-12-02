@@ -2,7 +2,7 @@
 export const localeData = {
   "manifest": {
     "version": 1,
-    "catalogVersion": 32,
+    "catalogVersion": 34,
     "fallback": "en-US",
     "locales": [
       {
@@ -37,8 +37,8 @@ export const localeData = {
       }
     ],
     "qualityContract": 1,
-    "catalogIdentity": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
-    "bundleIdentity": "c220d1b0aa12e8e87968731a5554e7b73e0cb39f62d43bf7f844cc1df5c88b5e"
+    "catalogIdentity": "6cc9db914332f56c034a6bbd7a3e7f83b4350d2a35fb2b65141c5cdd5456af27",
+    "bundleIdentity": "d19594a18bcf04e8b7b88dd4d7b7d168c1d1b6c309803e7208e6dca0dfa67641"
   },
   "schema": {
     "version": 1,
@@ -25185,14 +25185,23 @@ export const localeData = {
       },
       "research.definitionTools": {
         "parameters": []
+      },
+      "organizations.hosting": {
+        "parameters": []
+      },
+      "organizations.savedWork": {
+        "parameters": []
+      },
+      "organizations.refresh": {
+        "parameters": []
       }
     }
   },
   "catalogs": {
     "de-DE": {
-      "version": 32,
+      "version": 34,
       "locale": "de-DE",
-      "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
+      "sourceHash": "6cc9db914332f56c034a6bbd7a3e7f83b4350d2a35fb2b65141c5cdd5456af27",
       "pendingEnglishFallbackKeys": [
         "contextHelp.terrain.title",
         "flight.elapsed",
@@ -32681,11 +32690,14 @@ export const localeData = {
         "research.authoring": "Eigene Prüfkarten",
         "research.savedResults": "Gespeicherte Auswertungen",
         "research.starterOptions": "Werkzeuge für Einstiegsexperimente",
-        "research.definitionTools": "Definition bearbeiten und wiederverwenden"
+        "research.definitionTools": "Definition bearbeiten und wiederverwenden",
+        "organizations.hosting": "Serverhosting",
+        "organizations.savedWork": "Organisationsforschung und gespeicherte Arbeit",
+        "organizations.refresh": "Organisationen aktualisieren"
       }
     },
     "en-US": {
-      "version": 32,
+      "version": 34,
       "locale": "en-US",
       "messages": {
         "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -39836,13 +39848,16 @@ export const localeData = {
         "research.authoring": "Custom test cards",
         "research.savedResults": "Saved evaluations",
         "research.starterOptions": "Starter investigation tools",
-        "research.definitionTools": "Edit & reuse definition"
+        "research.definitionTools": "Edit & reuse definition",
+        "organizations.hosting": "Server hosting",
+        "organizations.savedWork": "Organization research and saved work",
+        "organizations.refresh": "Refresh organizations"
       }
     },
     "es-ES": {
-      "version": 32,
+      "version": 34,
       "locale": "es-ES",
-      "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
+      "sourceHash": "6cc9db914332f56c034a6bbd7a3e7f83b4350d2a35fb2b65141c5cdd5456af27",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -47203,13 +47218,16 @@ export const localeData = {
         "research.authoring": "Tarjetas de prueba personalizadas",
         "research.savedResults": "Evaluaciones guardadas",
         "research.starterOptions": "Herramientas de investigaciones iniciales",
-        "research.definitionTools": "Editar y reutilizar definición"
+        "research.definitionTools": "Editar y reutilizar definición",
+        "organizations.hosting": "Alojamiento del servidor",
+        "organizations.savedWork": "Investigación de organizaciones y trabajo guardado",
+        "organizations.refresh": "Actualizar organizaciones"
       }
     },
     "fr-FR": {
-      "version": 32,
+      "version": 34,
       "locale": "fr-FR",
-      "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
+      "sourceHash": "6cc9db914332f56c034a6bbd7a3e7f83b4350d2a35fb2b65141c5cdd5456af27",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -54701,13 +54719,16 @@ export const localeData = {
         "research.authoring": "Fiches d’essai personnalisées",
         "research.savedResults": "Évaluations enregistrées",
         "research.starterOptions": "Outils des études de départ",
-        "research.definitionTools": "Modifier et réutiliser la définition"
+        "research.definitionTools": "Modifier et réutiliser la définition",
+        "organizations.hosting": "Hébergement du serveur",
+        "organizations.savedWork": "Recherche d’organisation et travail enregistré",
+        "organizations.refresh": "Actualiser les organisations"
       }
     },
     "pt-BR": {
-      "version": 32,
+      "version": 34,
       "locale": "pt-BR",
-      "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
+      "sourceHash": "6cc9db914332f56c034a6bbd7a3e7f83b4350d2a35fb2b65141c5cdd5456af27",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -62048,7 +62069,10 @@ export const localeData = {
         "research.authoring": "Cartões de teste personalizados",
         "research.savedResults": "Avaliações salvas",
         "research.starterOptions": "Ferramentas de investigações iniciais",
-        "research.definitionTools": "Editar e reutilizar definição"
+        "research.definitionTools": "Editar e reutilizar definição",
+        "organizations.hosting": "Hospedagem do servidor",
+        "organizations.savedWork": "Pesquisa da organização e trabalho salvo",
+        "organizations.refresh": "Atualizar organizações"
       }
     }
   }

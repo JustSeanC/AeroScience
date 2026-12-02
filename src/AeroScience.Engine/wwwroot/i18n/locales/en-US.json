@@ -1,5 +1,5 @@
 {
-  "version": 32,
+  "version": 34,
   "locale": "en-US",
   "messages": {
     "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -7150,6 +7150,9 @@
     "research.authoring": "Custom test cards",
     "research.savedResults": "Saved evaluations",
     "research.starterOptions": "Starter investigation tools",
-    "research.definitionTools": "Edit & reuse definition"
+    "research.definitionTools": "Edit & reuse definition",
+    "organizations.hosting": "Server hosting",
+    "organizations.savedWork": "Organization research and saved work",
+    "organizations.refresh": "Refresh organizations"
   }
 }

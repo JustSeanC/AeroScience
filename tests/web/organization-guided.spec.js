@@ -24,10 +24,10 @@ const panel=page=>page.locator('#research-organizations');
 
 test('first-time Organizations entry is discoverable, preserves query parameters and keeps personal research offline',async({page})=>{
  const writes=await fixture(page,{empty:true});await page.goto('/#organizations?keep=original&flight=existing-flight');
- await expect(panel(page).getByRole('navigation',{name:'Organization tasks'})).toBeVisible();await expect(page.locator('#organizations-navigation')).toBeVisible();
+ await expect(panel(page).getByRole('navigation',{name:'Organization tasks'})).toBeHidden();await expect(page.locator('#organizations')).toBeVisible();await expect(page.locator('#my-research')).toBeHidden();await expect(page.locator('#organizations-navigation')).toBeVisible();
  await panel(page).getByRole('link',{name:'Available Research',exact:true}).click();await expect(panel(page)).toContainText('Connect to an organization');
  const url=new URLSearchParams((await page.evaluate(()=>location.hash)).split('?')[1]);expect(url.get('keep')).toBe('original');expect(url.get('flight')).toBe('existing-flight');expect(url.get('orgView')).toBe('available');
- await expect(page.locator('#research-starters')).toBeVisible();expect(writes).toEqual([]);
+ await page.goto('/#my-research?section=starters');await expect(page.locator('#research-starters')).toBeVisible();await expect(page.locator('#organizations')).toBeHidden();expect(writes).toEqual([]);
 });
 
 test('guided assignment review uses frozen criteria and a single explicit claim without recording, sharing or upload',async({page})=>{
@@ -40,7 +40,7 @@ test('guided assignment review uses frozen criteria and a single explicit claim 
 
 test('read-only, expired and unauthorized member presentation never exposes administration or claim mutations',async({page})=>{
  for(const scenario of [{role:'Pilot',permission:'readPublished'},{role:'Reviewer',permission:'readPublished'},{role:'Administrator',offline:true},{role:'Administrator',expired:true},{role:'Manager',state:'suspended'}]){
-  const writes=await fixture(page,scenario);await page.goto('/#organizations?orgView=available');const p=panel(page);await expect(p).toContainText(scenario.expired?'Expired / Reconnect':scenario.offline?'Offline / Unable to Connect':scenario.state==='suspended'?'Membership unavailable':'Active membership');
+  const writes=await fixture(page,scenario);await page.goto('/#organizations?orgView=available');const p=panel(page);await p.getByRole('button',{name:'Refresh organizations',exact:true}).click();await expect(p).toContainText(scenario.expired?'Expired / Reconnect':scenario.offline?'Offline / Unable to Connect':scenario.state==='suspended'?'Membership unavailable':'Active membership');
   await expect(p.getByRole('link',{name:'Organization Administration',exact:true})).toHaveCount(0);if(!scenario.offline&&!scenario.expired&&scenario.state!=='suspended')await expect(p.getByRole('button',{name:'Claim Test Card',exact:true})).toBeDisabled();else await expect(p.getByRole('button',{name:'Claim Test Card',exact:true})).toHaveCount(0);
   expect(writes).toEqual([]);await page.unrouteAll({behavior:'wait'});
  }

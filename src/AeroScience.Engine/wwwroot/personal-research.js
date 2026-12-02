@@ -1,9 +1,8 @@
 import {message as localizedCopy,setPresentationText} from './i18n.js';
 import {t as textForUI} from './i18n.js';
 import {personalTemplateTools} from './research-templates.js';
-import {openSubmissionBuilder,submissionHistory} from './submission-builder.js';
+import {openSubmissionBuilder} from './submission-builder.js';
 import {organizationAssignmentSummary,organizationClaimReview} from './organization-assignment-ui.js';
-import {researchOrganizations} from './research-organizations.js';
 import {procedureExample,showProcedureResult} from './flight-test-procedure.js';
 import {customFlightRule,showCustomFlightEvidence} from './custom-flight-test.js';
 import {sensorSummary,showSensorResult} from './experimental-sensor.js';
@@ -22,7 +21,7 @@ export async function personalResearch(root, api) {
   const active = () => run === epoch && !root.hidden;
   root.replaceChildren(node('h1', localizedCopy("nav.myResearch")));
   const status = node('p', localizedCopy("ui.personalResearch.messageLoadingPersonalTestCards")); status.setAttribute('role', 'status'); root.append(status);
-  const collaboration=node('section');root.append(collaboration);researchOrganizations(collaboration,api,active);const params=new URLSearchParams(location.hash.split('?')[1]||'');if(params.get('section')!=='organizations')submissionHistory(collaboration,api,active);const submission=params.get('submissionDraft');if(submission&&!params.has('connectOrganization')){params.delete('submissionDraft');window.history.replaceState(null,'',location.pathname+location.search+'#my-research'+(params.size?'?'+params:''));queueMicrotask(()=>{if(active())openSubmissionBuilder(api,{draftId:submission});});}
+  const params=new URLSearchParams(location.hash.split('?')[1]||'');
   const action = (label, handler, style = 'secondary') => {
     const b = node('button', label, style); b.type = 'button';
     b.onclick = async () => {
@@ -149,7 +148,7 @@ export async function personalResearch(root, api) {
     const saved=node('details',undefined,'panel research-panel');saved.id='personal-saved-results';saved.open=params.get('section')==='results';saved.append(node('summary',localizedCopy("ui.personalResearch.messageSavedLocalResultsAllEvaluations")),node('p',localizedCopy("ui.personalResearch.messageEverySavedEvaluationIsRetainedHereOverview")));
     if (!attempts.length) saved.append(node('p', localizedCopy("ui.personalResearch.messageNoSavedResultsOnThisPageReview")));
     for (const attempt of attempts) saved.append(attemptView(attempt,api));
-    saved.append(action(localizedCopy("ui.personalResearch.messageNewerResults"), async () => {resultOffset = Math.max(0,resultOffset-20); await personalResearch(root,api);}), action(localizedCopy("ui.personalResearch.messageOlderResults"), async () => {resultOffset += 20; await personalResearch(root,api);}));root.append(saved,templateArea,authoring,starterOptions,collaboration);
+    saved.append(action(localizedCopy("ui.personalResearch.messageNewerResults"), async () => {resultOffset = Math.max(0,resultOffset-20); await personalResearch(root,api);}), action(localizedCopy("ui.personalResearch.messageOlderResults"), async () => {resultOffset += 20; await personalResearch(root,api);}));root.append(saved,templateArea,authoring,starterOptions);
     const query=new URLSearchParams(location.hash.split('?')[1]||'');const requestedCard=query.get('card');
     const selectedFlight = query.get('flight');
     if (selectedFlight) {

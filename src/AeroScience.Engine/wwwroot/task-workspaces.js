@@ -28,8 +28,7 @@ export function taskWorkspaces(){
       if(selected)current=section;
       for(const entry of section.querySelectorAll(':scope > nav > a')){
         const entryRoute=resolveRoute(entry.hash);
-        const organizations=entry.hash==='#organizations';
-        const active=selected&&entryRoute.page===page && (page!=='my-research' || organizations===(route?.query.get('section')==='organizations'));
+        const active=selected&&entryRoute.page===page;
         if(active)entry.setAttribute('aria-current','page');else entry.removeAttribute('aria-current');
       }
     }
