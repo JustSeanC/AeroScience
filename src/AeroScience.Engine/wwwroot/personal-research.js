@@ -145,7 +145,7 @@ export async function personalResearch(root, api) {
       templateActions(definition,card);root.append(row);
     }
     root.append(action(localizedCopy("ui.personalResearch.messageNewerCards"), async () => {cardOffset = Math.max(0,cardOffset-20); await personalResearch(root,api);}), action(localizedCopy("ui.personalResearch.messageOlderCards"), async () => {cardOffset += 20; await personalResearch(root,api);}), experiment, review);
-    const saved=node('details',undefined,'panel research-panel');saved.id='personal-saved-results';saved.open=params.get('section')==='results';saved.append(node('summary',localizedCopy("ui.personalResearch.messageSavedLocalResultsAllEvaluations")),node('p',localizedCopy("ui.personalResearch.messageEverySavedEvaluationIsRetainedHereOverview")));
+    const saved=node('details',undefined,'panel research-panel');saved.id='personal-saved-results';saved.open=params.get('section')==='results';saved.append(node('summary',localizedCopy("ui.personalResearch.messageSavedLocalResultsAllEvaluations")));
     if (!attempts.length) saved.append(node('p', localizedCopy("ui.personalResearch.messageNoSavedResultsOnThisPageReview")));
     for (const attempt of attempts) saved.append(attemptView(attempt,api));
     saved.append(action(localizedCopy("ui.personalResearch.messageNewerResults"), async () => {resultOffset = Math.max(0,resultOffset-20); await personalResearch(root,api);}), action(localizedCopy("ui.personalResearch.messageOlderResults"), async () => {resultOffset += 20; await personalResearch(root,api);}));root.append(saved,templateArea,authoring,starterOptions);

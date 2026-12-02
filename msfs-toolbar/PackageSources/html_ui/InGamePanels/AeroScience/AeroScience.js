@@ -336,7 +336,7 @@ class IngamePanelAeroScience extends TemplateElement {
           select.appendChild(o);
         }
         this.byId("as-map-status").textContent =
-          nativeText("native.routeSynchronizedOrderedWaypointsOfflineGeographyNoOnlineTile","Route synchronized: {value1} ordered waypoints. Offline geography; no online tile requests.",{value1:select.options.length});
+          nativeText("native.routeSynchronizedOrderedWaypointsOfflineGeographyNoOnlineTile","Route synchronized: {value1} ordered waypoints.",{value1:select.options.length});
       } else setTimeout(() => this.requestMapChunk(), 100);
     }
   }

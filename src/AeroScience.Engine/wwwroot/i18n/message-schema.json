@@ -1012,9 +1012,7 @@
       "maximumLength": 4096,
       "critical": false,
       "surface": "home",
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "home.nextTitle.unavailable": {
       "context": "P03a read-only Home/navigation text; preserve recording/science separation and do not imply readiness, quality, permission or completion. Names and source messages are original data, never translated.",
@@ -1220,9 +1218,7 @@
       "maximumLength": 4096,
       "critical": false,
       "surface": "home",
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "home.simulator": {
       "context": "P03a read-only Home/navigation text; preserve recording/science separation and do not imply readiness, quality, permission or completion. Names and source messages are original data, never translated.",
@@ -1809,9 +1805,7 @@
       "maximumLength": 4096,
       "critical": false,
       "surface": "missions",
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "missions.inputs": {
       "context": "P03b Missions presentation; guidance is not aircraft approval or readiness. Preserve exact original names, IDs, revisions, units, consent and separate recording/science actions.",
@@ -1930,9 +1924,7 @@
       "maximumLength": 4096,
       "critical": true,
       "surface": "missions",
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "missions.notesWarning": {
       "context": "P03b Missions presentation; guidance is not aircraft approval or readiness. Preserve exact original names, IDs, revisions, units, consent and separate recording/science actions.",
@@ -2360,9 +2352,7 @@
       "maximumLength": 4096,
       "critical": false,
       "surface": "flight",
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "flight.connection.disconnected": {
       "context": "P04 flight presentation only; preserve recording/science separation and scientific uncertainty. flight.connection.disconnected",
@@ -2370,9 +2360,7 @@
       "maximumLength": 4096,
       "critical": false,
       "surface": "flight",
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "flight.connection.stale": {
       "context": "P04 flight presentation only; preserve recording/science separation and scientific uncertainty. flight.connection.stale",
@@ -2380,9 +2368,7 @@
       "maximumLength": 4096,
       "critical": true,
       "surface": "flight",
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "flight.connection.paused": {
       "context": "P04 flight presentation only; preserve recording/science separation and scientific uncertainty. flight.connection.paused",
@@ -2390,9 +2376,7 @@
       "maximumLength": 4096,
       "critical": false,
       "surface": "flight",
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "flight.connection.unknown": {
       "context": "P04 flight presentation only; preserve recording/science separation and scientific uncertainty. flight.connection.unknown",
@@ -6776,9 +6760,7 @@
       "locations": [
         "src/AeroScience.Engine/wwwroot/app.js:253"
       ],
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "ui.app.messageAwaitingFreshAircraftData": {
       "context": "Presentation in src/AeroScience.Engine/wwwroot/app.js:257. Whole display message; parameters retain original runtime values.",
@@ -28318,9 +28300,7 @@
       "locations": [
         "src/AeroScience.Engine/wwwroot/personal-research-start.js:96"
       ],
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "ui.personalResearchStart.messageTheseArePilotObservationsNotSensorMeasurements": {
       "context": "Presentation in src/AeroScience.Engine/wwwroot/personal-research-start.js:96. Whole display message; parameters retain original runtime values.",
@@ -60817,9 +60797,7 @@
       "locations": [
         "src/AeroScience.Engine/wwwroot/personal-research-start.js:100"
       ],
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "ui.personalResearchStart.messageRecordingNeedsFreshValidUnpausedAircraftTelemetry": {
       "context": "Presentation in src/AeroScience.Engine/wwwroot/personal-research-start.js:101. Whole display message; parameters retain original runtime values.",
@@ -60841,9 +60819,7 @@
       "locations": [
         "src/AeroScience.Engine/wwwroot/personal-research-start.js:102"
       ],
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "ui.personalResearchStart.messageAircraftTelemetryIsAvailableReviewYourTargets": {
       "context": "Presentation in src/AeroScience.Engine/wwwroot/personal-research-start.js:103. Whole display message; parameters retain original runtime values.",
@@ -63546,9 +63522,7 @@
       "locations": [
         "src/AeroScience.Engine/wwwroot/science-journey.js:51"
       ],
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "ui.scienceJourney.messageAircraftTelemetryIsStaleOrUnavailable": {
       "context": "Presentation in src/AeroScience.Engine/wwwroot/science-journey.js:51. Whole display message; parameters retain original runtime values.",
@@ -63691,9 +63665,7 @@
       "locations": [
         "src/AeroScience.Engine/wwwroot/science-journey.js:55"
       ],
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "ui.scienceJourney.messageMissionPreparedUnpauseMSFSBeforeStart": {
       "context": "Presentation in src/AeroScience.Engine/wwwroot/science-journey.js:55. Whole display message; parameters retain original runtime values.",
@@ -63704,9 +63676,7 @@
       "locations": [
         "src/AeroScience.Engine/wwwroot/science-journey.js:55"
       ],
-      "preservedTokens": [
-        "MSFS"
-      ]
+      "preservedTokens": []
     },
     "ui.scienceJourney.messageMissionPreparedStartRecordingNext": {
       "context": "Presentation in src/AeroScience.Engine/wwwroot/science-journey.js:55. Whole display message; parameters retain original runtime values.",
@@ -69900,11 +69870,7 @@
       "surface": "contextualHelp",
       "critical": true,
       "maximumLength": 4096,
-      "preservedTokens": [
-        "DEM",
-        "DSM",
-        "LiDAR"
-      ]
+      "preservedTokens": []
     },
     "help.quickStart.sources": {
       "context": "Offline getting-started help. Explanations only: never starts an operation, download or sharing. Keep independent recording/science/consent and original/derived evidence distinctions.",
@@ -82087,6 +82053,30 @@
       "maximumLength": 4096,
       "critical": false,
       "surface": "organizations",
+      "preservedTokens": []
+    },
+    "flight.next.armedWaiting": {
+      "context": "v0.8.2 concise workflow presentation: flight.next.armedWaiting. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "flight",
+      "preservedTokens": []
+    },
+    "flight.next.armedNoTrigger": {
+      "context": "v0.8.2 concise workflow presentation: flight.next.armedNoTrigger. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "flight",
+      "preservedTokens": []
+    },
+    "flight.next.armedManual": {
+      "context": "v0.8.2 concise workflow presentation: flight.next.armedManual. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "flight",
       "preservedTokens": []
     }
   }

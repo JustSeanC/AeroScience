@@ -26,7 +26,7 @@ export function documentationUrl(target,guide){
   return local.endsWith('.md')?'#help?guide='+encodeURIComponent(local)+(url.hash?'&anchor='+encodeURIComponent(url.hash.slice(1)):''):'/help/'+local+url.hash;
  }
  // Code/branding references remain source links rather than nonexistent offline files.
- return 'https://github.com/JustSeanC/AeroScience/blob/develop/v0.7.0'+url.pathname+url.hash;
+ return 'https://github.com/JustSeanC/AeroScience/blob/main'+url.pathname+url.hash;
 }
 export function markdown(parent,source,guide){
  const toc=node('nav');setPresentationText(toc,localizedCopy("ui.helpCenter.messageInThisGuide"),"aria-label");parent.append(toc);let code=null,list=null,table=null;
@@ -65,14 +65,14 @@ export async function helpCenter(parent,api){
  disposeHelpCenter();const own=generation;controller=new AbortController();
  parent.replaceChildren(node('div'));parent.firstChild.className='page-heading';parent.firstChild.append(node('h1',localizedCopy("nav.help")));
  const quick=node('section');quick.className='help-quick-start';quick.append(node('h2',localizedCopy('help.quickStart.title')));
- const steps=node('ol');for(const step of ['connect','prepare','record','collect','pause','results','sources','organizations'])steps.append(node('li',localizedCopy('help.quickStart.'+step)));quick.append(steps);parent.append(quick);
+ const steps=node('ol');for(const step of ['connect','prepare','collect','results'])steps.append(node('li',localizedCopy('help.quickStart.'+step)));quick.append(steps);parent.append(quick);
  const searchLabel=node('label',localizedCopy("ui.helpCenter.messageFindATaskOrQuestion")),search=node('input');search.type='search';setPresentationText(search,localizedCopy("ui.helpCenter.messageTryMissingDataCompareOrFirstMission"),"placeholder",true);setPresentationText(search,localizedCopy("ui.helpCenter.messageSearchHelpTopics"),"aria-label");searchLabel.className='help-search';searchLabel.append(search);parent.append(searchLabel);
  const topicGrid=node('nav');topicGrid.className='help-tasks';setPresentationText(topicGrid,localizedCopy("ui.helpCenter.messageHelpByTask"),"aria-label");parent.append(topicGrid);
  function topics(){topicGrid.replaceChildren();const query=search.value.trim().toLowerCase();for(const [title,path,keywords] of tasks)if((title+' '+keywords).toLowerCase().includes(query)){const a=node('a',title);a.href='#help?guide='+encodeURIComponent(path);a.className='help-task';topicGrid.append(a);}if(!topicGrid.children.length)topicGrid.append(node('p',localizedCopy("ui.helpCenter.messageNoMatchingTopicTryAShorterPhrase")));}
  search.oninput=topics;topics();
  const guideNav=node('details');guideNav.className='advanced-details';guideNav.append(node('summary',localizedCopy("ui.helpCenter.messageBrowseAllOfflineGuides")));const nav=node('nav');nav.className='workspace-subnav';setPresentationText(nav,localizedCopy("ui.helpCenter.messageOfflineHelpGuides"),"aria-label");
  for(const [path,label] of guides){const a=node('a',label);a.href='#help?guide='+encodeURIComponent(path);nav.append(a);}guideNav.append(nav);parent.append(guideNav);
- const guide=new URLSearchParams(location.hash.split('?')[1]||'').get('guide')||guides[0][0];
+ const guide=new URLSearchParams(location.hash.split('?')[1]||'').get('guide')||'v0.8.2-pilot-workflow.md';
  if(!/^[a-zA-Z0-9_./-]+\.md$/.test(guide)||guide.split('/').includes('..'))throw Error(textForUI("ui.helpCenter.messageChooseABundledGuide"));
  const body=node('article');body.className='help-guide';parent.append(body);
  activeView={parent,hash:location.hash,search};

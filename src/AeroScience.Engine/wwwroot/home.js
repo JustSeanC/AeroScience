@@ -29,7 +29,7 @@ export function homeDashboard(root,api,{snapshot,draft}) {
   const preparation=node('section',undefined,'panel home-preparation');preparation.append(label('h2','home.preparation'));
   const prepared=node('p'),draftText=node('p');preparation.append(prepared,draftText);link(preparation,localizedCopy('home.choose'),'#missions').dataset.i18n='home.choose';root.append(preparation);
   const results=node('section',undefined,'panel home-results');results.setAttribute('aria-labelledby','home-results-title');
-  const recentTitle=label('h2','home.recent');recentTitle.id='home-results-title';results.append(recentTitle,label('p','home.resultsMeaning'));
+  const recentTitle=label('h2','home.recent');recentTitle.id='home-results-title';results.append(recentTitle);
   const archiveStatus=status(results),list=node('ul',undefined,'home-recent');results.append(list);link(results,localizedCopy('home.allResults'),'#results').dataset.i18n='home.allResults';root.append(results);
   const tools=node('nav',undefined,'home-tools');setPresentationText(tools,localizedCopy('home.tools'),"aria-label");
   tools.dataset.i18nAriaLabel='home.tools';

@@ -15,7 +15,7 @@ function steps(root,selected){
 }
 function tools(root,draft){
   const nav=node('nav',undefined,'missions-tools');setPresentationText(nav,localizedCopy('missions.advanced'),"aria-label");
-  for(const [key,href]of [['missions.myResearch','#my-research'],['missions.savedPlans','#missions/plans'],['missions.customPlan','#planner'],['missions.sensors','#science'],['nav.organizations','#organizations']])link(nav,localizedCopy(key),href);
+  for(const [key,href]of [['missions.sensors','#science']])link(nav,localizedCopy(key),href);
   if(draft?.())link(nav,localizedCopy('missions.resumeDraft'),'#planner');root.append(nav);
 }
 const prepareHref=plan=>'#missions/prepare?researchPlan='+encodeURIComponent(plan.id);
@@ -43,7 +43,7 @@ export function missionsExplorer(root,api,{draft}={}){
       const [starters,templates,definitions,state,personal]=await Promise.all([read('/api/research/starters'),read('/api/templates'),read('/api/instruments'),read('/api/state'),read('/api/research/cards?offset=0').catch(()=>null)]);
       if(!active()||own!==epoch)return;
       if(![starters,templates,definitions].every(Array.isArray))throw Error(t('missions.catalogUnavailable'));
-      valid=true;cards.replaceChildren();entries=[];selected.replaceChildren();saved.replaceChildren(label('h3','missions.savedExperiments'));
+      valid=true;cards.replaceChildren();entries=[];selected.replaceChildren();selected.hidden=!state.activeMission&&!state.selectedPlanId;saved.replaceChildren(label('h3','missions.savedExperiments'));
       if(!Array.isArray(personal))saved.append(label('p','missions.savedUnavailable'));
       else if(!personal.length)saved.append(label('p','missions.noSavedExperiments'));
       else for(const card of personal.slice(0,3)){
@@ -61,7 +61,7 @@ export function missionsExplorer(root,api,{draft}={}){
           selected.append(node('p',localizedCopy('missions.selectedPlan',{name:plan.name})));link(selected,localizedCopy('missions.reviewPreparation'),prepareHref(plan));
           loading.remove();
         }).catch(()=>{if(active()&&own===epoch){setPresentationText(loading,localizedCopy('missions.selectionUnavailable'));}});
-      }else if(!state.activeMission)selected.append(label('p','missions.noSelection'));
+      }
       for(const starter of starters){
         const article=node('article',undefined,'panel mission-experiment-card');setPresentationText(article,localizedCopy("ui.missions.messageStarter",{value1:(starter.name||localizedCopy('missions.unknown'))}),"aria-label");
         const heading=node('h3',starter.name||localizedCopy('missions.unknown'));article.append(heading);const summary=node('div'),requirements=node('div');article.append(summary,requirements);
@@ -85,10 +85,10 @@ export function missionsExplorer(root,api,{draft}={}){
           if(model.input==='notes')requirements.append(label('p','missions.notesWarning'));
         }
         paint();options.append(node('p',localizedCopy('missions.originalTemplate',{name:starter.name})),node('p',starter.description));
-        const boundary=label('p','missions.prepareOnly','mission-boundary');article.append(options,boundary);
+        article.append(options);
         const actions=researchEntryActions(article,api,{starter,survey},()=>active()&&article.isConnected&&valid,
           {prepareHref,canPrepare:()=>valid&&model.supported&&model.instrumentsKnown,navigate:href=>{location.hash=href;window.scrollTo(0,0);}});
-        const feedback=actions.nextElementSibling;article.insertBefore(actions,requirements);article.insertBefore(boundary,requirements);if(feedback)article.insertBefore(feedback,requirements);
+        const feedback=actions.nextElementSibling;article.insertBefore(actions,requirements);if(feedback)article.insertBefore(feedback,requirements);
         options.addEventListener('change',()=>{paint();refreshResearchEntryActions(actions);});
         cards.append(article);entries.push({element:article,actions,text:[starter.name,starter.description,model.context?.question,...(starter.measurements||[])].join(' ').toLocaleLowerCase()});
       }

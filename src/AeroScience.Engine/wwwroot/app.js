@@ -587,7 +587,7 @@ async function loadSettings() {
   function desktop(category,label,action){const b=el("button",label,"secondary");b.disabled=!s.desktopAvailable;b.onclick=()=>command(b,()=>api(`/api/desktop/${action}`,{}));panels.get(category).append(b);}
   paragraph("general",`AeroScience ${s.version}`);
   paragraph("general",textForUI("ui.app.messageLiveConnection",{value1:(String(current?.connection?.message||s.telemetry))}));
-  paragraph("general",textForUI("ui.app.messageMissionHistoryAndExportsRemainAvailableWithout"));desktop("general",localizedCopy("ui.app.messageOpenApplicationSettings"),"settings");
+  desktop("general",localizedCopy("ui.app.messageOpenApplicationSettings"),"settings");
   await unitControls(panels.get("units"),api,()=>{});
   await mapSettingsUI(panels.get("maps"),api);
   panels.get("storage").append(el("p",localizedCopy("ui.app.messageStorageControlsAreSharedWithScientificLibrary")));

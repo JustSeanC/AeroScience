@@ -31,12 +31,12 @@ test('late connection initialization preserves the active Help search and keyboa
 
 test('an unavailable bundled guide remains retryable on the same Help route',async({page})=>{
  let reads=0;
- await page.route('**/help/v0.4.2-pilot-guide.md',route=>++reads===1
+ await page.route('**/help/v0.8.2-pilot-workflow.md',route=>++reads===1
   ?route.fulfill({status:503,contentType:'text/plain',body:'Synthetic temporary guide failure.'}):route.continue());
  await page.goto('/#help');await expect(page.locator('.help-guide')).toContainText('This offline guide is unavailable');
  await page.evaluate(async()=>{
   const {helpCenter}=await import('/help-center.js');
   await helpCenter(document.getElementById('help'),()=>{throw Error('Reading bundled Help must not issue an application command.');});
  });
- await expect(page.locator('.help-guide')).toContainText('Your research flight');expect(reads).toBe(2);
+ await expect(page.locator('.help-guide')).toContainText('Pilot workflow and scientific sources');expect(reads).toBe(2);
 });
