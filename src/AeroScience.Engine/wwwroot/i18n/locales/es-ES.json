@@ -1,8 +1,8 @@
 {
-  "version": 31,
+  "version": 32,
   "locale": "es-ES",
   "review": "candidate",
-  "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
+  "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
   "sourceMessages": {
     "common.messageUnavailable": "0caeb99c17c0da77d2c721ec2573d7ca21468b2587b27605c3e0a483a3976b51",
     "common.loading": "9e84d6d7b9885c4f88789ccd515f1c5d752cf53f88866d80d2814fd63c9630ec",
@@ -2572,7 +2572,7 @@
     "ui.personalResearch.messageNewerFlights": "25e3b22a36d0d0065c5b95ffb793704e55661cac7405390aa1a58a91c877997b",
     "ui.personalResearch.messageOlderFlights": "971cbe08f45faa889d0f790a5a8ad1ca627719bcd8257251b794cc6023fe5615",
     "ui.personalResearch.messageYourTestCards": "193b45f483b755b8ec055488e02eef2c681aef67d57b2d7e74d49f93479c2f8a",
-    "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "3e3c51cca07bed213184e06a098f824bd9b55f8a541c16a0c8a7f4ed4499c184",
+    "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "1674c8f1e42b43eded9454ce42c9ff56245b17e413b8bf854d90c283f910fbd0",
     "ui.personalResearch.messageOpenInMissionPlanner": "9d7ce37e82b28480b4adb66b8dbbe638d6e3c38fb75eefa7cc24d66e90f9ba9b",
     "ui.personalResearch.messageReviewMultiPointFlight": "be151c2b89c9b8cb761af4d05a6b579f61e63e68e337bd0f47a0ee1f7c3adfac",
     "ui.personalResearch.messageReviewSensorCheckout": "b3d0992968736ffee005214060643ef7d0b85de4cb2f95afac322f9c4558b5d1",
@@ -7128,7 +7128,13 @@
     "instrument.purpose.terrain": "3301b5bc16dae24b5010eaa60d61682f9572312de8854ecbb5ba8ab3cfaf9eca",
     "instrument.purpose.thermal": "a013a5ee01a4bc662663f2efb86049f5be618d093b54168bb908ca98b0048bec",
     "instrument.purpose.multispectral": "02bde68d4f6a40842fd6f1d881f557b1ffc3a73900593f8972f4a1ffa4b1593f",
-    "instrument.purpose.hyperspectral": "07ec0c33cc7585664b04410d4b42b7eae0b3dd644e55df9e6388e97839c743a0"
+    "instrument.purpose.hyperspectral": "07ec0c33cc7585664b04410d4b42b7eae0b3dd644e55df9e6388e97839c743a0",
+    "research.explore": "1ea2e667ac5eacaf55142785645b1cef53c05ec3ffc513e2ce2dd9dd712ddb0d",
+    "research.saved": "cc135d008c07de49d89b458c0306d226b06dd46cbf134e2ba7d44dc900528373",
+    "research.authoring": "c0735d7cd3446388e2bf43588b7689400ddc07d6bb3537ed9de22368eb748d30",
+    "research.savedResults": "3d4eb0cb99b9bf7caf54360cf5e86d0c5953ce0e62065bea2e88bb9d3f5e0ae7",
+    "research.starterOptions": "6ad949567bf8209d6098a37816b63245d4e662f72f216650b8c45c2c6bd359d9",
+    "research.definitionTools": "8e71d3fd1fbac9a57afaad77bee34a6cc6c81533d1253ac1ebcb9bc586448b1e"
   },
   "pendingEnglishFallbackKeys": [
     "contextHelp.coverage.body",
@@ -9912,7 +9918,7 @@
     "ui.personalResearch.messageNewerFlights": "Vuelos más recientes",
     "ui.personalResearch.messageOlderFlights": "Vuelos antiguos",
     "ui.personalResearch.messageYourTestCards": "Sus tarjetas de prueba",
-    "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "No hay tarjetas de prueba en esta página. Cree su primer experimento arriba.",
+    "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "No hay investigaciones guardadas en esta página. Explora experimentos o crea una plantilla.",
     "ui.personalResearch.messageOpenInMissionPlanner": "Abierto en la Misión Planificador",
     "ui.personalResearch.messageReviewMultiPointFlight": "Revisión de vuelo multipunto",
     "ui.personalResearch.messageReviewSensorCheckout": "Revisar la comprobación del sensor",
@@ -14484,6 +14490,12 @@
     "instrument.purpose.terrain": "Investiga la elevación del terreno y la superficie durante el estudio.",
     "instrument.purpose.thermal": "Investiga temperaturas históricas de la superficie terrestre.",
     "instrument.purpose.multispectral": "Investiga la reflectancia superficial y la vegetación con varias bandas espectrales.",
-    "instrument.purpose.hyperspectral": "Explora perfiles de longitudes de onda de colecciones científicas compatibles."
+    "instrument.purpose.hyperspectral": "Explora perfiles de longitudes de onda de colecciones científicas compatibles.",
+    "research.explore": "Explorar experimentos",
+    "research.saved": "Investigaciones guardadas",
+    "research.authoring": "Tarjetas de prueba personalizadas",
+    "research.savedResults": "Evaluaciones guardadas",
+    "research.starterOptions": "Herramientas de investigaciones iniciales",
+    "research.definitionTools": "Editar y reutilizar definición"
   }
 }

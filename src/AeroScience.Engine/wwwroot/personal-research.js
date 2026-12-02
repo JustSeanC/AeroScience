@@ -10,7 +10,7 @@ import {sensorSummary,showSensorResult} from './experimental-sensor.js';
 import {observationSummary,showObservationResult} from './observation-research.js';
 import {surveySummary,showSurveyResult} from './survey-research.js';
 import {atmosphericSummary,showAtmosphericResult} from './atmospheric-research.js';
-import {newIdentity,node,informationDetails} from './workstation-ui.js';
+import {newIdentity,node,informationDetails,disclosure,link} from './workstation-ui.js';
 import {researchExperimentReview} from './personal-research-review.js';
 import {flightRegimeFields,atmosphericFields,researchFields,researchDefinition,isAtmosphericResearch,isScienceResearch,researchCardTargets,researchStarterChoices,researchEntryActions} from './personal-research-start.js';
 let epoch = 0, cardOffset = 0, resultOffset = 0;
@@ -41,7 +41,14 @@ export async function personalResearch(root, api) {
     const [cards, attempts, starters] = await Promise.all([api(`/api/research/cards?offset=${cardOffset}`), api(`/api/research/attempts?offset=${resultOffset}`),api('/api/research/starters')]);
     if (!active()) return;
     setPresentationText(status,'');
-    researchStarterChoices(root,api,starters,active);
+    const navigation=node('nav',undefined,'workspace-subnav');setPresentationText(navigation,localizedCopy('nav.sections',{name:textForUI('nav.myResearch')}),'aria-label');
+    link(navigation,localizedCopy('research.explore'),'#missions','button primary');
+    for(const [section,key] of [['saved','research.saved'],['templates','ui.researchTemplates.messageMyTemplates'],['authoring','research.authoring'],['results','research.savedResults']]){
+      const query=new URLSearchParams(params);query.set('section',section);link(navigation,localizedCopy(key),'#my-research?'+query);
+    }
+    root.insertBefore(navigation,status);
+    const starterOptions=node('details',undefined,'panel research-panel');starterOptions.id='personal-starters-panel';starterOptions.append(node('summary',localizedCopy('research.starterOptions')));starterOptions.open=params.get('section')==='starters';researchStarterChoices(starterOptions,api,starters,active);
+
     const editor = node('section', undefined, 'panel research-panel'),editorDetails=informationDetails(root,localizedCopy("ui.personalResearch.messageCreateOrEditAPersonalTestCard"));editorDetails.id='personal-card-editor';
     const renderEditor = () => {
       if(draft)editorDetails.open=true;
@@ -120,28 +127,29 @@ export async function personalResearch(root, api) {
       review.append(action(localizedCopy("ui.personalResearch.messageNewerFlights"), () => showReview(card, null, Math.max(0, offset-20))), action(localizedCopy("ui.personalResearch.messageOlderFlights"), () => showReview(card, null, offset+20)));
       review.scrollIntoView({block:'nearest'});
     };
-    const templateActions=personalTemplateTools(root,api,{cards,starters,refresh:()=>personalResearch(root,api)});root.querySelector('#my-templates').append(author,multiAuthor);
-    root.append(node('h2', localizedCopy("ui.personalResearch.messageYourTestCards")));
+    const templateActions=personalTemplateTools(root,api,{cards,starters,refresh:()=>personalResearch(root,api)});const templateArea=root.querySelector('#my-templates');
+    const authoring=node('section',undefined,'panel research-panel');authoring.id='personal-authoring';authoring.append(node('h2',localizedCopy('research.authoring')),author,multiAuthor,editorDetails);
+    const savedHeading=node('h2',localizedCopy('research.saved'));savedHeading.id='personal-saved-heading';root.append(savedHeading);
     if (!cards.length) root.append(node('p', localizedCopy("ui.personalResearch.messageNoTestCardsOnThisPageCreate")));
     for (const card of cards) {
-      const row = node('article', undefined, 'panel research-panel');
-      row.append(node('h3', card.name), node('p', localizedCopy("ui.personalResearchReview.messageRevision",{value1:(String(card.revision)),value2:(String(researchCardTargets(card)))})),
-        action(localizedCopy("ui.personalResearch.messageOpenInMissionPlanner"), async () => {
-          const plan = await api(`/api/research/cards/${card.id}/plan`, {id:card.id, revision:card.revision});
-          if (active()) location.hash = `#planner?researchPlan=${plan.id}`;
-        }, 'primary'),
-        action(card.procedure?localizedCopy("ui.personalResearch.messageReviewMultiPointFlight"):card.experimentalSensor?localizedCopy("ui.personalResearch.messageReviewSensorCheckout"):card.observationFlight?localizedCopy("ui.personalResearch.messageReviewScientificObservations"):card.survey?localizedCopy("ui.personalResearch.messageReviewTerrainTemperatureSurvey"):card.atmosphericTransect?localizedCopy("ui.personalResearch.messageReviewAtmosphericTransect"):card.atmosphericProfile?localizedCopy("ui.personalResearch.messageReviewAtmosphericProfile"):localizedCopy("ui.personalResearch.messageReviewRecordedFlight"), () => showReview(card)),
-        action(localizedCopy("ui.personalResearch.messageOverviewCompare"),()=>researchExperimentReview(experiment,api,card,active)),
-        action(localizedCopy("ui.personalResearch.messageEditCard"), () => { draft = structuredClone(card); renderEditor(); editor.scrollIntoView({block:'start'}); editor.querySelector('input').focus(); }));
-      if(card.organizationAssignment){row.prepend(organizationAssignmentSummary(card,{},api));for(const b of row.querySelectorAll('button'))if(['Edit Card','Open in Mission Planner'].includes(b.textContent))b.remove();const open=node('a',localizedCopy("ui.organizationAssignmentUi.messageOpenMissionPlanner"),'button secondary');open.href='#planner';row.append(open);organizationClaimReview(row,api,card);}
-      templateActions(row,card);root.append(row);
+      const row=node('article',undefined,'panel research-panel');row.dataset.researchCardId=card.id;
+      row.append(node('h3',card.name),node('p',localizedCopy("ui.personalResearchReview.messageRevision",{value1:String(card.revision),value2:String(researchCardTargets(card))})));
       if(!card.organizationAssignment)researchEntryActions(row,api,{card,starter:starters.find(s=>s.id===card.templateId)},active);
+      row.append(action(card.procedure?localizedCopy("ui.personalResearch.messageReviewMultiPointFlight"):card.experimentalSensor?localizedCopy("ui.personalResearch.messageReviewSensorCheckout"):card.observationFlight?localizedCopy("ui.personalResearch.messageReviewScientificObservations"):card.survey?localizedCopy("ui.personalResearch.messageReviewTerrainTemperatureSurvey"):card.atmosphericTransect?localizedCopy("ui.personalResearch.messageReviewAtmosphericTransect"):card.atmosphericProfile?localizedCopy("ui.personalResearch.messageReviewAtmosphericProfile"):localizedCopy("ui.personalResearch.messageReviewRecordedFlight"),()=>showReview(card)),action(localizedCopy("ui.personalResearch.messageOverviewCompare"),()=>researchExperimentReview(experiment,api,card,active)));
+      const definition=disclosure(row,localizedCopy('research.definitionTools'));definition.dataset.definitionTools='';
+      if(!card.organizationAssignment){
+        definition.append(action(localizedCopy("ui.personalResearch.messageOpenInMissionPlanner"),async()=>{const plan=await api(`/api/research/cards/${card.id}/plan`,{id:card.id,revision:card.revision});if(active())location.hash=`#planner?researchPlan=${plan.id}`;}));
+        definition.append(action(localizedCopy("ui.personalResearch.messageEditCard"),()=>{draft=structuredClone(card);renderEditor();editor.scrollIntoView({block:'start'});editor.querySelector('input').focus();}));
+      }else{
+        row.prepend(organizationAssignmentSummary(card,{},api));link(row,localizedCopy("ui.organizationAssignmentUi.messageOpenMissionPlanner"),'#planner');organizationClaimReview(row,api,card);
+      }
+      templateActions(definition,card);root.append(row);
     }
     root.append(action(localizedCopy("ui.personalResearch.messageNewerCards"), async () => {cardOffset = Math.max(0,cardOffset-20); await personalResearch(root,api);}), action(localizedCopy("ui.personalResearch.messageOlderCards"), async () => {cardOffset += 20; await personalResearch(root,api);}), experiment, review);
-    const saved=node('details',undefined,'panel research-panel');saved.append(node('summary',localizedCopy("ui.personalResearch.messageSavedLocalResultsAllEvaluations")),node('p',localizedCopy("ui.personalResearch.messageEverySavedEvaluationIsRetainedHereOverview")));
+    const saved=node('details',undefined,'panel research-panel');saved.id='personal-saved-results';saved.open=params.get('section')==='results';saved.append(node('summary',localizedCopy("ui.personalResearch.messageSavedLocalResultsAllEvaluations")),node('p',localizedCopy("ui.personalResearch.messageEverySavedEvaluationIsRetainedHereOverview")));
     if (!attempts.length) saved.append(node('p', localizedCopy("ui.personalResearch.messageNoSavedResultsOnThisPageReview")));
     for (const attempt of attempts) saved.append(attemptView(attempt,api));
-    saved.append(action(localizedCopy("ui.personalResearch.messageNewerResults"), async () => {resultOffset = Math.max(0,resultOffset-20); await personalResearch(root,api);}), action(localizedCopy("ui.personalResearch.messageOlderResults"), async () => {resultOffset += 20; await personalResearch(root,api);}));root.append(saved,collaboration);
+    saved.append(action(localizedCopy("ui.personalResearch.messageNewerResults"), async () => {resultOffset = Math.max(0,resultOffset-20); await personalResearch(root,api);}), action(localizedCopy("ui.personalResearch.messageOlderResults"), async () => {resultOffset += 20; await personalResearch(root,api);}));root.append(saved,templateArea,authoring,starterOptions,collaboration);
     const query=new URLSearchParams(location.hash.split('?')[1]||'');const requestedCard=query.get('card');
     const selectedFlight = query.get('flight');
     if (selectedFlight) {

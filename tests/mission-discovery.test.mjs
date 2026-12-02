@@ -43,3 +43,8 @@ test('canonical Explore and Prepare coexist with every legacy query continuation
   }
   assert.equal(resolveRoute('#missions/templates').page,'my-research');assert.equal(resolveRoute('#missions/plans').page,'planner');
 });
+
+test('template deep links target reusable definition tools and preserve exact caller parameters',()=>{
+ const route=resolveRoute('#missions/templates?card=original&future=a%3Fb'),next=resolveRoute(route.redirect);
+ assert.equal(next.page,'my-research');assert.equal(next.query.get('section'),'templates');assert.equal(next.query.get('card'),'original');assert.equal(next.query.get('future'),'a?b');
+});

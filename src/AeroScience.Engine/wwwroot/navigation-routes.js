@@ -36,6 +36,7 @@ export function resolveRoute(hash = '') {
   // Preserve legacy continuation workflows; the unqualified Missions entry now
   // has its own complete Explorer. Navigation never authorizes a command.
   if(path==='missions'&&['card','flight','submissionDraft','connectOrganization','permission','researchPlan','section'].some(key=>query.has(key)))redirect=withSearch('my-research',search);
+  if(path==='missions/templates'){query.set('section','templates');redirect=withSearch('my-research',query.toString());}
   if(path==='organizations'){query.set('section','organizations');redirect=withSearch('my-research',query.toString());}
   if (path === 'workspace/timeline' || path === 'results/evidence') {
     // Retain every parameter, including the original multi-ID request. The existing

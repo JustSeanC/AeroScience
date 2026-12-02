@@ -1,3 +1,4 @@
+import {revealControl} from './helpers/disclosures.mjs';
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 const origin='http://127.0.0.1:5080';
@@ -27,7 +28,7 @@ test('personal card uses the real planner, recorder, immutable evidence and offl
   await page.getByRole('button',{name:'Save Test Card',exact:true}).click();
   const card=page.locator('#my-research article').filter({has:page.getByRole('heading',{name,exact:true})});
   await expect(card).toContainText('Revision 1');
-  await card.getByRole('button',{name:'Open in Mission Planner',exact:true}).click();
+  await revealControl(card.getByRole('button',{name:'Open in Mission Planner',exact:true,includeHidden:true}));await card.getByRole('button',{name:'Open in Mission Planner',exact:true}).click();
   await expect(page.locator('#plan-name')).toHaveValue(name);await expect(page.locator('#plan-form')).toContainText('Personal Research test card');
   await page.getByRole('button',{name:'Save mission plan',exact:true}).click();
   await expect(page.getByText('Mission plan saved · Ready to start mission',{exact:false})).toBeVisible();
@@ -74,7 +75,7 @@ test('card revisions preserve old flights and the personal editor remains access
   const card=await post(request,'/api/research/cards',{name:'Accessible research '+Date.now(),flightRegime:{airspeedKnots:120,airspeedToleranceKnots:5,altitudeMslFeet:3000,altitudeToleranceFeet:100,holdSeconds:30}});
   await page.setViewportSize({width:375,height:812});await page.goto('/#my-research');await page.getByRole('button',{name:'Create Template',exact:true}).click();
   const row=page.locator('#my-research article').filter({has:page.getByRole('heading',{name:card.name,exact:true})});
-  await row.getByRole('button',{name:'Edit Card',exact:true}).click();await expect(page.getByLabel('Test card name',{exact:true})).toBeFocused();
+  await revealControl(row.getByRole('button',{name:'Edit Card',exact:true,includeHidden:true}));await row.getByRole('button',{name:'Edit Card',exact:true}).click();await expect(page.getByLabel('Test card name',{exact:true})).toBeFocused();
   await page.getByLabel('Required continuous hold (seconds)',{exact:true}).fill('45');
   await page.getByRole('button',{name:'Save New Revision',exact:true}).click();await expect(row).toContainText('Revision 2');
   const original=await(await request.get(`/api/research/cards/${card.id}?revision=1`)).json();expect(original.flightRegime.holdSeconds).toBe(30);

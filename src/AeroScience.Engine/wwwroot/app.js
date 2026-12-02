@@ -442,7 +442,12 @@ async function navigate() {
     localizeTree(workspace||$(page));
     const organization=page==='my-research'&&route.query.get('section')==='organizations' ? $('research-organizations') : null;
     if(organization){organization.scrollIntoView();workstationShell.afterNavigation(organization);}
-    else workstationShell.afterNavigation(workspace||$(page));
+    else {
+      const section=page==='my-research'?({saved:'personal-saved-heading',templates:'my-templates',authoring:'personal-authoring',results:'personal-saved-results',starters:'personal-starters-panel'}[route.query.get('section')]):null;
+      const target=section?document.getElementById(section):null;
+      if(target){target.scrollIntoView({block:'start'});const heading=target.matches('h2')?target:target.querySelector('h2,summary');if(heading){if(!heading.matches('summary'))heading.tabIndex=-1;heading.focus({preventScroll:true});}}
+      else workstationShell.afterNavigation(workspace||$(page));
+    }
   }
 }
 async function loadHistory() {

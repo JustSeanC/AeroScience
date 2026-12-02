@@ -1,5 +1,5 @@
 {
-  "version": 31,
+  "version": 32,
   "locale": "en-US",
   "messages": {
     "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -2576,7 +2576,7 @@
     "ui.personalResearch.messageNewerFlights": "Newer Flights",
     "ui.personalResearch.messageOlderFlights": "Older Flights",
     "ui.personalResearch.messageYourTestCards": "Your Test Cards",
-    "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "No test cards on this page. Create your first experiment above.",
+    "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "No saved investigations on this page. Explore experiments or create a template.",
     "ui.personalResearch.messageOpenInMissionPlanner": "Open in Mission Planner",
     "ui.personalResearch.messageReviewMultiPointFlight": "Review Multi-Point Flight",
     "ui.personalResearch.messageReviewSensorCheckout": "Review Sensor Checkout",
@@ -7144,6 +7144,12 @@
     "instrument.purpose.terrain": "Investigate terrain and surface elevation along your survey.",
     "instrument.purpose.thermal": "Investigate historical land surface temperatures.",
     "instrument.purpose.multispectral": "Investigate surface reflectance and vegetation using multiple spectral bands.",
-    "instrument.purpose.hyperspectral": "Explore wavelength profiles from supported scientific source collections."
+    "instrument.purpose.hyperspectral": "Explore wavelength profiles from supported scientific source collections.",
+    "research.explore": "Explore experiments",
+    "research.saved": "Saved investigations",
+    "research.authoring": "Custom test cards",
+    "research.savedResults": "Saved evaluations",
+    "research.starterOptions": "Starter investigation tools",
+    "research.definitionTools": "Edit & reuse definition"
   }
 }

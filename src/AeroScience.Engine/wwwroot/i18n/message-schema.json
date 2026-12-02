@@ -82016,6 +82016,54 @@
       "critical": false,
       "surface": "instrument",
       "preservedTokens": []
+    },
+    "research.explore": {
+      "context": "v0.8.2 concise workflow presentation: research.explore. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
+    },
+    "research.saved": {
+      "context": "v0.8.2 concise workflow presentation: research.saved. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
+    },
+    "research.authoring": {
+      "context": "v0.8.2 concise workflow presentation: research.authoring. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
+    },
+    "research.savedResults": {
+      "context": "v0.8.2 concise workflow presentation: research.savedResults. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
+    },
+    "research.starterOptions": {
+      "context": "v0.8.2 concise workflow presentation: research.starterOptions. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
+    },
+    "research.definitionTools": {
+      "context": "v0.8.2 concise workflow presentation: research.definitionTools. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
     }
   }
 }

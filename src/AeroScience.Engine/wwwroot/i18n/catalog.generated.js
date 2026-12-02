@@ -2,7 +2,7 @@
 export const localeData = {
   "manifest": {
     "version": 1,
-    "catalogVersion": 31,
+    "catalogVersion": 32,
     "fallback": "en-US",
     "locales": [
       {
@@ -37,8 +37,8 @@ export const localeData = {
       }
     ],
     "qualityContract": 1,
-    "catalogIdentity": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
-    "bundleIdentity": "fbfe28f54df4726f3c9fc69f6cffb3cdc24696c08230f8d3e8c488032f7a61da"
+    "catalogIdentity": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
+    "bundleIdentity": "c220d1b0aa12e8e87968731a5554e7b73e0cb39f62d43bf7f844cc1df5c88b5e"
   },
   "schema": {
     "version": 1,
@@ -25167,14 +25167,32 @@ export const localeData = {
       },
       "instrument.purpose.hyperspectral": {
         "parameters": []
+      },
+      "research.explore": {
+        "parameters": []
+      },
+      "research.saved": {
+        "parameters": []
+      },
+      "research.authoring": {
+        "parameters": []
+      },
+      "research.savedResults": {
+        "parameters": []
+      },
+      "research.starterOptions": {
+        "parameters": []
+      },
+      "research.definitionTools": {
+        "parameters": []
       }
     }
   },
   "catalogs": {
     "de-DE": {
-      "version": 31,
+      "version": 32,
       "locale": "de-DE",
-      "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
+      "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
       "pendingEnglishFallbackKeys": [
         "contextHelp.terrain.title",
         "flight.elapsed",
@@ -28089,7 +28107,7 @@ export const localeData = {
         "ui.personalResearch.messageNewerFlights": "Neuere Flüge",
         "ui.personalResearch.messageOlderFlights": "Ältere Flüge",
         "ui.personalResearch.messageYourTestCards": "Ihre Testkarten",
-        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "Keine Testkarten auf dieser Seite. Erstellen Sie Ihr erstes Experiment oben.?",
+        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "Keine gespeicherten Untersuchungen auf dieser Seite. Entdecke Experimente oder erstelle eine Vorlage.",
         "ui.personalResearch.messageOpenInMissionPlanner": "Im Missionsplaner geöffnet",
         "ui.personalResearch.messageReviewMultiPointFlight": "Überprüfung des Multi-Point-Flugs",
         "ui.personalResearch.messageReviewSensorCheckout": "Überprüfung Sensor Checkout",
@@ -32657,11 +32675,17 @@ export const localeData = {
         "instrument.purpose.terrain": "Untersuche Gelände- und Oberflächenhöhen entlang deiner Vermessung.",
         "instrument.purpose.thermal": "Untersuche historische Landoberflächentemperaturen.",
         "instrument.purpose.multispectral": "Untersuche Oberflächenreflexion und Vegetation mit mehreren Spektralbändern.",
-        "instrument.purpose.hyperspectral": "Untersuche Wellenlängenprofile unterstützter wissenschaftlicher Quellensammlungen."
+        "instrument.purpose.hyperspectral": "Untersuche Wellenlängenprofile unterstützter wissenschaftlicher Quellensammlungen.",
+        "research.explore": "Experimente entdecken",
+        "research.saved": "Gespeicherte Untersuchungen",
+        "research.authoring": "Eigene Prüfkarten",
+        "research.savedResults": "Gespeicherte Auswertungen",
+        "research.starterOptions": "Werkzeuge für Einstiegsexperimente",
+        "research.definitionTools": "Definition bearbeiten und wiederverwenden"
       }
     },
     "en-US": {
-      "version": 31,
+      "version": 32,
       "locale": "en-US",
       "messages": {
         "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -35238,7 +35262,7 @@ export const localeData = {
         "ui.personalResearch.messageNewerFlights": "Newer Flights",
         "ui.personalResearch.messageOlderFlights": "Older Flights",
         "ui.personalResearch.messageYourTestCards": "Your Test Cards",
-        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "No test cards on this page. Create your first experiment above.",
+        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "No saved investigations on this page. Explore experiments or create a template.",
         "ui.personalResearch.messageOpenInMissionPlanner": "Open in Mission Planner",
         "ui.personalResearch.messageReviewMultiPointFlight": "Review Multi-Point Flight",
         "ui.personalResearch.messageReviewSensorCheckout": "Review Sensor Checkout",
@@ -39806,13 +39830,19 @@ export const localeData = {
         "instrument.purpose.terrain": "Investigate terrain and surface elevation along your survey.",
         "instrument.purpose.thermal": "Investigate historical land surface temperatures.",
         "instrument.purpose.multispectral": "Investigate surface reflectance and vegetation using multiple spectral bands.",
-        "instrument.purpose.hyperspectral": "Explore wavelength profiles from supported scientific source collections."
+        "instrument.purpose.hyperspectral": "Explore wavelength profiles from supported scientific source collections.",
+        "research.explore": "Explore experiments",
+        "research.saved": "Saved investigations",
+        "research.authoring": "Custom test cards",
+        "research.savedResults": "Saved evaluations",
+        "research.starterOptions": "Starter investigation tools",
+        "research.definitionTools": "Edit & reuse definition"
       }
     },
     "es-ES": {
-      "version": 31,
+      "version": 32,
       "locale": "es-ES",
-      "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
+      "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -42595,7 +42625,7 @@ export const localeData = {
         "ui.personalResearch.messageNewerFlights": "Vuelos más recientes",
         "ui.personalResearch.messageOlderFlights": "Vuelos antiguos",
         "ui.personalResearch.messageYourTestCards": "Sus tarjetas de prueba",
-        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "No hay tarjetas de prueba en esta página. Cree su primer experimento arriba.",
+        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "No hay investigaciones guardadas en esta página. Explora experimentos o crea una plantilla.",
         "ui.personalResearch.messageOpenInMissionPlanner": "Abierto en la Misión Planificador",
         "ui.personalResearch.messageReviewMultiPointFlight": "Revisión de vuelo multipunto",
         "ui.personalResearch.messageReviewSensorCheckout": "Revisar la comprobación del sensor",
@@ -47167,13 +47197,19 @@ export const localeData = {
         "instrument.purpose.terrain": "Investiga la elevación del terreno y la superficie durante el estudio.",
         "instrument.purpose.thermal": "Investiga temperaturas históricas de la superficie terrestre.",
         "instrument.purpose.multispectral": "Investiga la reflectancia superficial y la vegetación con varias bandas espectrales.",
-        "instrument.purpose.hyperspectral": "Explora perfiles de longitudes de onda de colecciones científicas compatibles."
+        "instrument.purpose.hyperspectral": "Explora perfiles de longitudes de onda de colecciones científicas compatibles.",
+        "research.explore": "Explorar experimentos",
+        "research.saved": "Investigaciones guardadas",
+        "research.authoring": "Tarjetas de prueba personalizadas",
+        "research.savedResults": "Evaluaciones guardadas",
+        "research.starterOptions": "Herramientas de investigaciones iniciales",
+        "research.definitionTools": "Editar y reutilizar definición"
       }
     },
     "fr-FR": {
-      "version": 31,
+      "version": 32,
       "locale": "fr-FR",
-      "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
+      "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -50087,7 +50123,7 @@ export const localeData = {
         "ui.personalResearch.messageNewerFlights": "Vols récents",
         "ui.personalResearch.messageOlderFlights": "Vols plus anciens",
         "ui.personalResearch.messageYourTestCards": "Vos cartes d'essai",
-        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "Pas de cartes de test sur cette page. Créez votre première expérience ci-dessus.",
+        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "Aucune étude enregistrée sur cette page. Explorez les expériences ou créez un modèle.",
         "ui.personalResearch.messageOpenInMissionPlanner": "Ouvert dans le planificateur de mission",
         "ui.personalResearch.messageReviewMultiPointFlight": "Examiner le vol multipoints",
         "ui.personalResearch.messageReviewSensorCheckout": "Vérification du capteur",
@@ -54659,13 +54695,19 @@ export const localeData = {
         "instrument.purpose.terrain": "Étudiez l’altitude du terrain et de la surface le long du relevé.",
         "instrument.purpose.thermal": "Étudiez les températures historiques de surface terrestre.",
         "instrument.purpose.multispectral": "Étudiez la réflectance de surface et la végétation avec plusieurs bandes spectrales.",
-        "instrument.purpose.hyperspectral": "Explorez les profils spectraux de collections scientifiques compatibles."
+        "instrument.purpose.hyperspectral": "Explorez les profils spectraux de collections scientifiques compatibles.",
+        "research.explore": "Explorer les expériences",
+        "research.saved": "Études enregistrées",
+        "research.authoring": "Fiches d’essai personnalisées",
+        "research.savedResults": "Évaluations enregistrées",
+        "research.starterOptions": "Outils des études de départ",
+        "research.definitionTools": "Modifier et réutiliser la définition"
       }
     },
     "pt-BR": {
-      "version": 31,
+      "version": 32,
       "locale": "pt-BR",
-      "sourceHash": "58476856ca6de9fe44f6d939524d6b646625eaba16766362d02131b0822633c5",
+      "sourceHash": "2c36efdf4b0301f8904e440ce623115d5df033409616c9508bd8dd7aaebf95af",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -57428,7 +57470,7 @@ export const localeData = {
         "ui.personalResearch.messageNewerFlights": "Voos mais recentes",
         "ui.personalResearch.messageOlderFlights": "Voos Mais Antigos",
         "ui.personalResearch.messageYourTestCards": "Seus Test Cards",
-        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "Não há cartas de teste nesta página. Crie seu primeiro experimento acima. Não. Não.",
+        "ui.personalResearch.messageNoTestCardsOnThisPageCreate": "Nenhuma investigação salva nesta página. Explore experimentos ou crie um modelo.",
         "ui.personalResearch.messageOpenInMissionPlanner": "Aberto no planejador da missão",
         "ui.personalResearch.messageReviewMultiPointFlight": "Revisar o vôo multi-pontos",
         "ui.personalResearch.messageReviewSensorCheckout": "Revisar a verificação do sensor",
@@ -62000,7 +62042,13 @@ export const localeData = {
         "instrument.purpose.terrain": "Investigue a elevação do terreno e da superfície ao longo do levantamento.",
         "instrument.purpose.thermal": "Investigue temperaturas históricas da superfície terrestre.",
         "instrument.purpose.multispectral": "Investigue a reflectância da superfície e a vegetação usando várias bandas espectrais.",
-        "instrument.purpose.hyperspectral": "Explore perfis de comprimento de onda de coleções científicas compatíveis."
+        "instrument.purpose.hyperspectral": "Explore perfis de comprimento de onda de coleções científicas compatíveis.",
+        "research.explore": "Explorar experimentos",
+        "research.saved": "Investigações salvas",
+        "research.authoring": "Cartões de teste personalizados",
+        "research.savedResults": "Avaliações salvas",
+        "research.starterOptions": "Ferramentas de investigações iniciais",
+        "research.definitionTools": "Editar e reutilizar definição"
       }
     }
   }
