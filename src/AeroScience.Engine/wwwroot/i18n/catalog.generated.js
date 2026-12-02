@@ -2,7 +2,7 @@
 export const localeData = {
   "manifest": {
     "version": 1,
-    "catalogVersion": 36,
+    "catalogVersion": 37,
     "fallback": "en-US",
     "locales": [
       {
@@ -37,8 +37,8 @@ export const localeData = {
       }
     ],
     "qualityContract": 1,
-    "catalogIdentity": "3eadf2eb3e861a3a47037162b71d9d6e5ff377697897206b61aad26958f921fd",
-    "bundleIdentity": "33c03587eee0a8daa82cdfa1580f051fe9b0f6df41bd0146373bc301f6c6308f"
+    "catalogIdentity": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
+    "bundleIdentity": "bbb244e4a536f2095fa61b9edf815027a358eef5b2c910740e1b499a383d5ed4"
   },
   "schema": {
     "version": 1,
@@ -25203,14 +25203,26 @@ export const localeData = {
       },
       "flight.next.armedManual": {
         "parameters": []
+      },
+      "research.savedDefinitions": {
+        "parameters": []
+      },
+      "research.definitionOption": {
+        "parameters": [
+          "name",
+          "revision"
+        ]
+      },
+      "research.manageDefinition": {
+        "parameters": []
       }
     }
   },
   "catalogs": {
     "de-DE": {
-      "version": 36,
+      "version": 37,
       "locale": "de-DE",
-      "sourceHash": "3eadf2eb3e861a3a47037162b71d9d6e5ff377697897206b61aad26958f921fd",
+      "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
       "pendingEnglishFallbackKeys": [
         "contextHelp.terrain.title",
         "flight.elapsed",
@@ -32702,11 +32714,14 @@ export const localeData = {
         "organizations.refresh": "Organisationen aktualisieren",
         "flight.next.armedWaiting": "Wissenschaftliche Erfassung in Bereitschaft. Wartet auf eine automatische Startbedingung; ein manueller Start ist unten möglich.",
         "flight.next.armedNoTrigger": "Wissenschaftliche Erfassung in Bereitschaft. Kein automatischer Start konfiguriert. Starte die wissenschaftliche Erfassung manuell.",
-        "flight.next.armedManual": "Wissenschaftliche Erfassung in Bereitschaft. Nutze Wissenschaftliche Erfassung starten, sobald alles bereit ist."
+        "flight.next.armedManual": "Wissenschaftliche Erfassung in Bereitschaft. Nutze Wissenschaftliche Erfassung starten, sobald alles bereit ist.",
+        "research.savedDefinitions": "Gespeicherte Definitionen auf dieser Seite",
+        "research.definitionOption": "{name} · Revision {revision}",
+        "research.manageDefinition": "Gewählte Definition verwalten"
       }
     },
     "en-US": {
-      "version": 36,
+      "version": 37,
       "locale": "en-US",
       "messages": {
         "common.messageUnavailable": "Details are unavailable. Refresh to review the current information.",
@@ -39863,13 +39878,16 @@ export const localeData = {
         "organizations.refresh": "Refresh organizations",
         "flight.next.armedWaiting": "Science armed. Waiting for an automatic Start condition; you can start manually below.",
         "flight.next.armedNoTrigger": "Science armed. No automatic Start is configured. Start Science Collection manually.",
-        "flight.next.armedManual": "Science armed. Use Start Science Collection when ready."
+        "flight.next.armedManual": "Science armed. Use Start Science Collection when ready.",
+        "research.savedDefinitions": "Saved definitions on this page",
+        "research.definitionOption": "{name} · revision {revision}",
+        "research.manageDefinition": "Manage selected definition"
       }
     },
     "es-ES": {
-      "version": 36,
+      "version": 37,
       "locale": "es-ES",
-      "sourceHash": "3eadf2eb3e861a3a47037162b71d9d6e5ff377697897206b61aad26958f921fd",
+      "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -47236,13 +47254,16 @@ export const localeData = {
         "organizations.refresh": "Actualizar organizaciones",
         "flight.next.armedWaiting": "Recopilación científica armada. Esperando una condición de inicio automático; puedes iniciarla manualmente abajo.",
         "flight.next.armedNoTrigger": "Recopilación científica armada. No hay inicio automático configurado. Inicia la recopilación científica manualmente.",
-        "flight.next.armedManual": "Recopilación científica armada. Usa Iniciar recopilación científica cuando esté lista."
+        "flight.next.armedManual": "Recopilación científica armada. Usa Iniciar recopilación científica cuando esté lista.",
+        "research.savedDefinitions": "Definiciones guardadas en esta página",
+        "research.definitionOption": "{name} · revisión {revision}",
+        "research.manageDefinition": "Gestionar la definición seleccionada"
       }
     },
     "fr-FR": {
-      "version": 36,
+      "version": 37,
       "locale": "fr-FR",
-      "sourceHash": "3eadf2eb3e861a3a47037162b71d9d6e5ff377697897206b61aad26958f921fd",
+      "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -54737,13 +54758,16 @@ export const localeData = {
         "organizations.refresh": "Actualiser les organisations",
         "flight.next.armedWaiting": "Collecte scientifique armée. En attente d’une condition de démarrage automatique ; vous pouvez démarrer manuellement ci-dessous.",
         "flight.next.armedNoTrigger": "Collecte scientifique armée. Aucun démarrage automatique n’est configuré. Démarrez la collecte scientifique manuellement.",
-        "flight.next.armedManual": "Collecte scientifique armée. Utilisez Démarrer la collecte scientifique lorsque tout est prêt."
+        "flight.next.armedManual": "Collecte scientifique armée. Utilisez Démarrer la collecte scientifique lorsque tout est prêt.",
+        "research.savedDefinitions": "Définitions enregistrées sur cette page",
+        "research.definitionOption": "{name} · révision {revision}",
+        "research.manageDefinition": "Gérer la définition sélectionnée"
       }
     },
     "pt-BR": {
-      "version": 36,
+      "version": 37,
       "locale": "pt-BR",
-      "sourceHash": "3eadf2eb3e861a3a47037162b71d9d6e5ff377697897206b61aad26958f921fd",
+      "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
       "pendingEnglishFallbackKeys": [
         "contextHelp.coverage.body",
         "contextHelp.lidar.body",
@@ -62089,7 +62113,10 @@ export const localeData = {
         "organizations.refresh": "Atualizar organizações",
         "flight.next.armedWaiting": "Coleta científica armada. Aguardando uma condição de início automático; você pode iniciar manualmente abaixo.",
         "flight.next.armedNoTrigger": "Coleta científica armada. Nenhum início automático configurado. Inicie a coleta científica manualmente.",
-        "flight.next.armedManual": "Coleta científica armada. Use Iniciar coleta científica quando estiver pronta."
+        "flight.next.armedManual": "Coleta científica armada. Use Iniciar coleta científica quando estiver pronta.",
+        "research.savedDefinitions": "Definições salvas nesta página",
+        "research.definitionOption": "{name} · revisão {revision}",
+        "research.manageDefinition": "Gerenciar definição selecionada"
       }
     }
   }

@@ -1,8 +1,8 @@
 {
-  "version": 36,
+  "version": 37,
   "locale": "es-ES",
   "review": "candidate",
-  "sourceHash": "3eadf2eb3e861a3a47037162b71d9d6e5ff377697897206b61aad26958f921fd",
+  "sourceHash": "d5e28e39e7c2aa6383425d6fdd1deddcdf507741b46218fac92f0875cd8cdaee",
   "sourceMessages": {
     "common.messageUnavailable": "0caeb99c17c0da77d2c721ec2573d7ca21468b2587b27605c3e0a483a3976b51",
     "common.loading": "9e84d6d7b9885c4f88789ccd515f1c5d752cf53f88866d80d2814fd63c9630ec",
@@ -7140,7 +7140,10 @@
     "organizations.refresh": "6e4e863bef3fffc8de9b7f6d563797fb0c48612389729339c42abf014693edbc",
     "flight.next.armedWaiting": "3b0944939e0b70b6126ebe9c51d36eb7173c459aa5721b6ae29494f8b818e0e2",
     "flight.next.armedNoTrigger": "750a873534fef2a03e18390db6055e53460fbbad8e27b88174b6372dd26e9ec7",
-    "flight.next.armedManual": "5d4c7fc03ca79ccddb7128db0e61ae23eb0dd4a3b9a909bdec94c132897db7b5"
+    "flight.next.armedManual": "5d4c7fc03ca79ccddb7128db0e61ae23eb0dd4a3b9a909bdec94c132897db7b5",
+    "research.savedDefinitions": "34ad4ab4fbaeb34ef13afcbbf99ae4543b4ee3ca2f3a493d9a293fdae8152d0a",
+    "research.definitionOption": "68ce8610afe2357142efbe3cf1ea46545a675aaf83555addc4017ed6af168ed2",
+    "research.manageDefinition": "381425ed72a301d090f7e35ce36267c564cbe9fc6111698655effeed9cddb042"
   },
   "pendingEnglishFallbackKeys": [
     "contextHelp.coverage.body",
@@ -14508,6 +14511,9 @@
     "organizations.refresh": "Actualizar organizaciones",
     "flight.next.armedWaiting": "Recopilación científica armada. Esperando una condición de inicio automático; puedes iniciarla manualmente abajo.",
     "flight.next.armedNoTrigger": "Recopilación científica armada. No hay inicio automático configurado. Inicia la recopilación científica manualmente.",
-    "flight.next.armedManual": "Recopilación científica armada. Usa Iniciar recopilación científica cuando esté lista."
+    "flight.next.armedManual": "Recopilación científica armada. Usa Iniciar recopilación científica cuando esté lista.",
+    "research.savedDefinitions": "Definiciones guardadas en esta página",
+    "research.definitionOption": "{name} · revisión {revision}",
+    "research.manageDefinition": "Gestionar la definición seleccionada"
   }
 }

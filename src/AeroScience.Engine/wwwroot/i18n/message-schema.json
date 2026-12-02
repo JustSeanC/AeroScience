@@ -82078,6 +82078,33 @@
       "critical": false,
       "surface": "flight",
       "preservedTokens": []
+    },
+    "research.savedDefinitions": {
+      "context": "v0.8.2 concise workflow presentation: research.savedDefinitions. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
+    },
+    "research.definitionOption": {
+      "context": "v0.8.2 concise workflow presentation: research.definitionOption. Preserve state, source and operation meaning.",
+      "parameters": [
+        "name",
+        "revision"
+      ],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
+    },
+    "research.manageDefinition": {
+      "context": "v0.8.2 concise workflow presentation: research.manageDefinition. Preserve state, source and operation meaning.",
+      "parameters": [],
+      "maximumLength": 4096,
+      "critical": false,
+      "surface": "research",
+      "preservedTokens": []
     }
   }
 }
