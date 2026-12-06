@@ -1,6 +1,7 @@
 """Source-bound local engineering policy for Beta 082."""
 import argparse
 import json
+import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import sys
@@ -35,7 +36,7 @@ def preflight(source, sdk, approval, output, confirmed):
     require(not output.exists() and output.parent.is_dir(), 'Choose a fresh output under an existing dedicated build parent.')
     sibling = output.with_name('Beta081-P08Preflight-' + uuid.uuid4().hex)
     previous.safe_output(sibling, sdk=sdk)
-    local = Path(native.os.environ['LOCALAPPDATA'])
+    local = Path(os.environ['LOCALAPPDATA'])
     require(not any(native.overlap(output, local / f'AeroScience-{name}-v0.8.2') for name in ('Beta', 'Development')),
             'Output overlaps a Beta 082 or local development profile.')
     require(not any(native.overlap(output, path) for path in previous.protected_roots()), 'Output overlaps protected storage.')
@@ -127,6 +128,11 @@ def seal(payload, source, sdk_proof):
             and identity['reply_event'] == 'AeroScience.Beta.0_8_2.Reply.v1'
             and identity['cookie'] == 'AeroScience.Beta.0_8_2.Session'
             and identity['configuration_directory'].endswith('/AeroScience-Beta-v0.8.2'), 'Beta profile identity differs.')
+    startup = read(application / 'startup-no-simconnect.json')
+    require(all(startup.get(k) == v for k, v in dict(profile='beta082', source_commit=source,
+            engine_sha256=identity['engine_sha256'], simconnect_present=False, selected='xplane12', api_denial='passed',
+            offline_routes='passed', one_provider='passed', commbus_disabled='passed', custom_storage='passed',
+            clean_shutdown='passed').items()), 'The published runtime did not pass the disposable X-Plane startup smoke.')
     for name, digest in identity['assemblies'].items():
         require(sha(application / (name + '.dll')) == digest, 'Inspected assembly changed: ' + name)
     assemblies = read(application / 'AeroScience.deps.json')['libraries']
@@ -154,7 +160,7 @@ def seal(payload, source, sdk_proof):
     for name in ('SimConnect.dll', 'LidarRuntime/AeroScience.LidarReader.exe'):
         path = application / name
         actual = previous.imports(path)
-        require(sha(path) == dependencies[name]['sha256'] and actual == dependencies[name]['imports']
+        require(sha(path) == dependencies[name]['sha256'] and actual == sorted(dependencies[name]['imports'])
                 and all(n in allowed or n.startswith(('api-ms-win-', 'ext-ms-win-')) for n in actual),
                 'Native dependency differs or is unreviewed: ' + name)
     write(payload / 'BETA082-PAYLOAD.json', dict(version=VERSION, source_commit=source, files=payload_files))

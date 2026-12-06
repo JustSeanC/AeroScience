@@ -10,7 +10,7 @@ export default async function setup(config){
  try{
   const response=await client.post('/api/session',{data:{},headers:{Origin:baseURL}});
   if(!response.ok())throw Error('Browser test seed pairing failed: '+response.status());
-  const target=resolve('artifacts/browser-auth.json');mkdirSync(dirname(target),{recursive:true});
+  const target=resolve(config.projects[0].use.storageState);mkdirSync(dirname(target),{recursive:true});
   writeFileSync(target,JSON.stringify(await client.storageState()),{mode:0o600});
  }finally{await client.dispose();}
 }

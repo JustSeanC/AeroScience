@@ -3,7 +3,7 @@
   "baseline": "917a8545569b28444042e1296be0cc970389a566",
   "catalogVersion": 38,
   "reviewBasis": "Engineering source inspection and explicit baseline treatments. Occurrences include containers, fallbacks and catalog consumers, not unique rendered panels. This is not a human translation review or installed acceptance.",
-  "sourceDigest": "4cb87b973bf813c6e3b19f1755bc17c03c3300f0ffd01b44ab3e8b5b7c08cb87",
+  "sourceDigest": "58b27d9f465f64186c348d61c15ed9f20d68dfdb8e3f3191d7cff299c8997d7b",
   "scannedFiles": 160,
   "informationalKeyCandidates": 217,
   "candidatesWithoutLiteralConsumer": [
@@ -558,7 +558,7 @@
     },
     {
       "file": "src/AeroScience.Desktop/MainForm.cs",
-      "line": 358,
+      "line": 361,
       "column": 100,
       "surface": "windowsCompanion",
       "kind": "catalog-consumer",

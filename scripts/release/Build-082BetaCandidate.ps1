@@ -81,6 +81,12 @@ try {
     Copy-Item -LiteralPath "$native/build.json",'native/lidar/source-policy.json','native/lidar/laszip/AUTHORS.txt' -Destination "$app/LidarRuntime"
     $decode = Step 'retained-laz' python @('scripts/release/private_validation_080.py','decoder-probe','--folder',"$app/LidarRuntime/AeroScience.LidarReader.exe")
     Copy-Item -LiteralPath $decode -Destination "$app/lidar-check.json"
+    $hosts = @(Get-ChildItem "$intermediate/bin/AeroScience.TestHost" -Filter AeroScience.TestHost.dll -Recurse -File)
+    if ($hosts.Count -ne 1) { throw 'Expected one isolated test host for the published-runtime smoke.' }
+    $harness = Join-Path $output 'Temporary/startup-harness'
+    Copy-Item -LiteralPath $hosts[0].Directory.FullName -Destination $harness -Recurse
+    Get-ChildItem -LiteralPath $app | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $harness -Recurse -Force }
+    [void](Step 'published-xplane-startup' dotnet @("$harness/AeroScience.TestHost.dll",'--beta082-startup',"$app/startup-no-simconnect.json"))
 
     $stage = Join-Path $output 'SDK-Stage'
     [void](Step 'stage-toolbar' python @($policy,'stage','--source',$ExpectedSourceCommit,'--folder',$stage))
@@ -110,6 +116,7 @@ try {
     $files = Step 'verify-sdk' python @($policy,'toolbar','--source',$ExpectedSourceCommit,'--folder',$toolbar)
     @{ variant='toolbar-beta-082'; version='0.8.2-beta.1'; source_commit=$ExpectedSourceCommit; source_dirty=$false
        sdk_contract='passed'; builder_sha256=(Hash $builder); sdk_header_sha256=(Hash $header)
+       built_utc=[DateTimeOffset]::UtcNow.ToString('o')
        files=(Get-Content $files -Raw | ConvertFrom-Json -AsHashtable)
        native_javascript=(Get-Content "$stage/native-javascript.json" -Raw | ConvertFrom-Json -AsHashtable) } |
         ConvertTo-Json -Depth 20 | Set-Content "$app/Toolbar/sdk-build.json"

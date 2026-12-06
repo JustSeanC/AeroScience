@@ -4,6 +4,7 @@ param(
     [ValidateSet('Offline', 'MSFS', 'XPlane')][string]$Simulator = 'Offline',
     [switch]$RefreshWeb,
     [switch]$RebuildLocales,
+    [switch]$OpenDashboard,
     [string]$SimConnectRuntime
 )
 
@@ -14,6 +15,9 @@ $root = Join-Path $repo 'artifacts/local-development'
 [IO.Directory]::CreateDirectory($root) | Out-Null
 $control = [IO.File]::Open((Join-Path $root 'session.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
 $originalMode = $env:AEROSCIENCE_P08_SIMULATOR
+$originalBrowser = $env:AEROSCIENCE_P08_OPEN_DASHBOARD
+$started = $false
+$verified = $false
 Push-Location $repo
 try {
     $state = Join-Path $root 'session.json'
@@ -65,9 +69,11 @@ try {
         ConvertTo-Json | Set-Content "$profile/settings.json"
 
     $env:AEROSCIENCE_P08_SIMULATOR = $Simulator
+    $env:AEROSCIENCE_P08_OPEN_DASHBOARD = if ($OpenDashboard) { '1' } else { $null }
     $process = Start-Process -FilePath (Join-Path $app 'AeroScience.exe') -WorkingDirectory $app -PassThru
     $session = @{ pid = $process.Id; started = $process.StartTime.ToUniversalTime().Ticks; instance = $instance; source_commit = $source; source_dirty = $dirty; profile = $profile; simulator = $Simulator }
     $session | ConvertTo-Json | Set-Content -LiteralPath $state
+    $started = $true
     $session | ConvertTo-Json | Set-Content -LiteralPath "$attempt/session.json"
     $base = 'http://127.0.0.1:5091'
     $health = $null
@@ -82,9 +88,15 @@ try {
         throw 'The development engine build did not match the launched source and profile.'
     }
     $build | ConvertTo-Json | Set-Content -LiteralPath "$attempt/runtime.json"
+    $verified = $true
     Write-Host "Development session $instance at $base with profile $profile"
 } finally {
     Pop-Location
     $env:AEROSCIENCE_P08_SIMULATOR = $originalMode
+    $env:AEROSCIENCE_P08_OPEN_DASHBOARD = $originalBrowser
     $control.Dispose()
+    if ($started -and !$verified) {
+        try { & "$PSScriptRoot/Stop-LocalDevelopment.ps1" }
+        catch { Write-Warning "Development startup cleanup needs attention: $($_.Exception.Message)" }
+    }
 }

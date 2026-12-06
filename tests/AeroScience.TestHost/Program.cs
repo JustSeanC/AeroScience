@@ -10,6 +10,7 @@ if(args is ["--terrain-elevation-probe",var terrainOriginal,var terrainOutput]){
 if(args is ["--retained-raster-probe",var rasterSource,var rasterOutput]){AeroScience.TestHost.RetainedRasterProbe.Run(rasterSource,rasterOutput);return;}
 if(args is ["--candidate-startup-081",var candidateStartupReceipt]){await Candidate081Probe.Startup(candidateStartupReceipt);return;}
 if(args is ["--beta081-startup",var beta081StartupReceipt]){Candidate081Probe.StartupBeta(beta081StartupReceipt);return;}
+if(args is ["--beta082-startup",var beta082StartupReceipt]){Candidate081Probe.StartupBeta(beta082StartupReceipt,beta082:true);return;}
 if(args is ["--profile-probe-beta082",var beta082Assembly,var beta082Source]){Beta081Probe.Inspect(beta082Assembly,beta082Source,beta082:true);return;}
 if(args is ["--profile-probe-beta081",var beta081Assembly,var beta081Source]){Beta081Probe.Inspect(beta081Assembly,beta081Source);return;}
 if(args is ["--p05-persistence-fixture",var p05FixtureRoot]){Persistence081Probe.Create(p05FixtureRoot);return;}

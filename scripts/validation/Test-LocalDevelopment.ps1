@@ -3,7 +3,8 @@
 param(
     [ValidateSet('Quick', 'Standard', 'Full')][string]$Level = 'Quick',
     [string]$DotNetFilter,
-    [string[]]$BrowserSpec
+    [string[]]$BrowserSpec,
+    [switch]$UseDisposablePostgres
 )
 
 $ErrorActionPreference = 'Stop'
@@ -54,9 +55,24 @@ $coverage = [ordered]@{
 }
 $originalDatabase = $env:AEROSCIENCE_ORG_TEST_DATABASE
 $originalMeasurements = $env:AEROSCIENCE_P05_MEASUREMENTS
+$originalBrowserArtifacts = $env:AEROSCIENCE_BROWSER_ARTIFACTS
+$originalTemp = $env:TEMP
+$originalTmp = $env:TMP
+$originalTmpdir = $env:TMPDIR
+$scratch = Join-Path $receipt 'scratch'
+[IO.Directory]::CreateDirectory($scratch) | Out-Null
 try {
-    $env:AEROSCIENCE_ORG_TEST_DATABASE = $null
+    if ($UseDisposablePostgres) {
+        # Keep integration fixtures on the dedicated loopback identity used by CI.
+        $testDatabase = 'Host=127.0.0.1;Port=55437;Database=aeroscience_org_tests;Username=aeroscience_test;Password=p13_disposable_loopback_only'
+        if ($originalDatabase -cne $testDatabase) { throw 'Configure the dedicated disposable CI PostgreSQL service before enabling integration tests.' }
+        $coverage['PostgreSQL-backed authorization and recovery'] = 'Disposable loopback enabled. Consult the individual test results in TRX.'
+    } else {
+        $env:AEROSCIENCE_ORG_TEST_DATABASE = $null
+    }
     $env:AEROSCIENCE_P05_MEASUREMENTS = Join-Path $receipt 'storage.json'
+    $env:AEROSCIENCE_BROWSER_ARTIFACTS = $receipt
+    $env:TEMP = $env:TMP = $env:TMPDIR = $scratch
     $environment.commit = git rev-parse HEAD
     if ($LASTEXITCODE -ne 0) { throw 'Cannot resolve checkout source commit.' }
     $environment.dirty = [bool](git status --porcelain)
@@ -83,20 +99,15 @@ try {
         [void](Invoke-Check 'dotnet-tests' dotnet $testArgs $built)
     }
     if ($Level -ne 'Quick') {
-        $browserArgs = @('run', 'test:web')
+        $browserArgs = @('-NoProfile', '-File', 'scripts/validation/Invoke-LocalBrowserRun.ps1')
         if ($Level -eq 'Standard') {
             if (!$BrowserSpec) {
                 $BrowserSpec = @('runtime-version-082', 'simulator-selection-081', 'simulator-provenance-081',
                     'mission-layout-082', 'organizations-workspace-082', 'research-hierarchy-082', 'information-cleanup-082')
             }
-            $browserArgs += @('--') + $BrowserSpec
+            $browserArgs += $BrowserSpec
         }
-        $browserStart = [DateTime]::UtcNow
-        [void](Invoke-Check 'browser' $npm $browserArgs ($webReady -and $built))
-        foreach ($path in @('web-results.json', 'browser-tests', 'browser-server')) {
-            $diagnostic = Get-Item "artifacts/$path" -ErrorAction SilentlyContinue
-            if ($diagnostic -and $diagnostic.LastWriteTimeUtc -ge $browserStart) { Copy-Item $diagnostic.FullName $receipt -Recurse }
-        }
+        [void](Invoke-Check 'browser' pwsh $browserArgs ($webReady -and $built))
         if ($Level -eq 'Full') {
             $helper = if ($IsWindows) { 'windows-helpers' } else { $null }
             if ($helper) { [void](Invoke-Check 'python-helpers' python @('scripts/build/development_validation.py', $helper)) }
@@ -121,7 +132,24 @@ try {
 } finally {
     $env:AEROSCIENCE_ORG_TEST_DATABASE = $originalDatabase
     $env:AEROSCIENCE_P05_MEASUREMENTS = $originalMeasurements
+    $env:AEROSCIENCE_BROWSER_ARTIFACTS = $originalBrowserArtifacts
+    $env:TEMP = $originalTemp
+    $env:TMP = $originalTmp
+    $env:TMPDIR = $originalTmpdir
     try {
+        $cleanup = [ordered]@{ name = 'scratch-cleanup'; status = 'Passed'; seconds = 0 }
+        try {
+            $verifiedScratch = (Resolve-Path -LiteralPath $scratch).Path
+            if ($verifiedScratch -ne (Join-Path (Resolve-Path -LiteralPath $receipt).Path 'scratch') -or
+                ((Get-Item -LiteralPath $verifiedScratch).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw 'Validation scratch is outside the expected run directory or is linked.'
+            }
+            Remove-Item -LiteralPath $verifiedScratch -Recurse -Force
+        } catch {
+            $cleanup.status = 'Failed'
+            $cleanup.reason = $_.Exception.Message
+        }
+        $results.Add($cleanup)
         $trx = @(Get-ChildItem $receipt -Filter '*.trx' | ForEach-Object {
             $counters = ([xml](Get-Content $_.FullName -Raw)).TestRun.ResultSummary.Counters
             @{ path = $_.Name; total = $counters.total; passed = $counters.passed; failed = $counters.failed; skipped = $counters.notExecuted }

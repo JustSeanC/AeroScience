@@ -110,7 +110,10 @@ public sealed class MainForm : BrandedForm, IDesktopActions, IScientificFolderOp
                     using var wizard = new SetupWizardForm(this);
                     if (ShowAuxiliary(wizard) != DialogResult.OK) { Close(); return; }
                 }
-                Storage.Initialize(); await StartEngineAsync(); OpenDashboard();
+                Storage.Initialize();
+                await StartEngineAsync();
+                if (!ApplicationProfile.LocalDevelopment || Environment.GetEnvironmentVariable("AEROSCIENCE_P08_OPEN_DASHBOARD") == "1")
+                    OpenDashboard();
                 if (UsesMsfs && !ApplicationProfile.LocalDevelopment)
                 {
                     var toolbar = Toolbar;

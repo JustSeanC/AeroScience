@@ -14,17 +14,17 @@ internal static partial class Candidate081Probe
 {
     // Run only from a scratch harness overlaid with the actual published runtime.
     // Disposable profile and local denial server; no installed simulator is used.
-    internal static async Task Startup(string receipt,bool beta=false)
+    internal static async Task Startup(string receipt,bool beta=false,bool beta082=false)
     {
         var profile=ApplicationProfile.Current;
-        if(!OperatingSystem.IsWindows()||!(beta?profile.Beta081:profile.Native081))throw new InvalidOperationException("Actual matching v0.8.1 Windows graph required.");
+        if(!OperatingSystem.IsWindows()||!(beta?(beta082?profile.Beta082:profile.Beta081):profile.Native081))throw new InvalidOperationException("Actual matching Windows graph required.");
         var root=profile.ConfigurationDirectory;
         if(Directory.Exists(root)||File.Exists(receipt))throw new IOException("Preserve existing candidate/probe output; choose a fresh compiled instance.");
         if(File.Exists(Path.Combine(AppContext.BaseDirectory,"SimConnect.dll")))throw new IOException("The SimConnect-free launch probe must not have a native SimConnect DLL.");
         new PreferenceStore(root,root).ValidateDirectory(root);
         Directory.CreateDirectory(root);
         var owner=Guid.NewGuid().ToString("N");
-        var customRoot=beta?Path.Combine(Path.GetTempPath(),"aeroscience-beta081-storage-"+owner):null;
+        var customRoot=beta?Path.Combine(Path.GetTempPath(),"aeroscience-"+profile.BuildProfile+"-storage-"+owner):null;
         if(customRoot is not null&&Directory.Exists(customRoot))throw new IOException("Preserve existing custom-storage fixture.");
         PreferenceStore.WriteAtomic(Path.Combine(root,beta?"p06a-probe-owner.json":"candidate-profile.json"),new{version=1,source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance,owner});
         using var stop=new CancellationTokenSource();var listener=new TcpListener(IPAddress.Loopback,0);listener.Start();var port=((IPEndPoint)listener.LocalEndpoint).Port;var requests=0;
@@ -54,7 +54,7 @@ internal static partial class Candidate081Probe
                 foreach(var route in new[]{"/api/plans","/api/science/datasets","/api/science/sources","/api/settings/simulator"}){using var response=await http.GetAsync(route);if(!response.IsSuccessStatusCode)throw new IOException("Offline route failed: "+route);}
                 if(preferences.Simulator().Id!="xplane12"||app.Services.GetRequiredService<MissionStore>().List().Count!=0)throw new IOException("Startup changed source or created flight evidence.");
             }finally{using var shutdown=new CancellationTokenSource(TimeSpan.FromSeconds(10));await app.StopAsync(shutdown.Token);}
-            await File.WriteAllTextAsync(receipt,JsonSerializer.Serialize(new{profile=beta?"beta081":"candidate081",source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance,
+            await File.WriteAllTextAsync(receipt,JsonSerializer.Serialize(new{profile=beta?profile.BuildProfile:"candidate081",source_commit=ApplicationProfile.SourceCommit,instance=profile.Instance,
                 engine_sha256=Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,"AeroScience.Engine.dll")))),
                 simconnect_present=false,selected="xplane12",requests,api_denial="passed",offline_routes="passed",one_provider="passed",commbus_disabled="passed",clean_shutdown="passed",custom_storage=beta?"passed":"not-applicable",installed_acceptance="Not Tested"}));
         }finally{
@@ -69,7 +69,7 @@ internal static partial class Candidate081Probe
         }
     }
 
-    internal static void StartupBeta(string receipt)
+    internal static void StartupBeta(string receipt,bool beta082=false)
     {
         using var exclusion=new Mutex(false,ApplicationProfile.DesktopMutex);
         bool acquired;
@@ -77,6 +77,6 @@ internal static partial class Candidate081Probe
         if(!acquired)throw new IOException("Close AeroScience yourself before the disposable startup probe. No application was stopped.");
         // A Windows mutex is thread-affine. Hold and release it on this maintainer
         // thread while the asynchronous fixture runs on its normal continuations.
-        try{Startup(receipt,true).GetAwaiter().GetResult();}finally{exclusion.ReleaseMutex();}
+        try{Startup(receipt,true,beta082).GetAwaiter().GetResult();}finally{exclusion.ReleaseMutex();}
     }
 }
