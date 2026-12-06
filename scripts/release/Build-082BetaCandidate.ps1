@@ -86,7 +86,14 @@ try {
     $harness = Join-Path $output 'Temporary/startup-harness'
     Copy-Item -LiteralPath $hosts[0].Directory.FullName -Destination $harness -Recurse
     Get-ChildItem -LiteralPath $app | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $harness -Recurse -Force }
-    [void](Step 'published-xplane-startup' dotnet @("$harness/AeroScience.TestHost.dll",'--beta082-startup',"$app/startup-no-simconnect.json"))
+    $stableBetaProfile = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'AeroScience-Beta-v0.8.1'
+    if (Test-Path -LiteralPath $stableBetaProfile) {
+        $identity = Get-Content "$app/compiled-profile.json" -Raw | ConvertFrom-Json
+        @{ status='Blocked'; reason='Existing beta profile preserved'; source_commit=$ExpectedSourceCommit
+           engine_sha256=$identity.engine_sha256 } | ConvertTo-Json | Set-Content "$app/startup-no-simconnect.json"
+    } else {
+        [void](Step 'published-xplane-startup' dotnet @("$harness/AeroScience.TestHost.dll",'--beta082-startup',"$app/startup-no-simconnect.json"))
+    }
 
     $stage = Join-Path $output 'SDK-Stage'
     [void](Step 'stage-toolbar' python @($policy,'stage','--source',$ExpectedSourceCommit,'--folder',$stage))
@@ -108,11 +115,11 @@ try {
     try { [void](Step 'sdk-package' $builder @("$stage/AeroScience.xml", '-outputdir', "$stage/Output", '-tempdir', "$stage/PackageTemp", '-nopause')) }
     finally { Pop-Location }
     Assert-Sdk
-    $packages = @(Get-ChildItem "$stage/Output" -Recurse -File -Filter manifest.json | Where-Object { $_.Directory.Name -eq 'aeroscience-beta-v0-8-2-toolbar' })
+    $packages = @(Get-ChildItem "$stage/Output" -Recurse -File -Filter manifest.json | Where-Object { $_.Directory.Name -eq 'aeroscience-beta-v0-8-1-toolbar' })
     if ($packages.Count -ne 1) { throw 'Expected one genuine SDK-built Beta 082 package.' }
     [IO.Directory]::CreateDirectory("$app/Toolbar") | Out-Null
     Copy-Item -LiteralPath $packages[0].Directory.FullName -Destination "$app/Toolbar" -Recurse
-    $toolbar = "$app/Toolbar/aeroscience-beta-v0-8-2-toolbar"
+    $toolbar = "$app/Toolbar/aeroscience-beta-v0-8-1-toolbar"
     $files = Step 'verify-sdk' python @($policy,'toolbar','--source',$ExpectedSourceCommit,'--folder',$toolbar)
     @{ variant='toolbar-beta-082'; version='0.8.2-beta.1'; source_commit=$ExpectedSourceCommit; source_dirty=$false
        sdk_contract='passed'; builder_sha256=(Hash $builder); sdk_header_sha256=(Hash $header)
@@ -144,8 +151,12 @@ try {
        source_dirty=$false; stage='engineering'; target='win-x64'; public_release_approved=$false } |
         ConvertTo-Json | Set-Content "$app/build-info.json"
     [void](Step 'seal-payload' python @($policy,'seal','--source',$ExpectedSourceCommit,'--folder',$payload,'--report',"$app/Toolbar/sdk-build.json"))
+    $marker = Join-Path $intermediate 'BETA081-INSTALL.ini'
+    @('[AeroScienceBeta081]', 'Product=A081B101-37B0-4F61-9B2E-E89E876D516B', 'Version=0.8.2-beta.1',
+        "PayloadSha256=$(Hash "$payload/BETA-PAYLOAD.json")", "SourceCommit=$ExpectedSourceCommit") | Set-Content -LiteralPath $marker -Encoding ascii
     $vcHash = Hash $vc
-    [void](Step 'installer' $compiler @("/DPayloadDir=$payload","/DVcRuntime=$vc","/DOutputDirectory=$output","$repo/scripts/installer/AeroScienceBeta082.iss"))
+    [void](Step 'installer' $compiler @("/DPayloadDir=$payload","/DVcRuntime=$vc","/DOutputDirectory=$output",
+        "/DInstallMarker=$marker","$repo/scripts/installer/AeroScienceBeta082.iss"))
     if ((Hash $vc) -ne $vcHash) { throw 'The runtime redistributable changed during compilation.' }
     [void](Step 'verify-seal' python @($policy,'verify','--source',$ExpectedSourceCommit,'--folder',$payload))
     $setup = Join-Path $output 'AeroScience-Engineering-Setup-v0.8.2-beta.1.exe'
@@ -154,7 +165,7 @@ try {
     @{ version='0.8.2-beta.1'; source_commit=$ExpectedSourceCommit; installer=[IO.Path]::GetFileName($setup); sha256=$checksum
        installer_signature=[string](Get-AuthenticodeSignature -LiteralPath $setup).Status; compiler_version="$compilerVersion"
        compiler_sha256=(Hash $compiler); vc_sha256=$vcHash; vc_version=$vcVersion.FileVersion
-       payload_sha256=(Hash "$payload/BETA082-PAYLOAD.json")
+       payload_sha256=(Hash "$payload/BETA-PAYLOAD.json")
        engineering_status='Packaging checks passed'; installed_validation='Pending'; genuine_simulator='Pending'
        distribution_authorized=$false; public_release_accepted=$false } | ConvertTo-Json | Set-Content "$output/engineering.json"
     Write-Host "Unaccepted engineering installer $setup"

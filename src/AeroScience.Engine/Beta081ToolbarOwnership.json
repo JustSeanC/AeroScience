@@ -1,0 +1,17 @@
+{
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.FlightStatus.js": "833dd2842c11740f4102d661d4e5251d5d0b862c41fcc964634486efd9610d47",
+  "manifest.json": "43edfa098665c6e06ce3a3b047262cb4fa40979fca8bf7420abd6603bb4330fa",
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.html": "5aaa9b813d6624af9f42d86387e348a80c1fa22606d7d13d93228d5d303d6130",
+  "html_ui/InGamePanels/AeroScienceBetaV081/geography-provenance.json": "c6d9e047d52c18f0d0106571fd597991ad8dd7d297f00ec142630186fa1dbf0a",
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.js": "87bce3508e547c9fcba5cbea3492ce324020a9a5da22178e8efef72bb05e387a",
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.css": "23f3f6f9b23da495a3d5b9354881975a223c4014413f1128e96a1c7ff1e4a138",
+  "html_ui/icons/toolbar/ICON_AEROSCIENCE_BETA_V081.svg": "6cf7219c0648b693c44066cf103d6152dad076b79e0ab9435aeb022bd22371d0",
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.I18n.js": "716e8d1fbe8e63bde666be93bb0748e47f44956cfa9ee33e196a4fb8aa2b0839",
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.Geography.js": "66e3e1d06f9a2410645af9b29a8d62712970e3bb39d038596aad1c743ce85600",
+  "layout.json": "82850e8f76269e93a9e834c1af6f5b158e37b60f3c36e8c9a758845b366a5ce5",
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.Map.js": "803739069222d772b284b57bd0deb2886f217d03a9ed7f3cf4b4f61c8197c956",
+  "html_ui/InGamePanels/AeroScienceBetaV081/toolbar-compatibility.json": "79248b652634012c40d4407f2a3d6266f90903c0eeea0dd9057bdf323389ec2b",
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.LocaleFormat.js": "4abeadef2bee9cd92cd541fc6ac289e24c27ae475085fc4f4efdc81089435da2",
+  "html_ui/InGamePanels/AeroScienceBetaV081/AeroScience.LocaleData.js": "41d1b924287a2580ea5fcd3ecca6e3e3d0f26988f4aab4794b9e510849b465e8",
+  "InGamePanels/aeroscience_beta_v081_panel.spb": "3d6730a181ad8167f8f4f1fc1fc287c0306654335c5cb90836537ce3139fc2e9"
+}

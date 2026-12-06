@@ -113,7 +113,8 @@ public static class ToolbarInstaller
             {
                 using var manifest = JsonDocument.Parse(File.ReadAllText(manifestPath));
                 if (manifest.RootElement.TryGetProperty("title", out var title) && title.ValueKind == JsonValueKind.String
-                    && string.Equals(title.GetString(), ApplicationProfile.Current.ToolbarTitle, StringComparison.OrdinalIgnoreCase))
+                    && (string.Equals(title.GetString(), ApplicationProfile.Current.ToolbarTitle, StringComparison.OrdinalIgnoreCase)
+                        || ApplicationProfile.Current.Beta082 && title.GetString() == "AeroScience v0.8.1 Beta 1"))
                     throw new InvalidOperationException("A renamed AeroScience toolbar copy exists at " + directory + ". Move it outside Community before installing another copy.");
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException) { /* Unrelated unreadable manifests are not modified. */ }
@@ -136,6 +137,8 @@ public static class ToolbarInstaller
         var stage = Path.Combine(parent, (ApplicationProfile.Current.Validation ? ".aeroscience-validation-stage-" : ".aeroscience-stage-") + Guid.NewGuid().ToString("N"));
         var backup = Path.Combine(parent, ApplicationProfile.Current.Validation ? ".aeroscience-validation-backups" : ".aeroscience-backups", DateTime.UtcNow.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N"));
         using var lease = new FileStream(Path.Combine(parent, ".aeroscience-toolbar-install.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        var ownership = ApplicationProfile.Current.Beta082 ? BetaToolbarOwnership.ReceiptPath(community) : null;
+        var ownedFiles = ownership is null ? null : BetaToolbarOwnership.Read(ownership);
         var movedOld = false;
         var activated = false;
         try
@@ -157,7 +160,9 @@ public static class ToolbarInstaller
             {
                 StorageManager.ValidateLocalPath(target);
                 using var existing = JsonDocument.Parse(File.ReadAllText(Path.Combine(target, "manifest.json")));
-                if (!string.Equals(existing.RootElement.GetProperty("title").GetString(), ApplicationProfile.Current.ToolbarTitle, StringComparison.OrdinalIgnoreCase))
+                if (ownership is not null)
+                    BetaToolbarOwnership.Verify(ValidatedFiles(target), ownedFiles);
+                else if (!string.Equals(existing.RootElement.GetProperty("title").GetString(), ApplicationProfile.Current.ToolbarTitle, StringComparison.OrdinalIgnoreCase))
                     throw new IOException("The target folder contains an unrecognized add-on; it was not changed.");
                 Directory.CreateDirectory(Path.GetDirectoryName(backup)!); Directory.Move(target, backup); movedOld = true;
             }
@@ -174,6 +179,7 @@ public static class ToolbarInstaller
             }
             Report("Confirming the new version", "Reading the installed SDK package manifest.");
             if (ToolbarVersions.ReadVersion(target) != targetVersion) throw new IOException("Installed toolbar version verification failed.");
+            if (ownership is not null) PreferenceStore.WriteAtomic(ownership, expected);
             Report("Installation completed", $"AeroScience Toolbar {targetVersion.ToString(3)} installed successfully. Start or restart MSFS to load it.");
         }
         catch (Exception failure)
@@ -208,9 +214,11 @@ public static class ToolbarInstaller
         var target = Path.Combine(community, ApplicationProfile.Current.ToolbarPackage);
         if (!Directory.Exists(target)) return null;
         StorageManager.ValidateLocalPath(target);
-        _ = ValidatedFiles(target);
+        var files = ValidatedFiles(target);
         using var manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(target, "manifest.json")));
-        if (!string.Equals(manifest.RootElement.GetProperty("title").GetString(), ApplicationProfile.Current.ToolbarTitle, StringComparison.OrdinalIgnoreCase))
+        if (ApplicationProfile.Current.Beta082)
+            BetaToolbarOwnership.Verify(files, BetaToolbarOwnership.Read(BetaToolbarOwnership.ReceiptPath(community)));
+        else if (!string.Equals(manifest.RootElement.GetProperty("title").GetString(), ApplicationProfile.Current.ToolbarTitle, StringComparison.OrdinalIgnoreCase))
             throw new IOException("The toolbar folder is not recognized as AeroScience. It was preserved.");
         var backup = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(community))!, ApplicationProfile.Current.Validation ? ".aeroscience-validation-backups" : ".aeroscience-backups", "removed-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Path.GetDirectoryName(backup)!);

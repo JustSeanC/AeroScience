@@ -11,17 +11,17 @@ $source = (git -C $repo rev-parse HEAD).Trim()
 if ($LASTEXITCODE -or $proof.source_commit -ne $source -or $proof.version -ne '0.8.2-beta.1' -or
     $proof.installer -ne 'AeroScience-Engineering-Setup-v0.8.2-beta.1.exe') { throw 'The installer receipt must match this exact Beta 082 source checkout.' }
 $setup = Join-Path $candidate $proof.installer
-$manifestFile = Join-Path $candidate 'payload/BETA082-PAYLOAD.json'
+$manifestFile = Join-Path $candidate 'payload/BETA-PAYLOAD.json'
 if ((Get-FileHash -LiteralPath $setup).Hash -ne $proof.sha256 -or
     (Get-FileHash -LiteralPath $manifestFile).Hash -ne $proof.payload_sha256) { throw 'Installer or payload manifest checksum mismatch.' }
 $manifest = Get-Content -LiteralPath $manifestFile -Raw | ConvertFrom-Json -AsHashtable
 if ($manifest.source_commit -ne $source -or $manifest.version -ne $proof.version) { throw 'Payload manifest source or version differs.' }
 $local = [Environment]::GetFolderPath('LocalApplicationData')
-$profile = Join-Path $local 'AeroScience-Beta-v0.8.2'
-$key = 'HKCU:/Software/AeroScience/Beta/v0.8.2'
-$uninstallKey = 'HKCU:/Software/Microsoft/Windows/CurrentVersion/Uninstall/{A082B101-7519-4243-9E6C-6674D76052EF}_is1'
+$profile = Join-Path $local 'AeroScience-Beta-v0.8.1'
+$key = 'HKCU:/Software/AeroScience/Beta/v0.8.1'
+$uninstallKey = 'HKCU:/Software/Microsoft/Windows/CurrentVersion/Uninstall/{A081B101-37B0-4F61-9B2E-E89E876D516B}_is1'
 if ((Test-Path -LiteralPath $profile) -or (Test-Path -LiteralPath $key) -or (Test-Path -LiteralPath $uninstallKey)) {
-    throw 'The Beta 082 identity is already in use. Use a disposable Windows account.'
+    throw 'The persistent beta identity is already in use. Use a disposable Windows account.'
 }
 if (Get-Process AeroScience,FlightSimulator,FlightSimulator2024,fspackagetool -ErrorAction SilentlyContinue) { throw 'Close AeroScience and MSFS first.' }
 $vc = Get-ItemProperty 'HKLM:/SOFTWARE/Microsoft/VisualStudio/14.0/VC/Runtimes/x64'
@@ -34,7 +34,7 @@ $artifacts = Join-Path $repo "artifacts/installed-smoke/$run"
 [IO.Directory]::CreateDirectory($artifacts) | Out-Null
 $lock = [IO.File]::Open((Join-Path $repo 'artifacts/installed-smoke/beta082.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
 $install = Join-Path $artifacts 'app'
-$sentinel = Join-Path $profile 'P08-disposable-uninstall-test.txt'
+$sentinel = Join-Path $profile 'P09-disposable-uninstall-test.txt'
 $token = [guid]::NewGuid().ToString('N')
 $results = [ordered]@{ source_commit=$source; installer_sha256=$proof.sha256; fresh_install='Pending'
     payload='Pending'; uninstall='Pending'; profile_preserved='Pending' }
@@ -46,7 +46,7 @@ try {
     $process = Start-Process $setup -ArgumentList $arguments -Wait -PassThru -WindowStyle Hidden
     if ($process.ExitCode) { throw "Installer fixture failed with exit code $($process.ExitCode)." }
     if ((Get-ItemProperty -LiteralPath $key).InstallDirectory -ne $install -or
-        !(Test-Path "$install/BETA082-INSTALL.ini") -or (Test-Path -LiteralPath $profile)) {
+        !(Test-Path "$install/BETA081-INSTALL.ini") -or (Test-Path -LiteralPath $profile)) {
         throw 'Fresh install marker, ownership or profile was unexpected.'
     }
     $results.fresh_install = 'Passed'

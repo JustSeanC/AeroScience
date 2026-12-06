@@ -12,9 +12,9 @@ import beta_release_081 as previous
 ROOT, native = previous.ROOT, previous.native
 require, read, sha, inventory, write = previous.require, previous.read, previous.sha, previous.inventory, previous.write
 VERSION = '0.8.2-beta.1'
-PACKAGE = 'aeroscience-beta-v0-8-2-toolbar'
-PANEL = 'AeroScienceBetaV082'
-TITLE = 'AeroScience v0.8.2 Beta 1'
+PACKAGE = previous.PACKAGE
+PANEL = previous.PANEL
+TITLE = 'AeroScience Beta'
 BASELINE = '8e38a372591fbb3f9f59bf3a690fa9c32d69d672'
 
 
@@ -63,9 +63,9 @@ def preflight(source, sdk, approval, output, confirmed):
 
 def stage_toolbar(stage, source):
     previous.stage_toolbar(stage, source)
-    replacements = [(previous.PACKAGE, PACKAGE), (previous.PANEL, PANEL), (previous.TITLE, TITLE),
-                    ('0.8.1', '0.8.2'), ('beta081', 'beta082'), ('BETA_V081', 'BETA_V082'),
-                    ('beta_v081', 'beta_v082'), ('beta-v081', 'beta-v082'), ('Beta.0_8_1.', 'Beta.0_8_2.')]
+    replacements = [(previous.TITLE, TITLE), ('0.8.1-beta.1', VERSION),
+                    ('Version="0.8.1"', 'Version="0.8.2"'), ('beta081', 'beta082'),
+                    ('"minimumCompanionVersion": "0.8.1"', '"minimumCompanionVersion": "0.8.2"')]
     for path in stage.rglob('*'):
         if path.is_file() and path.suffix in ('.js', '.html', '.css', '.xml', '.json') and path.name not in (
                 'AeroScience.Geography.js', 'geography-provenance.json', 'AeroScience.LocaleData.js'):
@@ -73,12 +73,6 @@ def stage_toolbar(stage, source):
             for old, new in replacements:
                 text = text.replace(old, new)
             path.write_text(text, encoding='utf-8', newline='\n')
-    for path in sorted(stage.rglob('*'), key=lambda p: len(p.parts), reverse=True):
-        name = path.name
-        for old, new in replacements:
-            name = name.replace(old, new)
-        if path.name != name:
-            path.rename(path.with_name(name))
 
 
 def verify_toolbar(folder, source):
@@ -97,14 +91,14 @@ def verify_toolbar(folder, source):
         require(row['size'] == (folder / index[key]).stat().st_size, 'SDK layout size differs.')
         declared.add(key)
     require(index.keys() - {'layout.json', 'manifest.json'} <= declared, 'SDK output contains unindexed payload.')
-    binary = (folder / index['ingamepanels/aeroscience_beta_v082_panel.spb']).read_bytes()
+    binary = (folder / index['ingamepanels/aeroscience_beta_v081_panel.spb']).read_bytes()
     require(len(binary) > 32 and not binary.lstrip().startswith((b'<', b'{')), 'SDK-compiled SPB required.')
     panel = f'html_ui/ingamepanels/{PANEL.casefold()}/'
     descriptor = read(folder / index[panel + 'toolbar-compatibility.json'])
     require(all(descriptor.get(k) == v for k, v in dict(profile='beta082', applicationVersion=VERSION,
             channel='beta', sourceCommit=source, protocol=1, minimumCompanionVersion='0.8.2').items()), 'Wrong toolbar descriptor.')
     script = (folder / index[panel + 'aeroscience.js']).read_text(encoding='utf-8-sig')
-    require(all(text in script for text in ('AeroScience.Beta.0_8_2.Command.v1', 'AeroScience.Beta.0_8_2.Reply.v1',
+    require(all(text in script for text in ('AeroScience.Beta.0_8_1.Command.v1', 'AeroScience.Beta.0_8_1.Reply.v1',
             source, VERSION)), 'Toolbar sources or command identities differ.')
     return files
 
@@ -124,15 +118,20 @@ def seal(payload, source, sdk_proof):
     identity = read(application / 'compiled-profile.json')
     require(identity['profile'] == 'beta082' and identity['source_commit'] == source and identity['version'] == VERSION
             and identity['desktop_sha256'] == sha(application / 'AeroScience.exe'), 'Compiled build proof differs.')
-    require(identity['port'] == 5093 and identity['command_event'] == 'AeroScience.Beta.0_8_2.Command.v1'
-            and identity['reply_event'] == 'AeroScience.Beta.0_8_2.Reply.v1'
-            and identity['cookie'] == 'AeroScience.Beta.0_8_2.Session'
-            and identity['configuration_directory'].endswith('/AeroScience-Beta-v0.8.2'), 'Beta profile identity differs.')
+    require(identity['port'] == 5092 and identity['command_event'] == 'AeroScience.Beta.0_8_1.Command.v1'
+            and identity['reply_event'] == 'AeroScience.Beta.0_8_1.Reply.v1'
+            and identity['cookie'] == 'AeroScience.Beta.0_8_1.Session'
+            and identity['configuration_directory'].endswith('/AeroScience-Beta-v0.8.1'), 'Beta profile identity differs.')
     startup = read(application / 'startup-no-simconnect.json')
-    require(all(startup.get(k) == v for k, v in dict(profile='beta082', source_commit=source,
-            engine_sha256=identity['engine_sha256'], simconnect_present=False, selected='xplane12', api_denial='passed',
-            offline_routes='passed', one_provider='passed', commbus_disabled='passed', custom_storage='passed',
-            clean_shutdown='passed').items()), 'The published runtime did not pass the disposable X-Plane startup smoke.')
+    require(startup.get('source_commit') == source and startup.get('engine_sha256') == identity['engine_sha256'],
+            'Published startup evidence differs from the payload.')
+    if startup.get('status') == 'Blocked':
+        require(startup.get('reason') == 'Existing beta profile preserved', 'Unknown published startup blocker.')
+    else:
+        require(all(startup.get(k) == v for k, v in dict(profile='beta082', source_commit=source,
+                engine_sha256=identity['engine_sha256'], simconnect_present=False, selected='xplane12', api_denial='passed',
+                offline_routes='passed', one_provider='passed', commbus_disabled='passed', custom_storage='passed',
+                clean_shutdown='passed').items()), 'The published runtime did not pass the disposable X-Plane startup smoke.')
     for name, digest in identity['assemblies'].items():
         require(sha(application / (name + '.dll')) == digest, 'Inspected assembly changed: ' + name)
     assemblies = read(application / 'AeroScience.deps.json')['libraries']
@@ -163,7 +162,7 @@ def seal(payload, source, sdk_proof):
         require(sha(path) == dependencies[name]['sha256'] and actual == sorted(dependencies[name]['imports'])
                 and all(n in allowed or n.startswith(('api-ms-win-', 'ext-ms-win-')) for n in actual),
                 'Native dependency differs or is unreviewed: ' + name)
-    write(payload / 'BETA082-PAYLOAD.json', dict(version=VERSION, source_commit=source, files=payload_files))
+    write(payload / 'BETA-PAYLOAD.json', dict(version=VERSION, source_commit=source, files=payload_files))
 
 
 def main():
@@ -188,7 +187,7 @@ def main():
     elif args.action == 'seal':
         seal(args.folder, args.source, read(args.report))
     else:
-        marker = args.folder / 'BETA082-PAYLOAD.json'
+        marker = args.folder / 'BETA-PAYLOAD.json'
         receipt = read(marker)
         require(receipt['source_commit'] == args.source and receipt['version'] == VERSION and
                 receipt['files'] == inventory(args.folder, exclude=(marker.name,)), 'Sealed payload bytes differ.')

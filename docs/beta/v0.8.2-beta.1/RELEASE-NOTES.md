@@ -8,11 +8,11 @@ Mission and Scientific Library storage can be set independently. The custom-fold
 
 ## Install or move from v0.8.1
 
-For a fresh beta, close AeroScience and the simulator, run the approved installer, then launch v0.8.2 and choose your simulator and storage in Setup. Verify the build version in the dashboard and open Help & Support.
+Close AeroScience and MSFS, then run the approved installer. Setup detects the supported v0.8.1 tester installation and updates it in place. Launch AeroScience and continue with your existing research, settings and simulator selection. New testers complete the normal first-run setup.
 
-To bring your v0.8.1 research into a fresh v0.8.2 profile, keep v0.8.1 installed and close both versions. Connect both source drives if you use custom storage. Before starting v0.8.2 for the first time, run its installed `application\AeroScience.exe` with `--adopt-beta081`. This copies the recorded mission database and Scientific Library into the new profile, keeps the simulator and presentation preferences, and registers the verified copies using the existing provenance safeguards. Check the copied library and results before continuing. An existing v0.8.2 profile cannot be merged with v0.8.1.
+If setup reports an unavailable archive, reconnect its drive and reopen the current beta to resolve any pending storage operation. Then close AeroScience and run the installer again. Setup verifies and backs up the previous application files. If setup is interrupted, rerun the same update to recover and retry. An older installer cannot replace the updated beta.
 
-Keep the original installer and archives for rollback. After a failed copy, use v0.8.1 to recover any unfinished operation or reconnect storage, then retry from the fresh v0.8.2 profile. Preserve partial copies for diagnosis. Later data changes in either version remain with that version. Uninstall removes application files and retains the research profile. Use v0.8.2 Settings to move either copied store to another supported local volume.
+MSFS users can choose **Update toolbar** in AeroScience after closing MSFS. The supported Beta 081 toolbar updates in the same Community location. Setup keeps unrelated Community content and research folders. X-Plane uses the desktop and browser experience.
 
 ## Try a scientific flight
 

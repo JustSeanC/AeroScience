@@ -16,16 +16,6 @@ internal static class Program
         var directory = profile.ConfigurationDirectory;
         using var instance = new Mutex(true, ApplicationProfile.DesktopMutex, out var created);
         if (!created) { MessageBox.Show(WindowsPresentation.Text("windows.program.aeroscienceIsAlreadyRunningCloseItBeforeInstallationOr"), "AeroScience"); return 1; }
-        if (args is ["--adopt-beta081"] && profile.Beta082)
-        {
-            try { Beta082Upgrade.Adopt(profile); }
-            catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException
-                or System.Text.Json.JsonException or Microsoft.Data.Sqlite.SqliteException)
-            {
-                MessageBox.Show(error.Message, profile.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return 1;
-            }
-        }
         if (args.Contains("--uninstall-toolbar"))
         {
             try

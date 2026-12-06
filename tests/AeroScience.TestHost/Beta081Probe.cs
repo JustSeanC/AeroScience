@@ -27,7 +27,7 @@ internal static class Beta081Probe
             }
             var engine=context.Assemblies.Single(a=>a.GetName().Name=="AeroScience.Engine");var profile=ApplicationProfile.FromAssembly(engine);
             var executable=FileVersionInfo.GetVersionInfo(Path.Combine(folder,"AeroScience.exe"));
-            if((beta082 ? !profile.Beta082 : !profile.Beta081)||profile.Validation||profile.Port!=5091+patch||profile.ToolbarPackage!=$"aeroscience-beta-v0-8-{patch}-toolbar"
+            if((beta082 ? !profile.Beta082 : !profile.Beta081)||profile.Validation||profile.Port!=5092||profile.ToolbarPackage!="aeroscience-beta-v0-8-1-toolbar"
                 ||executable.FileVersion!=$"0.8.{patch}.1"||executable.ProductVersion!=version+"+"+source||executable.ProductName!=profile.Name)
                 throw new IOException("Actual Windows beta081 executable/profile metadata differs.");
             var missions=context.Assemblies.Single(a=>a.GetName().Name=="AeroScience.Missions");var lidar=missions.GetType("AeroScience.Missions.LidarRuntimeIdentity",true)!;
