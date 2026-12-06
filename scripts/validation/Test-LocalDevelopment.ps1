@@ -162,8 +162,13 @@ try {
         }
         $results.Add($cleanup)
         $trx = @(Get-ChildItem $receipt -Filter '*.trx' | ForEach-Object {
-            $counters = ([xml](Get-Content $_.FullName -Raw)).TestRun.ResultSummary.Counters
-            @{ path = $_.Name; total = $counters.total; passed = $counters.passed; failed = $counters.failed; skipped = $counters.notExecuted }
+            $report = ([xml](Get-Content $_.FullName -Raw)).TestRun
+            $counters = $report.ResultSummary.Counters
+            # VSTest can leave notExecuted at zero even when xUnit reports
+            # skipped tests as NotExecuted results in the same TRX.
+            $skipped = @($report.Results.UnitTestResult | Where-Object outcome -in 'NotExecuted','Skipped').Count
+            @{ path = $_.Name; total = [int]$counters.total; passed = [int]$counters.passed
+               failed = [int]$counters.failed; skipped = [Math]::Max($skipped, [int]$counters.notExecuted) }
         })
         $browserStats = if (Test-Path "$receipt/web-results.json") {
             (Get-Content "$receipt/web-results.json" -Raw | ConvertFrom-Json -Depth 100).stats
