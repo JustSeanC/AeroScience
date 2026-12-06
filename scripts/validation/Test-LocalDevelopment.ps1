@@ -19,9 +19,14 @@ try {
     # The previous process exited. Windows transferred ownership to this run.
 }
 $root = Join-Path $repo 'artifacts/local-validation'
-[IO.Directory]::CreateDirectory($root) | Out-Null
-# CI uses checkout-wide obj, node_modules and browser outputs.
-$lock = [IO.File]::Open((Join-Path $root 'checkout.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+try {
+    [IO.Directory]::CreateDirectory($root) | Out-Null
+    # CI uses checkout-wide obj, node_modules and browser outputs.
+    $lock = [IO.File]::Open((Join-Path $root 'checkout.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+} catch {
+    if ($machineLock) { $machineLock.ReleaseMutex(); $machineLock.Dispose() }
+    throw
+}
 $receipt = Join-Path $root ([DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($receipt) | Out-Null
 
@@ -59,9 +64,13 @@ $originalBrowserArtifacts = $env:AEROSCIENCE_BROWSER_ARTIFACTS
 $originalTemp = $env:TEMP
 $originalTmp = $env:TMP
 $originalTmpdir = $env:TMPDIR
-$scratch = Join-Path $receipt 'scratch'
-[IO.Directory]::CreateDirectory($scratch) | Out-Null
+$scratch = $null
 try {
+    # The Windows LASzip reader and library fixtures require a short temporary
+    # path. Keep the unrelated checkout and diagnostic receipt paths out of it.
+    $tempRoot = (Resolve-Path -LiteralPath ([IO.Path]::GetTempPath())).Path
+    $scratchName = 'as-' + [guid]::NewGuid().ToString('N').Substring(0, 12)
+    $scratch = (New-Item -Path (Join-Path $tempRoot $scratchName) -ItemType Directory).FullName
     if ($UseDisposablePostgres) {
         # Keep integration fixtures on the dedicated loopback identity used by CI.
         $testDatabase = 'Host=127.0.0.1;Port=55437;Database=aeroscience_org_tests;Username=aeroscience_test;Password=p13_disposable_loopback_only'
@@ -139,12 +148,14 @@ try {
     try {
         $cleanup = [ordered]@{ name = 'scratch-cleanup'; status = 'Passed'; seconds = 0 }
         try {
-            $verifiedScratch = (Resolve-Path -LiteralPath $scratch).Path
-            if ($verifiedScratch -ne (Join-Path (Resolve-Path -LiteralPath $receipt).Path 'scratch') -or
-                ((Get-Item -LiteralPath $verifiedScratch).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-                throw 'Validation scratch is outside the expected run directory or is linked.'
+            if ($scratch) {
+                $verifiedScratch = (Resolve-Path -LiteralPath $scratch).Path
+                if ($verifiedScratch -ne (Join-Path $tempRoot $scratchName) -or
+                    ((Get-Item -LiteralPath $verifiedScratch).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw 'Validation scratch is outside the expected run directory or is linked.'
+                }
+                Remove-Item -LiteralPath $verifiedScratch -Recurse -Force
             }
-            Remove-Item -LiteralPath $verifiedScratch -Recurse -Force
         } catch {
             $cleanup.status = 'Failed'
             $cleanup.reason = $_.Exception.Message
@@ -157,7 +168,8 @@ try {
         $browserStats = if (Test-Path "$receipt/web-results.json") {
             (Get-Content "$receipt/web-results.json" -Raw | ConvertFrom-Json -Depth 100).stats
         }
-        @{ level = $Level; environment = $environment; checks = $results; platform_gaps = $coverage; trx = $trx; browser = $browserStats } |
+        @{ level = $Level; environment = $environment; checks = $results; platform_gaps = $coverage;
+           trx = $trx; browser = $browserStats; temporary_directory = $scratch } |
             ConvertTo-Json -Depth 8 | Set-Content (Join-Path $receipt 'receipt.json')
         @("# $Level local validation", '', "Source $($environment.commit) (dirty: $($environment.dirty))", '') +
             @($results | ForEach-Object { "- $($_.name) — $($_.status) ($($_.seconds)s) $($_.log) $($_.reason)" }) +

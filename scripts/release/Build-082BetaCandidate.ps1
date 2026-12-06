@@ -153,7 +153,8 @@ try {
     "$checksum *$([IO.Path]::GetFileName($setup))" | Set-Content "$setup.sha256" -Encoding ascii
     @{ version='0.8.2-beta.1'; source_commit=$ExpectedSourceCommit; installer=[IO.Path]::GetFileName($setup); sha256=$checksum
        installer_signature=[string](Get-AuthenticodeSignature -LiteralPath $setup).Status; compiler_version="$compilerVersion"
-       compiler_sha256=(Hash $compiler); vc_sha256=$vcHash; payload_sha256=(Hash "$payload/BETA082-PAYLOAD.json")
+       compiler_sha256=(Hash $compiler); vc_sha256=$vcHash; vc_version=$vcVersion.FileVersion
+       payload_sha256=(Hash "$payload/BETA082-PAYLOAD.json")
        engineering_status='Packaging checks passed'; installed_validation='Pending'; genuine_simulator='Pending'
        distribution_authorized=$false; public_release_accepted=$false } | ConvertTo-Json | Set-Content "$output/engineering.json"
     Write-Host "Unaccepted engineering installer $setup"
