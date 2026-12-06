@@ -58,7 +58,8 @@ public sealed class ApplicationUpdates
     {
         if(profile.SupportsCustomBetaStorage)
         {
-            lock(gate)return state=state with{Available=null,Preferences=new(false),Message="Controlled v0.8.1 tester beta. Install only the next owner-approved beta manually; automatic and unrelated-channel updates are disabled."};
+            var title = profile.Beta082 ? profile.Name : "Controlled v0.8.1 tester beta";
+            lock(gate)return state=state with{Available=null,Preferences=new(false),Message=title+". Install only the next owner-approved beta manually; automatic and unrelated-channel updates are disabled."};
         }
         if (profile.Validation)
         {

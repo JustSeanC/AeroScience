@@ -26,6 +26,16 @@ public sealed class Beta082UpgradeTests : IDisposable
     }
 
     [Fact]
+    public async Task UpdatePolicyUsesTheCurrentBetaIdentityAndDisablesAutomaticUpdates()
+    {
+        var profile = new ApplicationProfile(false, Beta082: true);
+        var result = await new ApplicationUpdates(root, profile: profile).Check(force: true);
+        Assert.Equal(profile.TesterVersion, result.CurrentVersion);
+        Assert.StartsWith(profile.Name, result.Message);
+        Assert.Null(result.Available);
+    }
+
+    [Fact]
     public void CopiesPopulatedCustomStoresAndPreservesSimulatorWithoutMerging()
     {
         var source = CreateSource();
