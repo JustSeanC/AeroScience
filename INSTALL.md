@@ -1,5 +1,11 @@
 # Install AeroScience for Windows
 
+## Private beta updates
+
+For the v0.8.2 tester update, close AeroScience and MSFS and run the approved beta installer. Setup updates the supported v0.8.1 tester installation in place and keeps its research and preferences. Reconnect configured drives before updating. Rerun the same installer if setup was interrupted. MSFS users can update the beta toolbar from AeroScience with the simulator closed. New testers follow the normal first-run setup. See the [Beta 1 tester guide](docs/beta/v0.8.2-beta.1/RELEASE-NOTES.md).
+
+## Earlier public installer
+
 The primary v0.4.2 download will be **AeroScience-Setup-v0.4.2.exe** from [GitHub Releases](https://github.com/JustSeanC/AeroScience/releases) after genuine installed acceptance and publication. Source/internal ZIPs are not the pilot installation method. No finished v0.4.2 installer is claimed from this cloud environment.
 
 Maintainers: [exact Windows build, testing and publication guide](docs/v0.4.2-windows-testing.md). The build retains official SDK/runtime/licensing checks and stops at the candidate for actual installed missions A–H and the v0.4.2 UX scenarios. Record results using the graphical checklist; hand-editing JSON is unnecessary. No self-hosted runner is required.

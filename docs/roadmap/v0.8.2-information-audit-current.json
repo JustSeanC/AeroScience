@@ -3,7 +3,7 @@
   "baseline": "917a8545569b28444042e1296be0cc970389a566",
   "catalogVersion": 38,
   "reviewBasis": "Engineering source inspection and explicit baseline treatments. Occurrences include containers, fallbacks and catalog consumers, not unique rendered panels. This is not a human translation review or installed acceptance.",
-  "sourceDigest": "4d32ccf5b92027e7c5b1d951f83f4cd926338894498339298bd537e75e399b07",
+  "sourceDigest": "f57e151702501c24286c6a3d470e835bd76530def773de15ae1de378e7357489",
   "scannedFiles": 160,
   "informationalKeyCandidates": 217,
   "candidatesWithoutLiteralConsumer": [

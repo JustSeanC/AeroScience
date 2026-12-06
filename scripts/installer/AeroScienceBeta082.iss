@@ -173,7 +173,8 @@ begin
     WithinPath(Folder, Saved) and WithinPath(Saved, Folder) and
     FileExists(Uninstaller) and FileExists(AddBackslash(Folder) + 'unins000.dat') and
     RegQueryStringValue(HKCU, UninstallKey, 'UninstallString', Command) and
-    (CompareText(Command, AddQuotes(Uninstaller)) = 0);
+    ((CompareText(Command, '"' + Uninstaller + '"') = 0) or
+     (CompareText(Command, Uninstaller) = 0));
 end;
 
 function InstalledVersion(Folder: String): String;
@@ -228,16 +229,16 @@ begin
   Result := False;
   if not RegQueryStringValue(HKCU, BetaKey, 'InstallDirectory', ExistingInstall) then begin
     if RegKeyExists(HKCU, UninstallKey) then begin
-      MsgBox('The registered beta is missing its application-folder ownership record.', mbError, MB_OK); Exit;
+      SuppressibleMsgBox('The registered beta is missing its application-folder ownership record.', mbError, MB_OK, IDOK); Exit;
     end;
     ExistingInstall := '';
   end else begin
     if not SameBetaOwner(ExistingInstall) then begin
-      MsgBox('The registered beta application folder could not be verified. Repair the current beta before updating.', mbError, MB_OK); Exit;
+      SuppressibleMsgBox('The registered beta application folder could not be verified. Repair the current beta before updating.', mbError, MB_OK, IDOK); Exit;
     end;
     ExistingVersion := InstalledVersion(ExistingInstall);
     if not SupportedVersion(ExistingVersion) and not RecoveryPending(ExistingInstall) then begin
-      MsgBox('This installer cannot replace that beta version. Run an installer for the installed version or a supported update.', mbError, MB_OK); Exit;
+      SuppressibleMsgBox('This installer cannot replace that beta version. Run an installer for the installed version or a supported update.', mbError, MB_OK, IDOK); Exit;
     end;
   end;
   Result := True;
@@ -259,7 +260,7 @@ end;
 function InitializeUninstall: Boolean;
 begin
   Result := SimulatorClosed and not CheckForMutexes('Local\AeroScience.Desktop') and not RecoveryPending(ExpandConstant('{app}'));
-  if not Result then MsgBox('Close AeroScience and MSFS before uninstalling. If an upgrade is pending, rerun the beta installer first.', mbError, MB_OK);
+  if not Result then SuppressibleMsgBox('Close AeroScience and MSFS before uninstalling. If an upgrade is pending, rerun the beta installer first.', mbError, MB_OK, IDOK);
 end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
@@ -267,7 +268,7 @@ begin
   Result := True;
   if CurPageID = wpSelectDir then begin
     Result := InstallationAllowed(WizardDirValue);
-    if not Result then MsgBox('Choose an empty application folder outside AeroScience profiles and research storage.', mbError, MB_OK);
+    if not Result then SuppressibleMsgBox('Choose an empty application folder outside AeroScience profiles and research storage.', mbError, MB_OK, IDOK);
   end;
 end;
 

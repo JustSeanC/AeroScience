@@ -11,6 +11,12 @@ internal static class Program
         if (ScientificHdfWorker.IsCommand(args)) return ScientificHdfWorker.Run();
         ApplicationConfiguration.Initialize();
         var profile = ApplicationProfile.Current;
+        if (profile.Beta082 && Directory.Exists(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".beta-upgrade", "pending"))))
+        {
+            MessageBox.Show("A beta update was interrupted. Run the same installer again to recover and finish the update.",
+                profile.Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return 1;
+        }
         try { WindowsPresentation.SetLocale(profile.Preferences().Presentation().Locale); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException) { WindowsPresentation.SetLocale("en-US"); }
         var directory = profile.ConfigurationDirectory;

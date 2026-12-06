@@ -10,6 +10,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# The installer can be started from a newer PowerShell with a different
+# module search path. This Windows PowerShell process uses its own modules.
+$env:PSModulePath = Join-Path $PSHOME 'Modules'
 
 function SafePath([string]$Path) {
     if ($Path -notmatch '^[A-Za-z]:[\\/]') { throw 'A local drive path is required.' }
@@ -31,7 +34,12 @@ function Member([string]$Root, [string]$Name) {
     SafePath (Join-Path $Root $Name)
 }
 
-function Digest([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
+function Digest([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    $algorithm = [Security.Cryptography.SHA256]::Create()
+    try { [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-', '') }
+    finally { $algorithm.Dispose(); $stream.Dispose() }
+}
 
 function JsonFile([string]$Path) {
     $path = SafePath $Path
@@ -86,10 +94,10 @@ function CheckStorage {
         throw 'Finish the pending storage operation in AeroScience before updating.'
     }
     $settings = JsonFile $settingsFile
-    if (!$settings.Initialized) { return }
+    if ($null -eq $settings -or $settings.Initialized -isnot [bool]) { throw 'The beta settings record is invalid.' }
     foreach ($name in 'MissionDirectory','ScienceLibraryDirectory','CommunityDirectory') {
         if (!$settings.$name) {
-            if ($name -eq 'CommunityDirectory') { continue }
+            if (!$settings.Initialized -or $name -eq 'CommunityDirectory') { continue }
             throw 'The beta storage settings are incomplete.'
         }
         $store = if ($name -eq 'CommunityDirectory') { [IO.Path]::GetFullPath($settings.$name) } else { SafePath $settings.$name }
@@ -99,6 +107,7 @@ function CheckStorage {
             throw 'The selected application folder overlaps configured storage.'
         }
     }
+    if (!$settings.Initialized) { return }
     CheckSchema (Join-Path $settings.MissionDirectory 'missions.db') 14
     $library = JsonFile (Join-Path $settings.ScienceLibraryDirectory 'library.json')
     $id = [guid]::Empty
