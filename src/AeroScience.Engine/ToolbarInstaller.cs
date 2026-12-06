@@ -76,7 +76,7 @@ public static class ToolbarInstaller
         var package = Path.Combine(input, ApplicationProfile.Current.ToolbarPackage);
         if (!Directory.Exists(package)) throw new IOException("This developer build has no verified SDK-built toolbar. A complete alpha must include it; no source/placeholder package was installed.");
         using var receipt = JsonDocument.Parse(File.ReadAllText(Path.Combine(input, "sdk-build.json")));
-        if (receipt.RootElement.GetProperty("variant").GetString() != (ApplicationProfile.Current.Beta081 ? "toolbar-beta-081" : ApplicationProfile.Current.Native081 ? "toolbar-candidate-081" : ApplicationProfile.Current.Beta080 ? "toolbar-beta-080" : ApplicationProfile.Current.Native080 ? "toolbar-validation-080" : ApplicationProfile.Current.Validation ? "toolbar-validation" : "toolbar-full")) throw new IOException("Diagnostic toolbar packages cannot be installed as the full release.");
+        if (receipt.RootElement.GetProperty("variant").GetString() != ApplicationProfile.Current.ToolbarVariant) throw new IOException("Diagnostic toolbar packages cannot be installed as the full release.");
         if(ApplicationProfile.Current.TesterBeta && (receipt.RootElement.GetProperty("source_commit").GetString()!=ApplicationProfile.SourceCommit
             ||receipt.RootElement.GetProperty("version").GetString()!=ApplicationProfile.Current.TesterVersion
             ||receipt.RootElement.GetProperty("sdk_contract").GetString()!="passed"))throw new IOException("The Beta toolbar SDK receipt does not match this companion source/version.");

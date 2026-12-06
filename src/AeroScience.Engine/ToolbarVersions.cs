@@ -71,7 +71,7 @@ public static class ToolbarVersions
         try
         {
             using var data=JsonDocument.Parse(File.ReadAllText(Path.Combine(folder,"html_ui","InGamePanels",profile.ToolbarFolder,"toolbar-compatibility.json")));
-            if(profile.TesterBeta)return data.RootElement.GetProperty("profile").GetString()==(profile.Beta081?"beta081":"beta080")
+            if(profile.TesterBeta)return data.RootElement.GetProperty("profile").GetString()==profile.BuildProfile
                 &&data.RootElement.GetProperty("applicationVersion").GetString()==profile.TesterVersion?data.RootElement.GetProperty("sourceCommit").GetString():null;
             if((profile.Native080||profile.Native081)&&(!data.RootElement.TryGetProperty("validationInstance",out var instance)||instance.GetString()!=profile.Instance))return null;
             return data.RootElement.GetProperty("profile").GetString()=="validation"?data.RootElement.GetProperty("sourceCommit").GetString():null;

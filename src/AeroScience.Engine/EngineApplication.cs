@@ -139,7 +139,7 @@ public static class EngineApplication
             ?new XPlaneTelemetryProvider(new(){Port=sp.GetRequiredService<EngineOptions>().XPlanePort})
             :new SimConnectTelemetryProvider());
         configureServices?.Invoke(builder.Services);
-        builder.Services.AddHostedService<TelemetryWorker>();
+        if (!ApplicationProfile.LocalOffline) builder.Services.AddHostedService<TelemetryWorker>();
         builder.Services.AddHostedService<ResearchAttemptWorker>();
         builder.Services.AddSingleton(sp=>new ToolbarCommandHandler(sp.GetRequiredService<MissionCoordinator>(),sp.GetRequiredService<RouteMapService>(),
             (snapshot,collection)=>sp.GetRequiredService<MissionIntelligenceService>().Native(snapshot,collection),
@@ -221,7 +221,7 @@ public static class EngineApplication
         app.MapGet("/api/toolbar/bridge",(ToolbarBridgeStatus status)=>status.Snapshot());
         app.MapGet("/api/health", () => Results.Ok(new { status = "ok", version = ApplicationUpdates.CurrentVersion }));
         app.MapGet("/api/build", () => new {
-            profile = ApplicationProfile.Current.Beta081 ? "beta081" : ApplicationProfile.Current.Beta080 ? "beta080" : ApplicationProfile.Current.Validation ? "validation" : "production",
+            profile = ApplicationProfile.Current.BuildProfile,
             version = ApplicationUpdates.CurrentVersion,
             channel = ApplicationProfile.Current.Channel,
             name = ApplicationProfile.Current.Name,

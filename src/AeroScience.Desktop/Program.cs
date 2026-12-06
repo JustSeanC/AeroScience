@@ -16,6 +16,16 @@ internal static class Program
         var directory = profile.ConfigurationDirectory;
         using var instance = new Mutex(true, ApplicationProfile.DesktopMutex, out var created);
         if (!created) { MessageBox.Show(WindowsPresentation.Text("windows.program.aeroscienceIsAlreadyRunningCloseItBeforeInstallationOr"), "AeroScience"); return 1; }
+        if (args is ["--adopt-beta081"] && profile.Beta082)
+        {
+            try { Beta082Upgrade.Adopt(profile); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException
+                or System.Text.Json.JsonException or Microsoft.Data.Sqlite.SqliteException)
+            {
+                MessageBox.Show(error.Message, profile.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return 1;
+            }
+        }
         if (args.Contains("--uninstall-toolbar"))
         {
             try
@@ -39,7 +49,26 @@ internal static class Program
                 ApplicationProfile.Current.Name,MessageBoxButtons.OK,MessageBoxIcon.Error);
             return 1;
         }
-        Application.Run(new MainForm(directory, args.Contains("--setup")));
+        using var form = new MainForm(directory, args.Contains("--setup"));
+        if (!ApplicationProfile.LocalDevelopment)
+        {
+            Application.Run(form);
+            return 0;
+        }
+        using var closeSignal = new EventWaitHandle(false, EventResetMode.AutoReset,
+            @"Local\AeroScience.Development.Close." + profile.Instance);
+        RegisteredWaitHandle? closeWait = null;
+        form.Shown += (_, _) =>
+        {
+            closeWait = ThreadPool.RegisterWaitForSingleObject(closeSignal, (_, _) =>
+            {
+                if (form.IsDisposed || !form.IsHandleCreated) return;
+                try { form.BeginInvoke(form.Close); }
+                catch (InvalidOperationException) { /* The form closed while the request was in flight. */ }
+            }, null, Timeout.Infinite, executeOnlyOnce: false);
+        };
+        try { Application.Run(form); }
+        finally { closeWait?.Unregister(null); }
         return 0;
     }
 }

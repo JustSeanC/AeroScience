@@ -30,7 +30,10 @@ public static class NativeValidationPaths
         var roots=new List<string>{Path.Combine(local,"AeroScience"),Path.Combine(local,"Programs","AeroScience")};
         roots.Add(Path.Combine(local,"AeroScience-Beta-v0.8.0"));
         roots.Add(Path.Combine(local,"AeroScience-Candidate-v0.8.1"));
+        roots.Add(Path.Combine(local,"AeroScience-Development-v0.8.2"));
         roots.Add(Path.Combine(local,"AeroScience-Beta-v0.8.1"));
+        roots.Add(Path.Combine(local,"AeroScience-Beta-v0.8.2"));
+        roots.Add(Path.Combine(local,"Programs","AeroScience-Beta-v0.8.2"));
         roots.Add(Path.Combine(local,"Programs","AeroScience-Beta-v0.8.1"));
         roots.Add(Path.Combine(local,"Programs","AeroScience-Beta-v0.8.0"));
         foreach(var version in new[]{"0.7.0","0.8.0","0.8.1"})roots.Add(Path.Combine(local,"AeroScience-Validation-v"+version));

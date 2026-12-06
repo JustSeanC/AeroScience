@@ -6,6 +6,8 @@
     <AssemblyMetadata Include="AeroScienceValidationVersion" Value="0.8.1" Condition="'$(AeroScienceCandidate081)' == 'true'" />
     <AssemblyMetadata Include="AeroScienceValidationInstance" Value="$(AeroScienceCandidateInstance)" Condition="'$(AeroScienceCandidate081)' == 'true'" />
     <AssemblyMetadata Include="AeroScienceProfile" Value="beta080" Condition="'$(AeroScienceBeta080)' == 'true'" />
+    <AssemblyMetadata Include="AeroScienceProfile" Value="beta082" Condition="'$(AeroScienceBeta082)' == 'true'" />
+    <AssemblyMetadata Include="AeroScienceLocalDevelopment" Value="true" Condition="'$(AeroScienceLocalDevelopment)' == 'true' And '$(AeroScienceCandidate081)' == 'true'" />
     <AssemblyMetadata Include="AeroScienceProfile" Value="beta081" Condition="'$(AeroScienceBeta081)' == 'true'" />
     <AssemblyMetadata Include="AeroScienceValidationVersion" Value="$(AeroScienceValidationVersion)" Condition="'$(AeroScienceValidation)' == 'true' and '$(AeroScienceValidationVersion)' != ''" />
     <AssemblyMetadata Include="AeroScienceValidationInstance" Value="$(AeroScienceValidationInstance)" Condition="'$(AeroScienceValidation)' == 'true' and '$(AeroScienceValidationVersion)' == '0.8.0'" />

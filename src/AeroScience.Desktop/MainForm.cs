@@ -54,7 +54,14 @@ public sealed class MainForm : BrandedForm, IDesktopActions, IScientificFolderOp
     public MainForm(string configurationDirectory, bool showSetup = false)
     {
         Preferences = ApplicationProfile.Current.Preferences(configurationDirectory); Storage = new(Preferences);
-        ActiveSimulator = Preferences.Simulator();
+        ActiveSimulator = ApplicationProfile.LocalDevelopment
+            ? Environment.GetEnvironmentVariable("AEROSCIENCE_P08_SIMULATOR") switch
+            {
+                "MSFS" => SimulatorPreferences.Effective(new(1, SimulatorPreferences.Msfs2024, Preferences.Simulator().XPlanePort)),
+                "XPlane" => SimulatorPreferences.Effective(new(1, SimulatorPreferences.XPlane12, Preferences.Simulator().XPlanePort)),
+                _ => Preferences.Simulator()
+            }
+            : Preferences.Simulator();
         Preferences.ValidateDirectory(configurationDirectory);
         new MapSettings(configurationDirectory).InitializeDefaults(File.Exists(Preferences.SettingsPath) || File.Exists(Path.Combine(configurationDirectory, "missions.db")));
         Text = ApplicationProfile.Current.Name + " " + Application.ProductVersion.Split('+')[0]; MinimumSize = new(560, 290); Size = new(760, 350);
@@ -104,7 +111,7 @@ public sealed class MainForm : BrandedForm, IDesktopActions, IScientificFolderOp
                     if (ShowAuxiliary(wizard) != DialogResult.OK) { Close(); return; }
                 }
                 Storage.Initialize(); await StartEngineAsync(); OpenDashboard();
-                if (UsesMsfs)
+                if (UsesMsfs && !ApplicationProfile.LocalDevelopment)
                 {
                     var toolbar = Toolbar;
                     if (toolbarPrompts.ShouldPrompt(toolbar)) { toolbarPrompts.Dismiss(toolbar); using var prompt = new ToolbarUpdateForm(this, toolbar); ShowAuxiliary(prompt); }
@@ -154,9 +161,9 @@ public sealed class MainForm : BrandedForm, IDesktopActions, IScientificFolderOp
             "--AeroScience:ConfigurationDirectory=" + Preferences.DirectoryPath,
             "--AeroScience:DataDirectory=" + preferences.MissionDirectory,
             "--AeroScience:ScienceLibraryDirectory=" + preferences.ScienceLibraryDirectory,
-            "--AeroScience:RequireExistingDatabase=true", "--AeroScience:EnableToolbarBridge=" + simulatorOptions.EnableToolbarBridge,
+            "--AeroScience:RequireExistingDatabase=true", "--AeroScience:EnableToolbarBridge=" + (simulatorOptions.EnableToolbarBridge && !ApplicationProfile.LocalDevelopment),
             "--AeroScience:SamplingIntervalMs=" + preferences.SamplingIntervalMs,
-            "--AeroScience:EnableLan=" + preferences.EnableLan,
+            "--AeroScience:EnableLan=" + (preferences.EnableLan && !ApplicationProfile.LocalDevelopment),
             "--AeroScience:LanAddress=" + preferences.LanAddress
         };
         var app = EngineApplication.Create(args, services => {services.AddSingleton<IDesktopActions>(this);services.AddSingleton<IScientificFolderOpener>(this);services.AddSingleton<IEarthdataCredentials>(new WindowsEarthdataCredentials(Preferences.DirectoryPath, () => WindowsPresentation.Locale));services.AddSingleton<IOrganizationCredentials>(new WindowsOrganizationCredentials(Preferences.DirectoryPath, () => WindowsPresentation.Locale));});

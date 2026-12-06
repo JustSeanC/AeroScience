@@ -1,0 +1,6 @@
+AeroScience v0.8.2 Beta 1 engineering candidate
+
+Use only the installer and SHA-256 approved by the maintainer for private testing.
+Close AeroScience and MSFS before setup. This beta has a separate application
+and research profile. The installer does not adopt or merge existing research.
+See the tester guide for the explicit v0.8.1 verified-copy operation.

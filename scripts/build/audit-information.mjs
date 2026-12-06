@@ -9,7 +9,7 @@ import {audit as displayAudit,surface} from './audit-localization.mjs';
 const roots=['src/AeroScience.Engine/wwwroot','src/AeroScience.Organization/wwwroot','src/AeroScience.Desktop','msfs-toolbar/PackageSources/html_ui/InGamePanels/AeroScience'];
 const skip=/\/(?:vendor|geography|help|i18n|bin|obj|artifacts)\//;
 function files(folder){return fs.readdirSync(folder,{withFileTypes:true}).flatMap(e=>{const file=folder+'/'+e.name;return skip.test(file)?[]:e.isDirectory()?files(file):/\.(js|html|cs)$/.test(file)?[file]:[];});}
-const sources=roots.flatMap(files).sort().map(file=>({file,source:fs.readFileSync(file,'utf8')}));
+const sources=roots.flatMap(files).sort().map(file=>({file,source:fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n')}));
 const en=JSON.parse(fs.readFileSync(roots[0]+'/i18n/locales/en-US.json','utf8'));
 const baseline=JSON.parse(fs.readFileSync('docs/roadmap/v0.8.2-information-audit.json','utf8')).usages;
 const known=new Map(baseline.filter(r=>r.key).map(r=>[r.file+'|'+r.key,r]));
