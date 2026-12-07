@@ -2,6 +2,8 @@
 
 **Checkpoint:** Technical research, architecture audit and scientific feasibility. **Branch:** `dev/0.9.0`. **Accepted base:** published [v0.8.2 Beta 1](https://github.com/JustSeanC/AeroScience/releases/tag/v0.8.2-beta.1), `60fb987052fd5cd308125c2616b6e9a6fc502009`. The new branch was created at that exact source. Remote `main` was 15 commits behind the accepted base at initialization. P01 changes are research, reporting and isolated experiments.
 
+The current GitHub release metadata differs from the earlier publication receipt. At P01 verification, GitHub returned `prerelease=false` and selected v0.8.2 Beta 1 as the latest release. The published tag resolved to the accepted commit. P01 left the release intact.
+
 ## Deliverables
 
 | Area | P01 result and link |
@@ -28,7 +30,19 @@
 
 ## Test boundary
 
-The broader Standard run started before the complete briefing arrived. It was cancelled after the new focused-validation constraint was received, before its browser phase. Its partial logs were retained. There was no complete Standard receipt or pass claim. The cancelled run’s test processes had exited and its verified scratch directory was removed.
+**Validated source:** [`8e305f71f63d5258e1f763d9f109275d07ad5af1`](https://github.com/JustSeanC/AeroScience/commit/8e305f71f63d5258e1f763d9f109275d07ad5af1), clean checkout on Windows x64. The subsequent receipt commit changes only this report.
+
+| Check | Result |
+|---|---|
+| Documentation, asset and build consistency | 13 Markdown documents checked for relative link targets. Diff, information audit, branding, offline assets, locked restore and Release build passed. |
+| Focused AeroScience compatibility | **161 .NET tests passed**, zero failures/skips, across existing X-Plane protocol/provider/snapshot/science, atmospheric research, and mode/toolbar classes. |
+| Existing JavaScript compatibility and presentation | **4 native and 74 presentation tests passed**. Browser automation was outside the focused selection. |
+| Isolated scientific and radar experiments | **7 Python tests and 4 mock-host JavaScript tests passed**. Both native scripts compiled to ES2017 and the three project XML files parsed. The genuine 260-byte NOAA GRIB2 sample decoded and matched its recorded checksum. |
+| Cleanup | The first focused run passed its tests but left a test-owned Roslyn process holding an analyzer inside scratch. Its exact file owner was confirmed, the compiler was stopped and its scratch removed. The clean rerun passed with build-server reuse and shared compilation disabled for the invocation, and its scratch was absent after completion. |
+
+The focused Windows receipt is `20261207-061414-346416193c13441ca5d66f461b096852` in the ignored local validation directory. SHA-256 `7f5ff2ad179cddd81d5f91ba98fce7350f954f04ff752de9947445f0b5b62d1f`. Prototype receipts are indexed in the [research reproduction notes](../../research/v0.9.0-p01.md).
+
+The broader Standard run began before the complete briefing arrived and was cancelled when the focused-validation requirement was received. It never entered its browser phase. Partial logs were retained, the test processes had exited and the verified temporary directory was removed.
 
 Genuine MSFS and X-Plane live/custom observations, toolbar proof, real RADR capture, external provider adoption and validated field/sonde parameters are outstanding. The separate MSFS research project has an isolated build procedure. P01 installs no experimental packages, publishes no release, adds no production feature and does not start P02.
 
