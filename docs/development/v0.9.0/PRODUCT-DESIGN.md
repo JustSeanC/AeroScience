@@ -1,10 +1,10 @@
 # AeroScience v0.9.0 · Airborne Science & Exploration
 
-The owner approved this product direction for v0.9.0. P01 is the research, architecture audit and bounded feasibility checkpoint. The historical [scope inventory](v0.9.0-scope.md), [future science architecture](v0.7.0-future-science-architecture.md) and [technical research](v0.7.0-technical-research.md) remain historical records. The build base is published v0.8.2 Beta 1, `60fb987052fd5cd308125c2616b6e9a6fc502009`.
+The owner approved this product direction for v0.9.0. P01 is the research, architecture audit and bounded feasibility checkpoint. The historical [scope inventory](../../roadmap/v0.9.0-scope.md), [future science architecture](../../roadmap/v0.7.0-future-science-architecture.md) and [technical research](../../roadmap/v0.7.0-technical-research.md) remain historical records. The build base is published v0.8.2 Beta 1, `60fb987052fd5cd308125c2616b6e9a6fc502009`.
 
 ## Pilot experience
 
-Explain through design. Keep the v0.8.2 separation between Missions, My Research, Current Flight, Results & History, Organizations, and Scientific Library. On a guided mission, offer a concrete objective, a survey pattern or locations, suggested instruments and a visible readiness check. The pilot can customize the same plan, payload, triggers and objectives without moving to a separate platform. Preserve linked cards, templates, historical routes and independently evaluated results. [v0.8.2 information architecture](v0.8.2-information-architecture.md)
+Explain through design. Keep the v0.8.2 separation between Missions, My Research, Current Flight, Results & History, Organizations, and Scientific Library. On a guided mission, offer a concrete objective, a survey pattern or locations, suggested instruments and a visible readiness check. The pilot can customize the same plan, payload, triggers and objectives without moving to a separate platform. Preserve linked cards, templates, historical routes and independently evaluated results. [v0.8.2 information architecture](../../roadmap/v0.8.2-information-architecture.md)
 
 | Choice | Pilot-facing behavior |
 |---|---|
@@ -38,7 +38,7 @@ Examples of live displays to qualify include weather visualization, profiles and
 | Environmental monitoring | Land cover, ecosystems, pollution context and repeated surveys | Require compatible acquisition, class/units, cloud and quality masks, resolution and time before evaluating change. |
 | Airborne radar | Native view when supported, documented numerical simulator output where available, and separately modeled products | Verify toolbar host and resource lifecycle. Keep rendered images, ratios, calibrated quantities and external derivatives as distinct evidence. |
 
-The feasibility gates qualify particular products, while the seven families stay in the scope inventory. Postflight, opt-in submitted campaign evidence can support cross-flight comparisons. Global discovery or sharing under [#34](https://github.com/JustSeanC/AeroScience/issues/34) remains a proposal requiring its own authorization. Solar-eclipse research under [#30](https://github.com/JustSeanC/AeroScience/issues/30) remains post-1.0.
+The feasibility gates qualify particular products, while the seven families stay in the scope inventory. [Community science research](../../research/v0.9.0-p01-community-science.md) considers portable packages, organization galleries and an optional public catalog independently. Postflight, opt-in submitted campaign evidence can support cross-flight comparisons. Public discovery or sharing under #34 requires its own authorization. Solar-eclipse research under #30 remains post-1.0. [Issue #34](https://github.com/JustSeanC/AeroScience/issues/34) · [Issue #30](https://github.com/JustSeanC/AeroScience/issues/30)
 
 ## Proposed implementation order for approval
 
@@ -47,4 +47,4 @@ The feasibility gates qualify particular products, while the seven families stay
 3. Qualify one atmospheric mission using the shared planner, automatic authority and independent field/probe to establish the complete evidence path. Add storm-relative planning and supported radar views against the same contracts.
 4. Qualify the available imaging and environmental pathways. Add concise partial-capability states and take performance measurements before setting release targets or ordering feature delivery.
 
-The P01 findings and acceptance dependencies are in the [P01 research handoff](../research/v0.9.0-p01.md). Subsequent production work requires separate authorization.
+The [P01 research handoff](../../research/v0.9.0-p01.md) records the findings. The [implementation plan](IMPLEMENTATION-PLAN.md) records the proposed sequence. Subsequent production work requires separate authorization.
