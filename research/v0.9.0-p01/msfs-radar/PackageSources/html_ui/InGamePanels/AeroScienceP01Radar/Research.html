@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/SCSS/common.css">
+  <script src="/JS/coherent.js"></script>
+  <script src="/JS/common.js"></script>
+  <script src="/JS/Services/ToolBarPanels.js"></script>
+  <link rel="import" href="/templates/ingameUi/ingameUi.html">
+  <link rel="import" href="/templates/ingameUiHeader/ingameUiHeader.html">
+  <style>
+    ingamepanel-aeroscience-p01-radar > ingame-ui { width: 100%; height: 100%; }
+    .surface { position: relative; width: 100%; max-width: 600px; min-height: 210px; background: #171b23; }
+    .surface img { width: 100%; display: block; }
+    .surface span { position: absolute; left: 50%; top: 50%; color: white; pointer-events: none; }
+  </style>
+  <script src="RadarSession.js"></script>
+  <script src="Research.js" defer></script>
+</head>
+<body>
+  <ingamepanel-aeroscience-p01-radar>
+    <ingame-ui id="p01-radar-panel" panel-id="PANEL_AEROSCIENCE_P01_RADAR_RESEARCH"
+               title="AeroScience P01 Radar Research" class="ingameUiFrame panelInvisible"
+               content-fit="false" resize="both" min-width="320" min-height="360"
+               auto-inside="" data-input-group="INGAME-UI">
+      <p>Compare the native weather display with a fixed research overlay.</p>
+      <button id="start">Start renderer</button>
+      <button id="stop">Stop renderer</button>
+      <label>View <select id="mode">
+        <option>TOPVIEW</option><option>HORIZONTAL</option><option>VERTICAL</option><option>OFF</option>
+      </select></label>
+      <label>Range <select id="range"><option>25</option><option selected>50</option><option>100</option></select> NM</label>
+      <label>Tilt <select id="tilt"><option>-5</option><option selected>0</option><option>5</option></select>°</label>
+      <label>Cone <select id="cone"><option>30</option><option selected>60</option><option>90</option></select>°</label>
+      <label>Scan <select id="scan"><option>6</option><option selected>12</option><option>24</option></select> scans/min</label>
+      <label><input type="checkbox" id="stabilize"> Stabilize pitch and bank</label>
+      <p id="status" aria-live="polite">Renderer stopped.</p>
+      <div class="surface"><img id="frame" alt="Native weather render"><span aria-hidden="true">+</span></div>
+      <p id="counts">Updates 0</p>
+    </ingame-ui>
+  </ingamepanel-aeroscience-p01-radar>
+</body>
+</html>

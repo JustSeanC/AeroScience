@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Version="2" Name="AeroScienceP01RadarResearch" FolderName="Packages" MetadataFolderName="PackagesMetadata">
+  <OutputDirectory>.</OutputDirectory>
+  <TemporaryOutputDirectory>_PackageInt</TemporaryOutputDirectory>
+  <Packages><Package>PackageDefinitions\aeroscience-p01-radar-research.xml</Package></Packages>
+</Project>

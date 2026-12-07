@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SimBase.Document Type="InGamePanels" version="1,0">
+  <Filename>aeroscience_p01_radar_research.spb</Filename>
+  <InGamePanels.InGamePanelDefinition id="PANEL_AEROSCIENCE_P01_RADAR_RESEARCH" Name="AeroScience P01 Radar Research"
+      url="html_ui/InGamePanels/AeroScienceP01Radar/Research.html" icon="ICON_AEROSCIENCE_P01_RADAR_RESEARCH"
+      minWidth="22" minHeight="30" defaultWidth="42" defaultHeight="55"
+      defaultTop="10" defaultRight="2" resizeDirections="Both" />
+</SimBase.Document>
